@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Manual de supervivencia del hogar</title>
-  <meta name="description" content="Un manual práctico para el día a día de la casa: electricidad, agua, tornillos, limpieza y emergencias, con enlaces a iFixit para ampliar cada tema.">
+  <title>Inicio · Manual del hogar</title>
+  <meta name="description" content="Manual práctico del hogar: inicio.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Hind+Madurai:wght@400;500;600;700&family=Lora:ital,wght@0,400;0,500;0,600;1,400&family=Montserrat:wght@600;700;800&display=swap" rel="stylesheet">
@@ -14,17 +14,37 @@
 
 <header class="barra">
   <div class="contenedor">
-    <a class="marca" href="#inicio">Manual del hogar</a>
-    <nav aria-label="Secciones">
-      <a href="#indice">Temas</a>
-      <a href="#buscar">Buscar en iFixit</a>
-      <a href="#dedicatoria">Dedicatoria</a>
-    </nav>
+    <a class="marca" href="index.html">Manual del hogar</a>
   </div>
 </header>
 
-<main>
+<div class="layout">
+    <details class="lateral" open>
+      <summary>Temas del manual</summary>
+      <nav aria-label="Temas del manual">
+        <ol>
+          <li><a href="index.html" aria-current="page"><span class="n">⌂</span> Inicio</a></li>
+          <li><a href="tema-00-como-usar.html"><span class="n">00</span> Cómo usar este manual</a></li>
+          <li><a href="tema-01-seguridad.html"><span class="n">01</span> Antes de empezar: seguridad</a></li>
+          <li><a href="tema-02-herramientas.html"><span class="n">02</span> Herramientas básicas</a></li>
+          <li><a href="tema-03-electricidad.html"><span class="n">03</span> Electricidad</a></li>
+          <li><a href="tema-04-agua-calefaccion.html"><span class="n">04</span> Agua, calefacción y caldera</a></li>
+          <li><a href="tema-05-tornillos-tacos.html"><span class="n">05</span> Tornillos, tacos y colgar cosas</a></li>
+          <li><a href="tema-06-puertas-ventanas.html"><span class="n">06</span> Puertas y ventanas</a></li>
+          <li><a href="tema-07-cocina.html"><span class="n">07</span> Cocina y vitrocerámica</a></li>
+          <li><a href="tema-08-lavadora.html"><span class="n">08</span> Lavadora y ropa</a></li>
+          <li><a href="tema-09-productos-limpieza.html"><span class="n">09</span> Productos de limpieza</a></li>
+          <li><a href="tema-10-humedades.html"><span class="n">10</span> Humedades y ventilación</a></li>
+          <li><a href="tema-11-calendario.html"><span class="n">11</span> Calendario de mantenimiento</a></li>
+          <li><a href="tema-12-emergencias.html"><span class="n">12</span> Emergencias</a></li>
+          <li><a href="extra-versalles.html"><span class="n">+</span> Extra: cómo mantener Versalles en pie</a></li>
+          <li><a href="checklist.html"><span class="n">✓</span> Checklist imprimible</a></li>
+          <li><a href="dedicatoria.html"><span class="n">♥</span> Dedicatoria</a></li>
+        </ol>
+      </nav>
+    </details>
 
+    <main class="pagina">
 <section class="portada" id="inicio">
   <div class="contenedor">
     <div>
@@ -47,442 +67,26 @@
   <div class="contenedor">
     <h2 id="titulo-indice">Los temas</h2>
     <ol class="rejilla-temas">
-      <li><a class="tarjeta-tema" href="#s0"><span class="numero">00</span><strong>Cómo usar este manual</strong></a></li>
-      <li><a class="tarjeta-tema" href="#s1"><span class="numero">01</span><strong>Antes de empezar: seguridad</strong></a></li>
-      <li><a class="tarjeta-tema" href="#s2"><span class="numero">02</span><strong>Herramientas básicas</strong></a></li>
-      <li><a class="tarjeta-tema" href="#s3"><span class="numero">03</span><strong>Electricidad</strong></a></li>
-      <li><a class="tarjeta-tema" href="#s4"><span class="numero">04</span><strong>Agua, calefacción y caldera</strong></a></li>
-      <li><a class="tarjeta-tema" href="#s5"><span class="numero">05</span><strong>Tornillos, tacos y colgar cosas</strong></a></li>
-      <li><a class="tarjeta-tema" href="#s6"><span class="numero">06</span><strong>Puertas y ventanas</strong></a></li>
-      <li><a class="tarjeta-tema" href="#s7"><span class="numero">07</span><strong>Cocina y vitrocerámica</strong></a></li>
-      <li><a class="tarjeta-tema" href="#s8"><span class="numero">08</span><strong>Lavadora y ropa</strong></a></li>
-      <li><a class="tarjeta-tema" href="#s9"><span class="numero">09</span><strong>Productos de limpieza</strong></a></li>
-      <li><a class="tarjeta-tema" href="#s10"><span class="numero">10</span><strong>Humedades y ventilación</strong></a></li>
-      <li><a class="tarjeta-tema" href="#s11"><span class="numero">11</span><strong>Calendario de mantenimiento</strong></a></li>
-      <li><a class="tarjeta-tema" href="#s12"><span class="numero">12</span><strong>Emergencias</strong></a></li>
-      <li><a class="tarjeta-tema" href="#extra"><span class="numero">+</span><strong>Extra: cómo mantener Versalles en pie</strong></a></li>
-      <li><a class="tarjeta-tema" href="#anexo"><span class="numero">✓</span><strong>Checklist imprimible</strong></a></li>
+      <li><a class="tarjeta-tema" href="tema-00-como-usar.html"><span class="numero">00</span><strong>Cómo usar este manual</strong></a></li>
+      <li><a class="tarjeta-tema" href="tema-01-seguridad.html"><span class="numero">01</span><strong>Antes de empezar: seguridad</strong></a></li>
+      <li><a class="tarjeta-tema" href="tema-02-herramientas.html"><span class="numero">02</span><strong>Herramientas básicas</strong></a></li>
+      <li><a class="tarjeta-tema" href="tema-03-electricidad.html"><span class="numero">03</span><strong>Electricidad</strong></a></li>
+      <li><a class="tarjeta-tema" href="tema-04-agua-calefaccion.html"><span class="numero">04</span><strong>Agua, calefacción y caldera</strong></a></li>
+      <li><a class="tarjeta-tema" href="tema-05-tornillos-tacos.html"><span class="numero">05</span><strong>Tornillos, tacos y colgar cosas</strong></a></li>
+      <li><a class="tarjeta-tema" href="tema-06-puertas-ventanas.html"><span class="numero">06</span><strong>Puertas y ventanas</strong></a></li>
+      <li><a class="tarjeta-tema" href="tema-07-cocina.html"><span class="numero">07</span><strong>Cocina y vitrocerámica</strong></a></li>
+      <li><a class="tarjeta-tema" href="tema-08-lavadora.html"><span class="numero">08</span><strong>Lavadora y ropa</strong></a></li>
+      <li><a class="tarjeta-tema" href="tema-09-productos-limpieza.html"><span class="numero">09</span><strong>Productos de limpieza</strong></a></li>
+      <li><a class="tarjeta-tema" href="tema-10-humedades.html"><span class="numero">10</span><strong>Humedades y ventilación</strong></a></li>
+      <li><a class="tarjeta-tema" href="tema-11-calendario.html"><span class="numero">11</span><strong>Calendario de mantenimiento</strong></a></li>
+      <li><a class="tarjeta-tema" href="tema-12-emergencias.html"><span class="numero">12</span><strong>Emergencias</strong></a></li>
+      <li><a class="tarjeta-tema" href="extra-versalles.html"><span class="numero">+</span><strong>Extra: cómo mantener Versalles en pie</strong></a></li>
+      <li><a class="tarjeta-tema" href="checklist.html"><span class="numero">✓</span><strong>Checklist imprimible</strong></a></li>
     </ol>
   </div>
 </section>
-
-<article class="tema" id="s0">
-  <div class="contenedor">
-    <figure class="ilustracion"><figcaption>Aquí irá tu dibujo de portada de tema: una casa vista de frente.</figcaption></figure>
-    <div class="contenido">
-      <p class="numero">00</p>
-      <h2>Cómo usar este manual</h2>
-      <p>Este manual reúne lo que se aprende sobre el piso a base de prueba y error, para que no tengas que descubrirlo tú sola. Nada aquí es una obligación: es un recurso para tenerlo a mano cuando lo necesites.</p>
-      <p>Cada tema va con pasos cortos. Si algo ya lo sabes, sáltatelo sin problema. Y si algo no encaja con cómo está el piso, confía en tu criterio: tú vives aquí y conoces la casa mejor que nadie.</p>
-      <div class="ifixit"><span>Más arreglos del hogar, con guías paso a paso.</span><a class="btn btn-contorno" href="https://es.ifixit.com/Search?query=arreglos+del+hogar" target="_blank" rel="noopener">Ver en iFixit</a></div>
-    </div>
-  </div>
-</article>
-
-<article class="tema" id="s1">
-  <div class="contenedor">
-    <figure class="ilustracion"><figcaption>Aquí irá tu dibujo: una casita con las llaves de la luz, el agua y el gas.</figcaption></figure>
-    <div class="contenido">
-      <p class="numero">01</p>
-      <h2>Antes de empezar: seguridad</h2>
-      <p>Antes de tocar nada, localiza tres cosas: el cuadro eléctrico, la llave de paso del agua y la llave de corte del gas. Tenlas identificadas y con camino libre.</p>
-      <h3>Normas básicas</h3>
-      <ul>
-        <li>Nada de electricidad con las manos mojadas ni con los pies en el agua.</li>
-        <li>Antes de tocar un enchufe, un interruptor o una lámpara, corta la luz en el cuadro.</li>
-        <li>Si hueles a gas, no enciendas ni apagues la luz, abre ventanas y sal. Desde fuera, llama al 112.</li>
-        <li>Si algo no está claro o huele mal, pide ayuda a un profesional. No pasa nada por preguntar.</li>
-      </ul>
-      <div class="ifixit"><span>Guías de seguridad eléctrica y de gas.</span><a class="btn btn-contorno" href="https://es.ifixit.com/Search?query=seguridad+electrica+en+casa" target="_blank" rel="noopener">Ver en iFixit</a></div>
-    </div>
-  </div>
-</article>
-
-<article class="tema" id="s2">
-  <div class="contenedor">
-    <figure class="ilustracion"><figcaption>Aquí irán tus herramientas en fila, con su nombre debajo.</figcaption></figure>
-    <div class="contenido">
-      <p class="numero">02</p>
-      <h2>Herramientas básicas</h2>
-      <p>No hace falta un taller. Con estas herramientas resuelves la mayoría de los pequeños arreglos:</p>
-      <ul>
-        <li>Destornilladores planos y de estrella, en dos tamaños</li>
-        <li>Llave inglesa regulable</li>
-        <li>Alicates y un cutter</li>
-        <li>Metro y nivel de burbuja</li>
-        <li>Taladro con brocas para madera, metal y muro</li>
-        <li>Cinta aislante y cinta de embalar</li>
-        <li>Linterna y pilas de repuesto</li>
-        <li>Una llave de purga para radiadores</li>
-      </ul>
-      <p>Guárdalas todas en una misma caja, en un sitio conocido y a la altura de la vista. Así no tendrás que buscarlas con prisa.</p>
-      <div class="ifixit"><span>Herramientas básicas explicadas.</span><a class="btn btn-contorno" href="https://es.ifixit.com/Search?query=herramientas+basicas" target="_blank" rel="noopener">Ver en iFixit</a></div>
-    </div>
-  </div>
-</article>
-
-<article class="tema" id="s3">
-  <div class="contenedor">
-    <figure class="ilustracion"><figcaption>Aquí irá el esquema del cuadro eléctrico con el diferencial y los magnetotérmicos.</figcaption></figure>
-    <div class="contenido">
-      <p class="numero">03</p>
-      <h2>Electricidad</h2>
-      <h3>El cuadro eléctrico</h3>
-      <p>El cuadro tiene dos tipos de protección. El <strong>diferencial</strong> es el interruptor grande que corta toda la casa si detecta una fuga. Los <strong>magnetotérmicos</strong> son los pequeños, uno por circuito, y cortan solo esa línea si hay un exceso de corriente.</p>
-      <p>Si se corta la luz, mira primero el cuadro:</p>
-      <ol>
-        <li>Si el diferencial está bajado o en posición intermedia, súbelo hasta que haga clic.</li>
-        <li>Si solo se ha bajado un magnetotérmico, súbelo.</li>
-        <li>Si vuelve a bajar en cuanto lo subes, desenchufa los aparatos de ese circuito y no insistas. Avisa a un electricista.</li>
-      </ol>
-      <h3>Cambiar un enchufe o un interruptor</h3>
-      <p>Corta antes la luz en el magnetotérmico correspondiente y comprueba con un detector que no hay tensión. Los cables siguen un código de colores:</p>
-      <ul>
-        <li><strong>Marrón:</strong> fase, el que lleva la corriente.</li>
-        <li><strong>Azul:</strong> neutro.</li>
-        <li><strong>Verde y amarillo:</strong> tierra de protección.</li>
-      </ul>
-      <p>Si el enchufe tiene quemaduras o el cable está pelado, no lo toques: llama a un electricista.</p>
-      <h3>Bombillas y pilas</h3>
-      <p>Antes de cambiar una bombilla, apaga el interruptor y espera a que se enfríe. Para las pilas, revisa el tipo que pone en el mando o en el aparato (AA, AAA o de botón) y cámbialas todas a la vez para que no se descompensen.</p>
-      <div class="ifixit"><span>Cómo cambiar un enchufe, paso a paso.</span><a class="btn btn-contorno" href="https://es.ifixit.com/Search?query=cambiar+enchufe" target="_blank" rel="noopener">Ver en iFixit</a></div>
-    </div>
-  </div>
-</article>
-
-<article class="tema" id="s4">
-  <div class="contenedor">
-    <figure class="ilustracion"><figcaption>Aquí irá el dibujo del radiador con la válvula de purga marcada.</figcaption></figure>
-    <div class="contenido">
-      <p class="numero">04</p>
-      <h2>Agua, calefacción y caldera</h2>
-      <h3>Grifo que gotea</h3>
-      <p>Casi siempre es la junta o el cartucho. Cierra la llave de paso bajo el fregadero o el lavabo, desmonta la cabeza del grifo y cambia la goma que esté gastada. Lleva la pieza vieja a la tienda para comprar la igual.</p>
-      <h3>Purgar los radiadores</h3>
-      <p>Si el radiador está frío arriba y caliente abajo, tiene aire dentro. Para sacarlo:</p>
-      <ol>
-        <li>Enciende la calefacción, espera a que el radiador esté caliente y luego apaga.</li>
-        <li>Pon un trapo debajo de la válvula de purga.</li>
-        <li>Abre la válvula con la llave de purga, despacio.</li>
-        <li>Cuando salga agua sin silbidos, ciérrala.</li>
-      </ol>
-      <h3>Caldera de gas nueva</h3>
-      <p>La caldera se instaló hace un par de meses, así que lo importante es tener a mano los papeles:</p>
-      <ul>
-        <li><strong>Certificado de instalación:</strong> lo entrega la empresa que la instaló. Guárdalo con el resto de documentos del piso.</li>
-        <li><strong>Garantía:</strong> suele venir con la factura. Anota la fecha de compra y el plazo.</li>
-        <li><strong>Revisión anual:</strong> la primera suele tocar al cabo de un año. Mira en la garantía si exige una revisión con fecha concreta.</li>
-      </ul>
-      <p>Si no encuentras los papeles, pide una copia a la empresa instaladora. Suelen tenerla en su archivo.</p>
-      <h3>Presión de la caldera</h3>
-      <p>El manómetro muestra la presión del agua. Lo normal suele estar entre 1 y 1,5 bar, pero revisa la etiqueta de la caldera o el manual. Si baja mucho, rellena con el grifo de llenado siguiendo las instrucciones. Si se repite, avisa a un técnico.</p>
-      <h3>Fuga de agua o cisterna que no para</h3>
-      <p>Si la cisterna no deja de llenarse, suele fallar la válvula de flotador. Cierra la llave de paso de la cisterna y cámbiala si hace falta. Si hay una fuga en la pared o el techo, cierra la llave de paso general y avisa a la comunidad.</p>
-      <div class="ifixit"><span>Grifos que gotean y purgar radiadores.</span><a class="btn btn-contorno" href="https://es.ifixit.com/Search?query=grifo+que+gotea" target="_blank" rel="noopener">Ver en iFixit</a></div>
-    </div>
-  </div>
-</article>
-
-<article class="tema" id="s5">
-  <div class="contenedor">
-    <figure class="ilustracion"><figcaption>Aquí irán cuatro viñetas: marcar, taladrar, meter el taco y atornillar.</figcaption></figure>
-    <div class="contenido">
-      <p class="numero">05</p>
-      <h2>Tornillos, tacos y colgar cosas</h2>
-      <h3>Destornilladores: hacia qué lado girar</h3>
-      <ul>
-        <li><strong>Para apretar:</strong> gira en el sentido de las agujas del reloj.</li>
-        <li><strong>Para aflojar:</strong> gira al revés, en sentido contrario a las agujas.</li>
-      </ul>
-      <p>Usa siempre el destornillador de la punta que encaje en la cabeza del tornillo. Si la punta resbala, cambia de medida antes de forzar.</p>
-      <h3>Broca y taco: cómo elegirlos</h3>
-      <p>La broca debe tener <strong>el mismo diámetro que el taco</strong>. Si la broca es más estrecha, el taco no entrará. Si es más ancha, no agarrará. Mira el número impreso en el envase del taco y búscalo en la broca.</p>
-      <h3>Tipo de pared y taco recomendado</h3>
-      <div class="cuerpo">
-        <table>
-          <thead>
-            <tr><th>Pared</th><th>Qué taco usar</th><th>Qué broca usar</th></tr>
-          </thead>
-          <tbody>
-            <tr><td>Ladrillo hueco</td><td>Taco de nylon o de expansión, de 6 u 8 mm</td><td>Broca de muro, sin percutor o con percutor suave</td></tr>
-            <tr><td>Hormigón</td><td>Taco de expansión o de nylon, de 6 u 8 mm</td><td>Broca de widia con percutor</td></tr>
-            <tr><td>Pladur o tabique hueco</td><td>Taco basculante o de mariposa</td><td>Broca de madera o de metal</td></tr>
-            <tr><td>Azulejo</td><td>Taco de nylon, tras hacer el agujero</td><td>Broca de widia para azulejo, sin percutor</td></tr>
-          </tbody>
-        </table>
-      </div>
-      <p>Si no estás seguro de qué pared tienes, da un golpe suave con los nudillos. Si suena hueca, es pladur. Si suena sólida y firme, es muro u hormigón.</p>
-      <h3>Atornillar paso a paso</h3>
-      <ol>
-        <li>Marca con el lápiz el punto donde irá el taco, con un nivel si hace falta.</li>
-        <li>Taladra con la broca del tamaño del taco, despacio y sin forzar.</li>
-        <li>Limpia el polvo del agujero y mete el taco con un golpe suave, hasta que quede al ras.</li>
-        <li>Atornilla, apretando sin pasarte.</li>
-      </ol>
-      <h3>Cinta de doble cara</h3>
-      <p>Sirve para cuadros ligeros y ganchos, nunca para algo pesado. Limpia y seca bien la superficie, presiona la pieza durante 30 segundos y espera una hora antes de colgar nada.</p>
-      <p>Para quitarla sin dejar marca, estira la cinta despacio y en paralelo a la pared, sin tirar hacia fuera. Si se resiste, calienta un poco la cinta con el secador.</p>
-      <div class="ifixit"><span>Tacos, tornillos y brocas, con guías.</span><a class="btn btn-contorno" href="https://es.ifixit.com/Search?query=taco+y+tornillo+pared" target="_blank" rel="noopener">Ver en iFixit</a></div>
-    </div>
-  </div>
-</article>
-
-<article class="tema" id="s6">
-  <div class="contenedor">
-    <figure class="ilustracion"><figcaption>Aquí irá una puerta con una bisagra dibujada.</figcaption></figure>
-    <div class="contenido">
-      <p class="numero">06</p>
-      <h2>Puertas y ventanas</h2>
-      <h3>Puerta que roza</h3>
-      <p>Si la puerta roza el suelo o el marco, casi siempre hay que ajustar las bisagras. Abre la puerta y mira en qué bisagra roza:</p>
-      <ul>
-        <li>Si baja por un lado, ajusta un poco el tornillo de la bisagra de arriba.</li>
-        <li>Si roza por arriba, mira el tornillo de la bisagra de abajo.</li>
-      </ul>
-      <p>Afloja un poco cada tornillo y mueve la puerta a mano antes de volver a apretar. Ve de a poco: media vuelta cada vez basta.</p>
-      <h3>Cerradura atascada</h3>
-      <p>Una gota de aceite lubricante en el ojo de la cerradura suele bastar. Evita el aceite de cocina, porque se espesa y acaba atascando más. Si la llave cuesta mucho girar, no fuerces. Avisa a un cerrajero.</p>
-      <h3>Ventana que no cierra bien</h3>
-      <p>Comprueba primero si hay algo atascado en el marco o en el cierre. Si lo que pasa es que entra aire o hace frío, revisa la goma o burlete del marco: si está cuarteada o despegada, cámbiala. Es barato y se nota enseguida en la calefacción.</p>
-      <div class="ifixit"><span>Bisagras y cerraduras, paso a paso.</span><a class="btn btn-contorno" href="https://es.ifixit.com/Search?query=bisagra+puerta" target="_blank" rel="noopener">Ver en iFixit</a></div>
-    </div>
-  </div>
-</article>
-
-<article class="tema" id="s7">
-  <div class="contenedor">
-    <figure class="ilustracion"><figcaption>Aquí irá una sartén y una cuchara de palo.</figcaption></figure>
-    <div class="contenido">
-      <p class="numero">07</p>
-      <h2>Cocina y vitrocerámica</h2>
-      <h3>Vitrocerámica sin rayarla</h3>
-      <ul>
-        <li>Limpia cada día con un paño húmedo y un poco de lavavajillas o de limpiador específico para vitro.</li>
-        <li>Para restos pegados, usa rascador de vitro con la vitro fría o tibia. Nunca con la vitro muy caliente.</li>
-        <li>No arrastres ollas ni sartenes: levántalas. Un grano de arena basta para rayar.</li>
-        <li>Para manchas de azúcar o plástico derretido, espera a que se enfríe un poco, retíralo con el rascador y limpia después.</li>
-        <li>Si la vitro se usa a diario, un limpiador específico una vez por semana le sienta bien.</li>
-      </ul>
-      <h3>Desatascar el fregadero</h3>
-      <p>Primero prueba con agua muy caliente y un chorro de lavavajillas. Si no baja, pon el desatascador de ventosa, tapa el desagüe con un trapo para que haga presión y bombea unas diez veces. Si sigue atascado, mira si hay un sifón bajo el fregadero: quítalo con un cubo debajo y límpialo.</p>
-      <div class="aviso"><p>No uses sosa cáustica salvo que sepas bien lo que haces: es peligrosa.</p></div>
-      <h3>Cal en la cafetera o el hervidor</h3>
-      <p>Llena el recipiente con agua y vinagre de limpieza a partes iguales. Deja actuar un rato, aclara varias veces con agua limpia y pon una vez más solo agua para quitar cualquier sabor.</p>
-      <div class="ifixit"><span>Desatascos y limpieza de la cocina.</span><a class="btn btn-contorno" href="https://es.ifixit.com/Search?query=desatascar+fregadero" target="_blank" rel="noopener">Ver en iFixit</a></div>
-    </div>
-  </div>
-</article>
-
-<article class="tema" id="s8">
-  <div class="contenedor">
-    <figure class="ilustracion"><figcaption>Aquí irán una camiseta, un jersey y unos vaqueros.</figcaption></figure>
-    <div class="contenido">
-      <p class="numero">08</p>
-      <h2>Lavadora y ropa</h2>
-      <p>La etiqueta de cada prenda manda sobre cualquier truco. Si dice que no va en secadora, no va. Lo que sigue son pautas generales.</p>
-      <div class="cuerpo">
-        <table>
-          <thead>
-            <tr><th>Tipo de ropa</th><th>Temperatura</th><th>Qué usar</th></tr>
-          </thead>
-          <tbody>
-            <tr><td>Blancas</td><td>60 °C o más</td><td>Detergente de blancos y percarbonato, según la dosis del envase</td></tr>
-            <tr><td>De color</td><td>30 a 40 °C</td><td>Detergente de color, sin lejía. Mejor sin percarbonato, o haz una prueba antes</td></tr>
-            <tr><td>Vaqueros</td><td>30 °C, del revés</td><td>Programa de jeans, centrifugado suave y secado al aire</td></tr>
-          </tbody>
-        </table>
-      </div>
-      <h3>Vaqueros, con más cuidado</h3>
-      <p>Dales la vuelta antes de meterlos, para que el color se gaste menos. Usa medio vaso de vinagre en el compartimento del suavizante: ayuda a fijar el color y a que no suelten tanto tinte. Tiéndelos a la sombra y no sobrecargues la lavadora.</p>
-      <h3>Mantenimiento de la lavadora</h3>
-      <p>Cada uno o dos meses, pon un ciclo vacío a 60 °C con una taza de vinagre o de bicarbonato. Luego limpia el filtro, que suele estar abajo de la lavadora y puede tener pelusas o monedas. Y seca bien la goma de la puerta para que no huela a humedad.</p>
-      <div class="aviso"><p><strong>Nunca mezcles lejía con vinagre ni con amoníaco.</strong> Lo explico con más detalle en el tema de productos de limpieza.</p></div>
-      <div class="ifixit"><span>Filtro y mantenimiento de lavadoras.</span><a class="btn btn-contorno" href="https://es.ifixit.com/Search?query=limpiar+filtro+lavadora" target="_blank" rel="noopener">Ver en iFixit</a></div>
-    </div>
-  </div>
-</article>
-
-<article class="tema" id="s9">
-  <div class="contenedor">
-    <figure class="ilustracion"><figcaption>Aquí irá una botella de pulverizador con una gota dibujada.</figcaption></figure>
-    <div class="contenido">
-      <p class="numero">09</p>
-      <h2>Productos de limpieza</h2>
-      <h3>Qué hace cada producto</h3>
-      <ul>
-        <li><strong>Vinagre de limpieza:</strong> disuelve la cal y los restos de jabón. No lo uses en mármol ni en piedra natural, porque puede estropearla.</li>
-        <li><strong>Bicarbonato:</strong> limpia con suavidad, quita olores y no raya. Va bien para fregaderos, azulejos y el fondo de la lavadora.</li>
-        <li><strong>Percarbonato de sodio:</strong> blanquea sin cloro. Con agua caliente libera oxígeno, y por eso va bien con la ropa blanca.</li>
-        <li><strong>Amoníaco:</strong> desengrasa cristales y superficies. Úsalo siempre en una zona ventilada, y nunca en un espacio cerrado.</li>
-      </ul>
-      <h3>Mezclas que nunca se hacen</h3>
-      <div class="aviso">
-        <ul>
-          <li><strong>Lejía con amoníaco:</strong> libera gases tóxicos. Es la combinación más peligrosa de esta sección.</li>
-          <li><strong>Lejía con vinagre:</strong> libera cloro. Tampoco.</li>
-          <li><strong>Vinagre con bicarbonato:</strong> solo hace espuma y no limpia más. Si quieres usar los dos, aplica uno, aclara y después el otro.</li>
-        </ul>
-      </div>
-      <h3>Desengrasante casero básico</h3>
-      <p>Es una versión sencilla para el día a día, no la fórmula oficial de ningún producto comercial. Necesitas:</p>
-      <ul>
-        <li>1 litro de agua tibia</li>
-        <li>1 cucharada sopera de bicarbonato</li>
-        <li>1 cucharadita de lavavajillas líquido</li>
-      </ul>
-      <p>Mezcla todo en una botella con pulverizador y agita antes de usar. Sirve para cocina, azulejos, encimeras y fregadero. No lo uses en mármol ni en madera sin barnizar. Prueba siempre antes en una zona poco visible.</p>
-      <div class="ifixit"><span>Consejos de limpieza y productos.</span><a class="btn btn-contorno" href="https://es.ifixit.com/Search?query=limpieza+casa" target="_blank" rel="noopener">Ver en iFixit</a></div>
-    </div>
-  </div>
-</article>
-
-<article class="tema" id="s10">
-  <div class="contenedor">
-    <figure class="ilustracion"><figcaption>Aquí irán una gota de agua y una hoja.</figcaption></figure>
-    <div class="contenido">
-      <p class="numero">10</p>
-      <h2>Humedades, moho y ventilación</h2>
-      <p>El moho casi siempre viene de la condensación: el vapor de la ducha, de cocinar o de secar la ropa se queda pegado a las paredes frías. Con unos hábitos sencillos se evita la mayoría de los problemas.</p>
-      <ul>
-        <li>Ventila de 10 a 15 minutos al día, con las ventanas abiertas de par en par. Mejor eso que dejarlas entreabiertas toda la tarde.</li>
-        <li>Pon el extractor cuando cocines o te duches, y déjalo un rato después.</li>
-        <li>No seques la ropa dentro de casa sin ventilar.</li>
-        <li>Deja un poco de espacio entre los muebles y la pared, para que el aire circule.</li>
-      </ul>
-      <h3>Si aparece moho</h3>
-      <p>Pequeñas manchas en la silicona del baño se limpian con agua y lejía diluida, con guantes y ventilando. Usa lejía sola, nunca mezclada con otros productos. Si la mancha vuelve o la pared está húmeda al tacto, no es un problema de limpieza: avisa a la comunidad o a un profesional para revisar la causa.</p>
-      <div class="ifixit"><span>Moho y humedades en paredes.</span><a class="btn btn-contorno" href="https://es.ifixit.com/Search?query=moho+humedad+pared" target="_blank" rel="noopener">Ver en iFixit</a></div>
-    </div>
-  </div>
-</article>
-
-<article class="tema" id="s11">
-  <div class="contenedor">
-    <figure class="ilustracion"><figcaption>Aquí irán iconos de calendario, uno por frecuencia.</figcaption></figure>
-    <div class="contenido">
-      <p class="numero">11</p>
-      <h2>Calendario de mantenimiento</h2>
-      <p>No hace falta hacerlo todo a la vez. Repartir las tareas evita que se acumulen.</p>
-      <div class="cuerpo">
-        <table>
-          <thead>
-            <tr><th>Frecuencia</th><th>Tarea</th></tr>
-          </thead>
-          <tbody>
-            <tr><td>Semanal</td><td>Limpiar la vitro, los fregaderos y el baño. Vaciar el cubo de la basura</td></tr>
-            <tr><td>Semanal</td><td>Ventilar el piso cada día y revisar la nevera</td></tr>
-            <tr><td>Mensual</td><td>Limpiar el filtro de la lavadora y la campana extractora</td></tr>
-            <tr><td>Mensual</td><td>Revisar que no haya fugas bajo el fregadero y la cisterna</td></tr>
-            <tr><td>Trimestral</td><td>Ciclo de la lavadora vacío con vinagre o bicarbonato</td></tr>
-            <tr><td>Trimestral</td><td>Revisar la goma de puertas y ventanas</td></tr>
-            <tr><td>Anual</td><td>Revisión de la caldera, según lo que marque la garantía</td></tr>
-            <tr><td>Anual</td><td>Purgar los radiadores antes del invierno</td></tr>
-          </tbody>
-        </table>
-      </div>
-      <p>Si lo apuntas en el móvil con una alarma, cada tarea llega sola y no se pierde en la lista.</p>
-    </div>
-  </div>
-</article>
-
-<article class="tema" id="s12">
-  <div class="contenedor">
-    <figure class="ilustracion"><figcaption>Aquí irán pictogramas de emergencia: luz, agua y gas.</figcaption></figure>
-    <div class="contenido">
-      <p class="numero">12</p>
-      <h2>Emergencias</h2>
-      <h3>Se ha ido la luz</h3>
-      <ol>
-        <li>Mira si se ha caído el diferencial o un magnetotérmico en el cuadro. Sube lo que esté bajado.</li>
-        <li>Si la luz no vuelve, mira si se ha quedado sin suministro en la calle. Si es así, espera.</li>
-        <li>Si el problema sigue, llama a tu compañía eléctrica o a un electricista.</li>
-      </ol>
-      <h3>Fuga de agua</h3>
-      <ol>
-        <li>Cierra la llave de paso general.</li>
-        <li>Si es una cisterna o un grifo, cierra su llave de paso individual.</li>
-        <li>Pon un cubo o toallas para contener el agua.</li>
-        <li>Avisa a la comunidad si la fuga viene de otra vivienda o de la tubería general.</li>
-      </ol>
-      <h3>Olor a gas</h3>
-      <div class="aviso">
-        <ol>
-          <li><strong>No enciendas ni apagues</strong> la luz, ni uses el móvil dentro de la casa.</li>
-          <li>Cierra la llave de corte del gas, si sabes dónde está.</li>
-          <li>Abre ventanas y sal de casa.</li>
-          <li>Desde fuera, llama al <strong>112</strong>.</li>
-        </ol>
-        <p>No intentes buscar la fuga tú sola.</p>
-      </div>
-      <h3>Teléfonos útiles</h3>
-      <ul>
-        <li><strong>Emergencias:</strong> 112</li>
-        <li><strong>Electricista:</strong> guarda aquí el número de tu electricista de confianza</li>
-        <li><strong>Fontanero:</strong> guarda aquí el número de tu fontanero de confianza</li>
-        <li><strong>Cerrajero:</strong> guarda aquí el número de un cerrajero de confianza</li>
-        <li><strong>Compañía de gas:</strong> el número viene en la factura o en el contrato</li>
-        <li><strong>Administración de la finca:</strong> guarda aquí el número de contacto</li>
-      </ul>
-    </div>
-  </div>
-</article>
-
-<article class="tema" id="extra">
-  <div class="contenedor">
-    <figure class="ilustracion"><figcaption>Aquí irá una fachada de palacio con su tejado, o una lámpara de araña.</figcaption></figure>
-    <div class="contenido">
-      <p class="numero">+</p>
-      <h2>Extra: cómo mantener Versalles en pie</h2>
-      <p>Una guía de broma, para cuando la vida parisina de las películas y los libros pide un poco de mantenimiento. Versalles, Notre-Dame y los tejados de zinc no se cuidan solos, y tampoco nuestras casas. Estas son las recomendaciones.</p>
-      <ol>
-        <li><strong>Tejado limpio y revisado.</strong> Las canaletas atascadas por hojas son el enemigo número uno de cualquier palacio. Revisa los desagües dos veces al año.</li>
-        <li><strong>La Galería de los Espejos, sin prisa y sin humedad.</strong> Ventila con cabeza: abre cuando haga menos calor fuera y cierra antes de que llueva.</li>
-        <li><strong>Las estatuas no se suben a las fuentes.</strong> Vale para los jardines de Versalles y para el salón de casa.</li>
-        <li><strong>Las lámparas de araña se limpian con paciencia.</strong> Nada de escaleras improvisadas: pide ayuda y ve de una en una.</li>
-        <li><strong>Nada de goteras, ni en palacios ni en pisos.</strong> Revisa juntas, cisternas y burletes. Es lo que se aprende en los temas 4 y 6.</li>
-        <li><strong>Restauración con cariño.</strong> Antes de pintar encima de algo antiguo, pregunta. A veces lo mejor es limpiar y no tocar.</li>
-        <li><strong>Nunca mezcles lejía con amoníaco.</strong> Esto también se aplica a Versalles, a Notre-Dame y a la cocina de casa.</li>
-      </ol>
-      <div class="ifixit"><span>Mantenimiento de tejados y edificios.</span><a class="btn btn-contorno" href="https://es.ifixit.com/Search?query=mantenimiento+tejado" target="_blank" rel="noopener">Ver en iFixit</a></div>
-    </div>
-  </div>
-</article>
-
-<article class="tema" id="anexo">
-  <div class="contenedor">
-    <figure class="ilustracion"><figcaption>Aquí irá un marco de checklist, para imprimir y poner junto al cuadro eléctrico.</figcaption></figure>
-    <div class="contenido">
-      <p class="numero">✓</p>
-      <h2>Checklist imprimible</h2>
-      <p>Imprime esta página y ponla en la puerta de la nevera o junto al cuadro eléctrico. Marca cada tarea cuando la hagas.</p>
-      <ul class="checklist">
-        <li><label><input type="checkbox"><span>Revisar el cuadro eléctrico y rearmar lo que esté bajado</span></label></li>
-        <li><label><input type="checkbox"><span>Localizar las llaves de paso del agua y del gas</span></label></li>
-        <li><label><input type="checkbox"><span>Limpiar la vitrocerámica con el rascador, sin arrastrar ollas</span></label></li>
-        <li><label><input type="checkbox"><span>Limpiar el filtro de la lavadora y poner un ciclo con vinagre</span></label></li>
-        <li><label><input type="checkbox"><span>Ventilar el piso cada día, 10 o 15 minutos</span></label></li>
-        <li><label><input type="checkbox"><span>Revisar la cisterna y el fregadero por si hay fugas</span></label></li>
-        <li><label><input type="checkbox"><span>Purgar los radiadores antes del invierno</span></label></li>
-        <li><label><input type="checkbox"><span>Guardar los papeles de la caldera: certificado, garantía y factura</span></label></li>
-        <li><label><input type="checkbox"><span>Guardar los números de emergencia en el móvil y en la nevera</span></label></li>
-        <li><label><input type="checkbox"><span>Revisar la goma de puertas y ventanas</span></label></li>
-        <li><label><input type="checkbox"><span>Repasar la caja de herramientas y las pilas</span></label></li>
-      </ul>
-    </div>
-  </div>
-</article>
-
-<section class="dedicatoria" id="dedicatoria" aria-labelledby="titulo-dedicatoria">
-  <div class="contenedor">
-    <p class="etiqueta">Dedicatoria</p>
-    <h2 id="titulo-dedicatoria">Para ti, con cariño</h2>
-    <p>Para ti, mi compañera de piso y amiga: gracias por tantos cafés, tantas charlas y tanta paciencia con mis cosas. Gracias también por ser la persona que mejor sabe cuándo hay que ventilar la casa, y por los gatos que nos dan lecciones cada día, Hamlet y Teseo.</p>
-    <p>Espero que este manual te sirva para algo y te saque alguna sonrisa. Para lo que necesites, aquí sigo.</p>
-    <p class="firma">Fer</p>
-  </div>
-</section>
-
-</main>
+    </main>
+</div>
 
 <footer class="pie">
   <div class="contenedor">

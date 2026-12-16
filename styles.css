@@ -515,3 +515,102 @@ strong { font-weight: 700; }
   .dedicatoria h2, .dedicatoria .etiqueta { color: var(--ink); }
   h2 { break-after: avoid; }
 }
+
+/* Diseño con barra lateral: páginas separadas por tema */
+.layout { display: block; }
+
+.pagina { min-width: 0; padding-bottom: 2rem; }
+
+.pagina > .portada,
+.pagina > .indice,
+.pagina > .dedicatoria { margin: 0; }
+
+.pagina > .tema:first-child { border-top: 0; padding-top: clamp(2.5rem, 6vw, 4rem); }
+
+.lateral {
+  background: var(--olive-tint);
+  border-bottom: 1px solid var(--line);
+}
+
+.lateral summary {
+  cursor: pointer;
+  list-style: none;
+  padding: 1rem 1.25rem;
+  font-family: var(--font-ui);
+  font-weight: 500;
+  font-size: 1.05rem;
+}
+
+.lateral summary::-webkit-details-marker { display: none; }
+
+.lateral nav ol {
+  list-style: none;
+  margin: 0;
+  padding: 0 0.75rem 1rem;
+  max-width: none;
+}
+
+.lateral li { margin: 0; }
+
+.lateral a {
+  display: flex;
+  gap: 0.6rem;
+  align-items: baseline;
+  padding: 0.5rem 0.7rem;
+  border-radius: var(--radius-s);
+  color: var(--ink);
+  text-decoration: none;
+  font-family: var(--font-ui);
+  font-size: 1rem;
+  line-height: 1.3;
+  transition: background-color 200ms ease, color 200ms ease;
+}
+
+.lateral a:hover {
+  background: color-mix(in srgb, var(--olive) 14%, var(--paper));
+}
+
+.lateral a[aria-current="page"] {
+  background: var(--olive);
+  color: var(--paper);
+}
+
+.lateral .n {
+  flex: none;
+  min-width: 1.8rem;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 0.85rem;
+  color: var(--burgundy);
+  font-variant-numeric: tabular-nums;
+}
+
+.lateral a[aria-current="page"] .n { color: var(--paper); }
+
+@media (min-width: 960px) {
+  .layout {
+    display: grid;
+    grid-template-columns: 17rem minmax(0, 1fr);
+    align-items: start;
+  }
+
+  .lateral {
+    position: sticky;
+    top: 3.6rem;
+    height: calc(100vh - 3.6rem);
+    overflow-y: auto;
+    border-bottom: 0;
+    border-right: 1px solid var(--line);
+  }
+
+  .lateral summary { display: none; }
+
+  .lateral nav ol { padding-top: 1.25rem; }
+
+  .pagina .contenedor { width: min(100% - 3.5rem, 980px); }
+}
+
+@media print {
+  .lateral { display: none; }
+  .layout { display: block; }
+}
