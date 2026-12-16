@@ -1,0 +1,160 @@
+:root {
+  --papel: #faf7f2;
+  --tinta: #2b2622;
+  --suave: #6b625a;
+  --acento: #8a5a3c;
+  --linea: #e4dcd1;
+  --azul-parisino: #2f4a66;
+  --serif: Georgia, "Times New Roman", serif;
+  --sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  background: var(--papel);
+  color: var(--tinta);
+  font-family: var(--serif);
+  font-size: 1.05rem;
+  line-height: 1.7;
+}
+
+a { color: var(--acento); }
+
+h1, h2, h3 { font-family: var(--serif); line-height: 1.25; }
+h2 { font-size: 1.7rem; margin-top: 0; border-bottom: 1px solid var(--linea); padding-bottom: 0.4rem; }
+h3 { font-size: 1.2rem; margin: 1.6rem 0 0.4rem; color: var(--azul-parisino); }
+
+.portada {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 4rem 1.5rem 2rem;
+  text-align: center;
+}
+
+.kicker {
+  font-family: var(--sans);
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  font-size: 0.8rem;
+  color: var(--acento);
+  margin: 0;
+}
+
+.portada h1 { font-size: 2.6rem; margin: 0.4rem 0 1rem; }
+
+.intro { color: var(--suave); font-style: italic; }
+
+.buscador { margin: 2rem auto 0; max-width: 560px; text-align: left; }
+.buscador label { display: block; font-family: var(--sans); font-size: 0.9rem; color: var(--suave); margin-bottom: 0.4rem; }
+.buscador-fila { display: flex; gap: 0.5rem; }
+.buscador input {
+  flex: 1;
+  padding: 0.7rem 0.9rem;
+  font: inherit;
+  border: 1px solid var(--linea);
+  border-radius: 6px;
+  background: #fff;
+  color: var(--tinta);
+}
+.buscador button {
+  padding: 0.7rem 1.2rem;
+  font-family: var(--sans);
+  font-size: 0.95rem;
+  border: none;
+  border-radius: 6px;
+  background: var(--azul-parisino);
+  color: #fff;
+  cursor: pointer;
+}
+.buscador button:hover { background: #243a52; }
+
+.indice {
+  max-width: 760px;
+  margin: 1.5rem auto;
+  padding: 1.2rem 1.5rem;
+  background: #fff;
+  border: 1px solid var(--linea);
+  border-radius: 8px;
+}
+.indice h2 { font-size: 1.2rem; border: none; margin-bottom: 0.5rem; }
+.indice ol { margin: 0; padding-left: 1.2rem; columns: 2; column-gap: 2rem; }
+.indice li { break-inside: avoid; margin-bottom: 0.3rem; font-family: var(--sans); font-size: 0.92rem; }
+.indice a { text-decoration: none; }
+.indice a:hover { text-decoration: underline; }
+
+main {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 0 1.5rem;
+}
+
+section { margin: 3rem 0; }
+
+ul, ol { padding-left: 1.4rem; }
+li { margin-bottom: 0.35rem; }
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1rem 0;
+  font-family: var(--sans);
+  font-size: 0.92rem;
+  background: #fff;
+}
+th, td {
+  border: 1px solid var(--linea);
+  padding: 0.55rem 0.7rem;
+  text-align: left;
+  vertical-align: top;
+}
+th { background: #f3ede4; font-weight: 600; }
+
+.ifixit {
+  font-family: var(--sans);
+  font-size: 0.9rem;
+  margin-top: 1.2rem;
+  padding: 0.6rem 0.9rem;
+  background: #eef3f8;
+  border-left: 3px solid var(--azul-parisino);
+  border-radius: 4px;
+}
+
+.checklist { list-style: none; padding-left: 0; }
+.checklist label { display: flex; gap: 0.6rem; align-items: flex-start; font-family: var(--sans); font-size: 0.95rem; }
+.checklist input { margin-top: 0.35rem; }
+
+.dedicatoria {
+  background: #fff;
+  border: 1px solid var(--linea);
+  border-radius: 8px;
+  padding: 1.5rem 1.8rem;
+}
+.dedicatoria .firma { text-align: right; font-style: italic; margin-top: 1.5rem; }
+
+footer {
+  max-width: 760px;
+  margin: 3rem auto 2rem;
+  padding: 1rem 1.5rem 0;
+  border-top: 1px solid var(--linea);
+  font-family: var(--sans);
+  font-size: 0.82rem;
+  color: var(--suave);
+}
+footer p { margin: 0.3rem 0; }
+
+@media (max-width: 600px) {
+  .portada h1 { font-size: 2rem; }
+  .indice ol { columns: 1; }
+  .buscador-fila { flex-direction: column; }
+}
+
+@media print {
+  body { background: #fff; font-size: 11pt; }
+  .buscador, .indice, .ifixit { display: none; }
+  section { page-break-inside: avoid; margin: 1.5rem 0; }
+  h2 { page-break-after: avoid; }
+}
