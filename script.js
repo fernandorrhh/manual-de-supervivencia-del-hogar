@@ -1,6 +1,6 @@
 // Buscador que abre resultados en iFixit (es.ifixit.com) con el término escrito.
 (function () {
-  var form = document.getElementById('buscador-ifixit');
+  var form = document.getElementById('buscar');
   var input = document.getElementById('termino');
   if (!form || !input) return;
 
