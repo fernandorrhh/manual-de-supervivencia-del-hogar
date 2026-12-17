@@ -1,73 +1,716 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="es">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Inicio · Manual del hogar</title>
-  <meta name="description" content="Manual práctico para el día a día de la casa.">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Hind+Madurai:wght@400;500;600;700&family=Lora:ital,wght@0,400;0,500;0,600;1,400&family=Montserrat:wght@600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css">
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>Manual de supervivencia del hogar</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#fbfbfc; --surface:#ffffff; --ink:#15171c; --muted:#5b6068;
+    --line:#e3e5e8; --line-strong:#c9ccd2;
+    --accent:#1e40af; --accent-ink:#ffffff; --accent-soft:#eaf0fe;
+    --warn-bg:#fdf3e3; --warn-ink:#6b4a08; --warn-line:#e8cf9f;
+    --danger-bg:#fdecec; --danger-ink:#7a1d1d; --danger-line:#efc4c4;
+    --ok:#166534;
+    --radius:14px;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#101114; --surface:#17191e; --ink:#f2f3f5; --muted:#a6abb5;
+      --line:#26292f; --line-strong:#3a3e46;
+      --accent:#7aa2ff; --accent-ink:#0b1226; --accent-soft:#1b2745;
+      --warn-bg:#2e2410; --warn-ink:#f0d49a; --warn-line:#57451c;
+      --danger-bg:#331818; --danger-ink:#f3b8b8; --danger-line:#5c2a2a;
+      --ok:#7fd6a4;
+    }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  @media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} *{transition:none !important} }
+  body{
+    margin:0; background:var(--bg); color:var(--ink);
+    font-family:"Archivo", system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size:17px; line-height:1.55;
+    padding-bottom:max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px));
+    -webkit-font-smoothing:antialiased;
+  }
+  button,input,select{font:inherit; color:inherit}
+  button{cursor:pointer}
+  :focus-visible{outline:3px solid var(--accent); outline-offset:2px; border-radius:6px}
+
+  .wrap{max-width:1160px; margin:0 auto; padding:0 20px 72px}
+
+  /* ---------- Cabecera ---------- */
+  header{padding:44px 0 8px; max-width:760px}
+  h1{font-size:clamp(34px,6vw,54px); line-height:1.05; letter-spacing:-.02em; font-weight:800; margin:0 0 16px}
+  .dedication{font-size:19px; color:var(--muted); margin:0; max-width:34em}
+  .dedication strong{color:var(--ink); font-weight:600}
+  .sign{margin-top:14px; font-weight:600}
+
+  /* ---------- Urgencias ---------- */
+  .urgent{
+    margin:34px 0 8px; border:1px solid var(--danger-line); background:var(--danger-bg);
+    border-radius:var(--radius); padding:20px 22px; color:var(--danger-ink);
+  }
+  .urgent h2{font-size:18px; margin:0 0 10px; letter-spacing:-.01em}
+  .urgent ul{margin:0; padding-left:20px}
+  .urgent li{margin:6px 0}
+  .urgent strong{font-weight:700}
+
+  /* ---------- Disposición principal ---------- */
+  .layout{display:grid; grid-template-columns:400px 1fr; gap:56px; margin-top:36px; align-items:start}
+  .col-index{position:sticky; top:20px}
+
+  .search{position:relative}
+  .search svg{position:absolute; left:14px; top:50%; transform:translateY(-50%); width:20px; height:20px; stroke:var(--muted); fill:none; stroke-width:2; stroke-linecap:round}
+  .search input{
+    width:100%; min-height:52px; padding:12px 14px 12px 44px; border-radius:12px;
+    border:1px solid var(--line-strong); background:var(--surface); font-size:17px;
+  }
+  .search input::placeholder{color:var(--muted)}
+
+  .tabs{display:flex; flex-wrap:wrap; gap:4px 20px; margin:18px 0 6px; border-bottom:1px solid var(--line)}
+  .tabs button{
+    background:none; border:0; padding:10px 2px; min-height:44px; font-weight:600; font-size:15px;
+    color:var(--muted); border-bottom:3px solid transparent; margin-bottom:-1px;
+  }
+  .tabs button[aria-pressed="true"]{color:var(--ink); border-bottom-color:var(--accent)}
+
+  .problem-list{list-style:none; margin:0; padding:0}
+  .problem-list li{border-bottom:1px solid var(--line)}
+  .problem-list button{
+    width:100%; text-align:left; background:none; border:0; padding:18px 6px; min-height:44px;
+    display:block; border-radius:8px;
+  }
+  .problem-list button:hover{background:var(--surface)}
+  .problem-list .p-title{display:block; font-weight:700; font-size:18px; letter-spacing:-.01em; line-height:1.3}
+  .problem-list .p-desc{display:block; color:var(--muted); font-size:15px; margin-top:3px; line-height:1.45}
+  .problem-list button[aria-current="true"] .p-title{color:var(--accent)}
+  .no-results{color:var(--muted); padding:22px 6px}
+
+  /* ---------- Guía ---------- */
+  .guide{min-width:0}
+  .back{
+    display:none; background:none; border:1px solid var(--line-strong); border-radius:10px;
+    padding:10px 16px; min-height:44px; font-weight:600; margin-bottom:20px; background:var(--surface);
+  }
+  .guide h2{font-size:clamp(28px,4.4vw,40px); line-height:1.12; letter-spacing:-.02em; margin:0 0 12px; font-weight:800}
+  .guide .intro{font-size:18px; color:var(--muted); margin:0 0 26px; max-width:36em}
+  .guide h3{font-size:19px; margin:36px 0 12px; letter-spacing:-.01em}
+  .guide p{margin:0 0 14px; max-width:38em}
+  .guide ul.plain{margin:0 0 14px; padding-left:22px; max-width:38em}
+  .guide ul.plain li{margin:7px 0}
+
+  .needs{border-top:1px solid var(--line); border-bottom:1px solid var(--line); padding:16px 0; margin:0 0 8px}
+  .needs .needs-label{font-weight:700; font-size:15px; margin-bottom:8px}
+  .needs ul{list-style:none; margin:0; padding:0; display:flex; flex-wrap:wrap; gap:6px 22px}
+  .needs li{font-size:16px}
+  .needs li .from-kit{color:var(--accent); font-weight:600; font-size:14px}
+
+  .warn{border:1px solid var(--warn-line); background:var(--warn-bg); color:var(--warn-ink); border-radius:var(--radius); padding:18px 20px; margin:22px 0}
+  .warn .warn-title{font-weight:800; margin-bottom:6px}
+  .warn p{margin:0; max-width:none}
+
+  .mode-switch{display:flex; gap:10px; margin:26px 0 6px; flex-wrap:wrap}
+  .mode-switch button{
+    border:1px solid var(--line-strong); background:var(--surface); border-radius:10px;
+    padding:10px 18px; min-height:44px; font-weight:600;
+  }
+  .mode-switch button[aria-pressed="true"]{background:var(--ink); color:var(--bg); border-color:var(--ink)}
+
+  ol.steps{list-style:none; counter-reset:step; margin:14px 0 0; padding:0}
+  ol.steps li{
+    counter-increment:step; position:relative; padding:18px 0 18px 58px;
+    border-bottom:1px solid var(--line); max-width:40em;
+  }
+  ol.steps li:last-child{border-bottom:0}
+  ol.steps li::before{
+    content:counter(step); position:absolute; left:0; top:16px;
+    width:36px; height:36px; border-radius:50%; border:2px solid var(--ink);
+    display:flex; align-items:center; justify-content:center; font-weight:800; font-size:16px;
+  }
+  ol.steps .step-title{font-weight:700; display:block; margin-bottom:2px}
+  ol.steps .step-body{color:var(--muted)}
+  ol.steps .step-body strong{color:var(--ink)}
+
+  .walk{display:none; border:1px solid var(--line-strong); border-radius:var(--radius); background:var(--surface); padding:26px 24px; margin-top:18px}
+  .walk.on{display:block}
+  .walk .progress{height:6px; background:var(--line); border-radius:3px; overflow:hidden; margin-bottom:20px}
+  .walk .progress div{height:100%; background:var(--accent); transition:width .25s ease}
+  .walk .walk-count{font-size:14px; font-weight:700; color:var(--muted); margin-bottom:8px}
+  .walk .walk-title{font-size:24px; font-weight:800; letter-spacing:-.01em; line-height:1.2; margin-bottom:8px}
+  .walk .walk-body{font-size:18px; color:var(--muted)}
+  .walk .walk-body strong{color:var(--ink)}
+  .walk-nav{display:flex; gap:10px; margin-top:26px}
+  .walk-nav button{flex:1; min-height:52px; border-radius:12px; font-weight:700; border:1px solid var(--line-strong); background:var(--surface)}
+  .walk-nav button.primary{background:var(--accent); color:var(--accent-ink); border-color:var(--accent)}
+  .walk-nav button:disabled{opacity:.4; cursor:default}
+
+  .diagram{margin:24px 0; padding:22px; border:1px solid var(--line); border-radius:var(--radius); background:var(--surface)}
+  .diagram svg{display:block; width:100%; height:auto}
+  .diagram figcaption{color:var(--muted); font-size:15px; margin-top:14px}
+  figure.diagram{margin-left:0; margin-right:0}
+
+  table{width:100%; border-collapse:collapse; margin:14px 0 6px; font-size:16px}
+  th,td{text-align:left; padding:12px 14px 12px 0; border-bottom:1px solid var(--line); vertical-align:top}
+  th{font-size:14px; color:var(--muted); font-weight:700; border-bottom:2px solid var(--line-strong)}
+  td:first-child{font-weight:700; white-space:nowrap}
+
+  .helper{border:1px solid var(--line-strong); border-radius:var(--radius); background:var(--surface); padding:22px; margin:22px 0}
+  .helper h3{margin-top:0}
+  .helper .fields{display:grid; grid-template-columns:1fr 1fr; gap:14px}
+  .helper label{display:block; font-weight:700; font-size:15px; margin-bottom:6px}
+  .helper select{width:100%; min-height:50px; border:1px solid var(--line-strong); border-radius:10px; padding:10px 12px; background:var(--bg); font-size:16px}
+  .helper .result{margin-top:18px; background:var(--accent-soft); border-radius:10px; padding:16px 18px; font-size:17px}
+  .helper .result strong{font-weight:800}
+
+  .size-row{display:flex; flex-wrap:wrap; gap:10px; margin:12px 0}
+  .size-row button{min-width:64px; min-height:50px; border-radius:10px; border:1px solid var(--line-strong); background:var(--surface); font-weight:800; font-size:17px}
+  .size-row button[aria-pressed="true"]{background:var(--ink); color:var(--bg); border-color:var(--ink)}
+
+  .stop-box{border:1px solid var(--line-strong); border-radius:var(--radius); padding:20px 22px; margin:30px 0 0}
+  .stop-box h3{margin-top:0}
+  .stop-box ul{margin:0; padding-left:22px}
+  .stop-box li{margin:7px 0}
+
+  /* ---------- Caja de herramientas y lavadora ---------- */
+  .below{margin-top:76px; border-top:2px solid var(--ink); padding-top:40px}
+  .below h2{font-size:clamp(26px,4vw,36px); letter-spacing:-.02em; margin:0 0 12px; font-weight:800}
+  .below .lead{color:var(--muted); font-size:18px; max-width:38em; margin:0 0 10px}
+  .kit-grid{display:grid; grid-template-columns:1fr 1fr; gap:0 56px; margin-top:16px}
+  .kit-item{padding:18px 0; border-bottom:1px solid var(--line)}
+  .kit-item .k-name{font-weight:800; font-size:17px}
+  .kit-item .k-use{color:var(--muted); margin-top:2px}
+  .kit-item .k-use strong{color:var(--ink)}
+
+  .formula{border:1px dashed var(--line-strong); border-radius:var(--radius); padding:24px; margin-top:22px; background:var(--surface)}
+  .formula h3{margin:0 0 8px; font-size:19px}
+  .formula p{color:var(--muted); margin:0 0 18px; max-width:38em}
+  .formula .line{border-bottom:1px solid var(--line-strong); height:38px; display:flex; align-items:flex-end; padding-bottom:4px; color:var(--muted); font-size:15px; font-weight:600}
+  .formula .lines{display:grid; grid-template-columns:1fr 1fr; gap:6px 36px}
+
+  footer{margin-top:72px; border-top:1px solid var(--line); padding-top:24px; color:var(--muted); max-width:40em}
+  footer strong{color:var(--ink)}
+
+  @media (max-width: 880px){
+    .layout{grid-template-columns:1fr; gap:10px}
+    .col-index{position:static}
+    .guide{display:none}
+    body.guide-open .guide{display:block}
+    body.guide-open .col-index{display:none}
+    .back{display:inline-block}
+    .kit-grid{grid-template-columns:1fr}
+    .helper .fields{grid-template-columns:1fr}
+    .formula .lines{grid-template-columns:1fr}
+    td:first-child{white-space:normal}
+    header{padding-top:30px}
+  }
+  @media print{
+    .search,.tabs,.mode-switch,.walk-nav,.back{display:none}
+    .guide{display:block}
+    .col-index{display:none}
+    .layout{grid-template-columns:1fr}
+  }
+</style>
 </head>
 <body>
+<div class="wrap">
 
-<header class="barra">
-  <div class="contenedor">
-    <a class="marca" href="index.html">Manual del hogar</a>
-  </div>
-</header>
+  <header>
+    <h1>Manual de supervivencia del hogar</h1>
+    <p class="dedication"><strong>Para Alba.</strong> Para que la casa siga siendo tuya también cuando algo se tuerza: un cuadro que colgar, un radiador frío, un grifo que gotea a las once de la noche. Busca por lo que te pasa, no por el nombre técnico. Casi todo tiene arreglo sencillo, y lo que no lo tiene, aquí te dice cuándo parar y llamar.</p>
+    <p class="sign">Fer</p>
+  </header>
 
-<div class="layout">
-    <details class="lateral" open>
-      <summary>Temas del manual</summary>
-      <nav aria-label="Temas del manual">
-        <ol>
-          <li><a href="index.html" aria-current="page">Inicio</a></li>
-          <li><a href="empezar.html">Antes de empezar</a></li>
-          <li><a href="electricidad-agua.html">Electricidad y agua</a></li>
-          <li><a href="arreglos.html">Arreglos en casa</a></li>
-          <li><a href="cocina-ropa-limpieza.html">Cocina, ropa y limpieza</a></li>
-          <li><a href="mantenimiento-emergencias.html">Mantenimiento y emergencias</a></li>
-          <li><a href="extras.html">Extras</a></li>
-        </ol>
-      </nav>
-    </details>
+  <section class="urgent" aria-labelledby="urgent-title">
+    <h2 id="urgent-title">Si es urgente, esto primero</h2>
+    <ul>
+      <li><strong>Sale agua sin parar:</strong> cierra la llave general del agua. Suele estar junto a la entrada o en la cocina, con una palanca o una rueda. Después, respira y busca la fuga con calma.</li>
+      <li><strong>Huele a gas:</strong> no toques interruptores ni enchufes, abre ventanas, sal de casa con los gatos y llama al <strong>112</strong> desde fuera.</li>
+      <li><strong>Chispas, humo o olor a quemado eléctrico:</strong> baja el interruptor general del cuadro eléctrico si puedes hacerlo sin tocar nada mojado, y llama al <strong>112</strong>.</li>
+    </ul>
+  </section>
 
-    <main class="pagina">
-<div class="inicio">
-<section class="portada" id="inicio">
-  <div class="contenedor">
-    <div>
-      <h1>Del hogar, con cariño</h1>
-      <p class="lead">Lo que hace falta saber para que una casa funcione: pequeños arreglos, limpieza sin sustos y qué hacer cuando algo falla. Cada tema enlaza a iFixit para ver guías con más detalle.</p>
+  <div class="layout">
+    <div class="col-index">
+      <div class="search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+        <input id="search" type="search" placeholder="Buscar: radiador, taco, goteo, diferencial…" aria-label="Buscar en el manual">
+      </div>
+      <nav class="tabs" id="tabs" aria-label="Filtrar por tema"></nav>
+      <ul class="problem-list" id="problemList"></ul>
+      <p class="no-results" id="noResults" hidden>Nada con esas palabras. Prueba con «agua», «colgar» o «luz», o mira la lista completa quitando el filtro.</p>
     </div>
 
-    <form class="buscador" id="buscar" role="search">
-      <label for="termino">Busca cualquier arreglo en iFixit</label>
-      <div class="buscador-fila">
-        <input type="search" id="termino" name="termino" placeholder="Ej.: grifo que gotea, bisagra de puerta" autocomplete="off" required>
-        <button class="btn" type="submit">Buscar</button>
+    <main class="guide" id="guide" aria-live="polite"></main>
+  </div>
+
+  <section class="below" aria-labelledby="kit-title">
+    <h2 id="kit-title">Tu caja, pieza a pieza</h2>
+    <p class="lead">Esto es lo que tienes en casa y para qué sirve cada cosa. Si un arreglo de este manual pide algo de la caja, lo verás marcado como «de tu caja».</p>
+    <div class="kit-grid" id="kitGrid"></div>
+  </section>
+
+  <section class="below" aria-labelledby="washer-title">
+    <h2 id="washer-title">La lavadora, a la manera de Fer</h2>
+    <p class="lead">Fer no usa detergente ni suavizante convencionales: pone la lavadora con sus propias mezclas. Esa parte no está escrita en ningún sitio todavía, así que este hueco es para que la complete él a mano antes de entregarte el manual. Nada de inventársela.</p>
+    <div class="formula">
+      <h3>Para completar por Fer</h3>
+      <p>Qué mezcla va en cada compartimento, cuánta cantidad, qué programa para la ropa de diario y qué programa para sábanas y toallas. Y si hay algún truco con el olor o las manchas, también aquí.</p>
+      <div class="lines">
+        <div class="line">Mezcla principal y cantidad</div>
+        <div class="line">Compartimento donde va</div>
+        <div class="line">Programa de diario</div>
+        <div class="line">Programa de sábanas y toallas</div>
+        <div class="line">Trucos y avisos</div>
+        <div class="line">Cada cuánto limpiar el filtro</div>
       </div>
-    </form>
-  </div>
-</section>
+    </div>
+    <p class="lead" style="margin-top:22px">Mientras tanto, si la lavadora no desagua, huele mal o no centrifuga, en la lista de arriba tienes la guía de averías sencillas.</p>
+  </section>
 
-<section class="indice" id="indice" aria-labelledby="titulo-indice">
-  <h2 id="titulo-indice">Los temas</h2>
-  <ol class="rejilla-temas"><li><a class="tarjeta-tema" href="empezar.html"><strong>Antes de empezar</strong><span>Cómo usar el manual, la seguridad básica y las herramientas que conviene tener.</span></a></li><li><a class="tarjeta-tema" href="electricidad-agua.html"><strong>Electricidad y agua</strong><span>El cuadro eléctrico, los enchufes, la calefacción y la caldera.</span></a></li><li><a class="tarjeta-tema" href="arreglos.html"><strong>Arreglos en casa</strong><span>Tornillos, tacos, puertas y ventanas: lo que se arregla con un destornillador.</span></a></li><li><a class="tarjeta-tema" href="cocina-ropa-limpieza.html"><strong>Cocina, ropa y limpieza</strong><span>La vitrocerámica, la lavadora y los productos de limpieza.</span></a></li><li><a class="tarjeta-tema" href="mantenimiento-emergencias.html"><strong>Mantenimiento y emergencias</strong><span>Humedades, el calendario de tareas y qué hacer cuando algo falla.</span></a></li><li><a class="tarjeta-tema" href="extras.html"><strong>Extras</strong><span>Cómo mantener Versalles en pie, el checklist para imprimir y la dedicatoria.</span></a></li></ol>
-</section>
-</div>
-    </main>
+  <footer>
+    <p><strong>Una última cosa.</strong> Este manual cubre los arreglos pequeños y seguros. Todo lo que implique abrir una instalación eléctrica, tocar gas o desmontar fontanería empotrada no es un arreglo casero: es trabajo de profesional, y en un piso de alquiler normalmente lo paga la propiedad. Pedirlo no es rendirse, es lo correcto.</p>
+  </footer>
+
 </div>
 
-<footer class="pie">
-  <div class="contenedor">
-    <p>Contenido de consulta práctica. Ante cualquier duda de seguridad con electricidad, gas o agua, consulta a un profesional.</p>
-    <p>Las guías enlazadas pertenecen a iFixit. Este manual solo enlaza a sus búsquedas; no copia sus textos ni sus imágenes.</p>
-  </div>
-</footer>
+<script>
+"use strict";
 
-<script src="script.js"></script>
+/* ---------- Diagramas ---------- */
+function diagramGiro(){
+  return '<figure class="diagram"><svg viewBox="0 0 640 220" role="img" aria-label="Diagrama: girar en sentido horario aprieta el tornillo y al contrario lo afloja">'
+  + '<g fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round">'
+  + '<circle cx="160" cy="105" r="62"/><path d="M118 105h84M160 63v84"/>'
+  + '<path d="M205 52a68 68 0 0 1 22 38"/><path d="M232 74l-4 18-16-8"/>'
+  + '<circle cx="480" cy="105" r="62"/><path d="M438 105h84M480 63v84"/>'
+  + '<path d="M435 52a68 68 0 0 0-22 38"/><path d="M408 74l4 18 16-8"/>'
+  + '</g>'
+  + '<text x="160" y="205" text-anchor="middle" font-size="19" font-weight="700" fill="currentColor">Aprieta</text>'
+  + '<text x="480" y="205" text-anchor="middle" font-size="19" font-weight="700" fill="currentColor">Afloja</text>'
+  + '</svg><figcaption>Como las agujas del reloj para apretar. Al revés para aflojar. Vale para tornillos, tuercas y la mayoría de llaves de paso.</figcaption></figure>';
+}
+function diagramBroca(){
+  return '<figure class="diagram"><svg viewBox="0 0 640 230" role="img" aria-label="Diagrama: la broca y el taco deben tener el mismo diámetro">'
+  + '<g fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">'
+  + '<path d="M90 60h300l34 22-34 22H90z"/><path d="M150 60l26 44M205 60l26 44M260 60l26 44M315 60l26 44"/>'
+  + '<path d="M90 150h300v44H90z"/><path d="M120 150v44M160 150v44M200 150v44M240 150v44M280 150v44M320 150v44M360 150v44"/>'
+  + '<path d="M470 60v44M470 150v44"/><path d="M458 72l12-12 12 12M458 182l12 12 12-12"/>'
+  + '</g>'
+  + '<text x="240" y="42" text-anchor="middle" font-size="18" font-weight="700" fill="currentColor">Broca</text>'
+  + '<text x="240" y="222" text-anchor="middle" font-size="18" font-weight="700" fill="currentColor">Taco</text>'
+  + '<text x="498" y="132" font-size="18" font-weight="700" fill="currentColor">Mismo número</text>'
+  + '</svg><figcaption>Si el taco es del 6, la broca es del 6. El número viene impreso en el envase del taco y grabado en la broca.</figcaption></figure>';
+}
+function diagramRadiador(){
+  return '<figure class="diagram"><svg viewBox="0 0 640 250" role="img" aria-label="Diagrama de un radiador con la válvula de purga en la esquina superior">'
+  + '<g fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">'
+  + '<rect x="110" y="55" width="380" height="140" rx="10"/>'
+  + '<path d="M170 55v140M230 55v140M290 55v140M350 55v140M410 55v140"/>'
+  + '<path d="M110 215v22M490 215v22"/>'
+  + '<circle cx="522" cy="72" r="17"/><path d="M512 72h20M522 62v20"/>'
+  + '<path d="M490 72h15"/>'
+  + '<path d="M522 100v34"/><path d="M512 122c6 10 14 10 20 0"/>'
+  + '</g>'
+  + '<text x="522" y="42" text-anchor="middle" font-size="18" font-weight="700" fill="currentColor">Purgador</text>'
+  + '<text x="505" y="172" text-anchor="middle" font-size="16" fill="currentColor">recipiente debajo</text>'
+  + '<text x="300" y="130" text-anchor="middle" font-size="18" font-weight="700" fill="currentColor">Radiador</text>'
+  + '</svg><figcaption>El purgador está en una esquina superior del radiador, en el extremo contrario a donde entra el agua caliente.</figcaption></figure>';
+}
+
+/* ---------- Contenido ---------- */
+var GUIDES = [
+{
+  id:"colgar", cat:"Colgar y fijar",
+  title:"Quiero colgar un cuadro o una balda",
+  desc:"Elegir entre cinta, Cuelga Fácil o taco, y atornillar sin miedo.",
+  keywords:"cuadro balda estanteria colgar pared taco taladro tornillo gancho espejo",
+  intro:"Primero se decide cómo se sujeta, según el peso y la pared. Taladrar es solo una de las opciones, y para cosas ligeras ni hace falta.",
+  needs:[["Cinta de doble cara o Cuelga Fácil",true],["Tacos y tornillos del set",true],["Metro",true],["Lápiz",""],["Taladro y broca de muro, si toca taladrar",""],["Nivel, o la app de nivel del móvil",""]],
+  warn:"Antes de taladrar, piensa qué hay detrás de la pared. Nunca taladres en vertical sobre un enchufe o un interruptor, ni junto a grifos y bajantes: por ahí suelen pasar cables y tuberías. Si dudas, cambia el sitio unos centímetros.",
+  helper:"colgar",
+  steps:[
+    ["Decide el sistema según el peso","Ligero y pared lisa: cinta de doble cara o Cuelga Fácil. Peso medio o pared rugosa: taco y tornillo. La calculadora de arriba te lo dice en concreto."],
+    ["Marca el punto","Mide con el metro y marca con lápiz. Si son dos puntos, comprueba con el nivel que quedan a la misma altura antes de hacer ningún agujero."],
+    ["Si va con cinta o Cuelga Fácil","Limpia la pared con un paño húmedo y sécala bien. Pega, presiona <strong>30 segundos</strong> y espera <strong>una hora</strong> antes de colgar nada. La espera es la mitad del agarre."],
+    ["Si va con taco, elige broca y taco","La broca debe tener <strong>el mismo diámetro que el taco</strong>. Mira el número del envase y búscalo en la broca."],
+    ["Taladra despacio","Broca perpendicular a la pared, velocidad baja al empezar y sin empujar fuerte: que trabaje la broca. En azulejo, sin percutor y con un trozo de cinta de carrocero sobre el punto para que no resbale."],
+    ["Limpia el agujero y mete el taco","Sopla o aspira el polvo. El taco entra con un golpe suave de martillo y debe quedar <strong>al ras</strong> de la pared, ni hundido ni sobresaliendo."],
+    ["Atornilla sin pasarte","Gira en el sentido de las agujas del reloj. Cuando el tornillo ya no gira con facilidad, para: apretar de más pasa la rosca y el taco deja de agarrar."]
+  ],
+  diagram:"broca",
+  extra:"paredes",
+  fails:["El taco gira dentro del agujero: el agujero quedó grande. Saca el taco, rellena con masilla, deja secar del todo y vuelve a taladrar, o usa un taco un número mayor.","El cuadro queda torcido con cinta: no tires de él hacia fuera para quitarlo. Estira la cinta despacio en paralelo a la pared, como se explica en la guía de pegar sin taladrar."],
+  stop:["La pared suena hueca y el taco normal no agarra: es pladur y necesitas taco basculante o de mariposa, no más fuerza.","Al taladrar sale agua o salta la luz: para, cierra la llave general o baja el interruptor general y llama a un profesional."]
+},
+{
+  id:"destornillador", cat:"Colgar y fijar",
+  title:"No sé qué destornillador usar ni hacia dónde girar",
+  desc:"La regla del reloj y cómo no cargarte la cabeza del tornillo.",
+  keywords:"destornillador girar apretar aflojar estrella plano punta tornillo",
+  intro:"Dos reglas resuelven casi todo: el sentido de giro y que la punta encaje de verdad.",
+  needs:[["Tu set de herramientas",""],["Linterna, para ver bien la cabeza del tornillo",true]],
+  diagram:"giro",
+  steps:[
+    ["Para apretar, como el reloj","Gira en el sentido de las agujas del reloj. Para aflojar, al revés. Vale igual para tuercas y para la mayoría de llaves de paso."],
+    ["La punta tiene que encajar sin bailar","Estrella con estrella, plano con plano, y del tamaño justo. Si la punta se mueve dentro de la cabeza, es pequeña: prueba la siguiente antes de hacer fuerza."],
+    ["Empuja hacia dentro mientras giras","La mano que no gira aprieta el destornillador contra el tornillo. Sin ese empuje, la punta resbala y redondea la cabeza."],
+    ["Si resbala, para","Cada resbalón estropea más la cabeza. Cambia de punta, ilumina con la linterna y vuelve a intentarlo despacio."]
+  ],
+  fails:["La cabeza ya está redondeada: prueba con una punta un poco mayor, o pon un trozo de cinta americana sobre la cabeza para que la punta agarre mejor.","El tornillo no se mueve ni aflojando: un toque de aflojatodo si tienes, diez minutos de espera y giros cortos en ambos sentidos para despegarlo."],
+  stop:["El tornillo sujeta algo eléctrico o de fontanería y no sabes qué hay detrás: no lo fuerces, pregunta antes."]
+},
+{
+  id:"tornillo", cat:"Colgar y fijar",
+  title:"Un tornillo no agarra o gira en vacío",
+  desc:"Taco pasado, agujero grande o rosca comida: cómo recuperarlo.",
+  keywords:"tornillo gira vacio taco pasado agujero grande no agarra suelto",
+  intro:"Casi nunca es culpa tuya: el agujero quedó un poco grande o el taco se pasó de rosca. Tiene tres arreglos, de menor a mayor.",
+  needs:[["Masilla",true],["Tacos y tornillos del set",true],["Palillos de madera o cerillas sin cabeza",""],["Destornillador",""]],
+  steps:[
+    ["Comprueba qué falla","Saca el tornillo. Si el taco gira con él o sale con facilidad, el problema es el agujero, no el tornillo."],
+    ["Arreglo rápido: rellena el taco","Mete dos o tres palillos dentro del taco, recorta lo que sobresalga y vuelve a atornillar. El tornillo aprieta contra la madera y agarra de nuevo. Sirve para cosas ligeras."],
+    ["Arreglo serio: masilla y a empezar","Saca el taco, rellena el agujero con masilla, alisa con una espátula o una tarjeta vieja y deja secar el tiempo que diga el envase. Después taladra de nuevo en el mismo punto."],
+    ["O taco un número mayor","Si el agujero lo permite, un taco del 8 donde había uno del 6 suele resolverlo sin masilla. Recuerda: broca del mismo número que el taco nuevo."],
+    ["Al atornillar, sin pasarte","En cuanto el tornillo oponga resistencia firme, para. La mayoría de tacos pasados se pasan en la última media vuelta de más."]
+  ],
+  fails:["Sigue sin agarrar tras la masilla: mueve el punto dos o tres centímetros y tapa el agujero viejo. En pared de ladrillo hueco, a veces caes justo en el hueco del ladrillo."],
+  stop:["Lo que cuelga es pesado o va sobre la cama o el sofá: no te fíes de un arreglo provisional, usa taco nuevo en agujero nuevo."]
+},
+{
+  id:"pegar", cat:"Colgar y fijar",
+  title:"Quiero pegar o sujetar algo sin taladrar",
+  desc:"Cinta de doble cara, Cuelga Fácil, pegamento, cinta americana y bridas.",
+  keywords:"pegar cinta doble cara cuelga facil pegamento cinta americana bridas sin taladrar gancho",
+  intro:"Tu caja está pensada para esto. Cada cosa tiene su terreno: usar la adecuada es lo que hace que aguante y que luego se quite sin marca.",
+  needs:[["Cinta de doble cara",true],["Cuelga Fácil",true],["Pegamento instantáneo",true],["Cinta americana",true],["Bridas",true]],
+  warn:"El pegamento instantáneo pega la piel en segundos. Úsalo con las manos secas, lejos de los gatos, y guarda el tubo cerrado y en alto. Si se te pegan los dedos, agua tibia con jabón y paciencia, sin tirar.",
+  steps:[
+    ["Cuadros y ganchos ligeros: cinta o Cuelga Fácil","Limpia y seca la pared, pega presionando 30 segundos y espera una hora antes de colgar. Nunca para algo pesado ni sobre papel pintado delicado."],
+    ["Para quitar la cinta sin marca","Estira la lengüeta despacio y <strong>en paralelo a la pared</strong>, sin tirar hacia fuera. Si se resiste, calienta un poco con el secador y sigue estirando."],
+    ["Piezas pequeñas rotas: pegamento instantáneo","Una gota basta; más cantidad no pega más, pega peor. Junta las piezas, presiona 30 segundos sin mover y deja reposar antes de usar. No sirve para superficies que se doblan ni para lo que va a cargar peso."],
+    ["Arreglo temporal o sujeción fuerte: cinta americana","Aguanta mucho y se adapta a todo, pero deja residuo si se queda semanas y puede levantar pintura al quitarla. Ideal para salir del paso, no como solución definitiva a la vista."],
+    ["Cables y cosas que abrazar: bridas","Pasa la brida, aprieta hasta que sujete sin estrangular el cable y corta el sobrante a ras. Para deshacerla, corta la brida, no tires."]
+  ],
+  fails:["La cinta se despega a los días: casi siempre es polvo, grasa o humedad en la pared, o se colgó el peso antes de la hora de espera. Limpia con alcohol, seca y repite.","Queda residuo de cinta americana: un paño con un poco de aceite o alcohol, frotando suave, lo suele quitar sin dañar la pintura."],
+  stop:["Lo que quieres colgar pesa más de lo que aguanta tu mano sin esfuerzo o es de cristal: eso va con taco y tornillo, no con cinta."]
+},
+{
+  id:"agujero", cat:"Colgar y fijar",
+  title:"Quiero tapar un agujero o una marca en la pared",
+  desc:"Masilla, secado y lijado suave para que no se note.",
+  keywords:"tapar agujero masilla pared marca grieta pintar",
+  intro:"Con la masilla de tu caja se tapan los agujeros de tacos y las marcas pequeñas. El secreto es no tener prisa con el secado.",
+  needs:[["Masilla",true],["Una tarjeta vieja o espátula pequeña",""],["Lija fina o estropajo suave",""],["Paño húmedo",""]],
+  steps:[
+    ["Prepara el agujero","Saca el taco viejo si sigue dentro: atornilla un tornillo unas vueltas y tira de él con unos alicates. Quita el polvo suelto con el paño."],
+    ["Rellena en dos veces si es profundo","Empuja la masilla dentro con la tarjeta, dejando un pelín de exceso sobre la superficie. Si el agujero es hondo, rellena, deja secar y da una segunda pasada: de una sola vez se hunde al secar."],
+    ["Deja secar del todo","El tiempo lo dice el envase. Si pintas o lijas antes, la masilla se arrastra y queda peor."],
+    ["Lija suave y limpia","Pasa la lija fina con movimientos amplios hasta que al tacto no se note el borde. Quita el polvo con el paño húmedo."],
+    ["Pinta solo si hace falta","En blanco mate apenas se nota sin pintar. Si pintas, da primero una pasada muy diluida sobre la masilla para que no chupe la pintura y se marque el parche."]
+  ],
+  fails:["La masilla se agrieta al secar: capa demasiado gruesa. Lija, rellena la grieta con una capa fina y deja secar de nuevo."],
+  stop:["La grieta es larga, crece con el tiempo o atraviesa la pared: eso ya no es masilla, avisa a la propiedad."]
+},
+{
+  id:"radiador", cat:"Calefacción y luz",
+  title:"El radiador está frío o hace ruido",
+  desc:"Purgar el aire, en orden y sin inundar el suelo.",
+  keywords:"radiador frio purga purgar aire calefaccion ruido gorgoteo caliente",
+  intro:"Si el radiador calienta por abajo y está frío por arriba, o hace ruido de agua, casi seguro que tiene aire dentro. Purgarlo son cinco minutos.",
+  needs:[["Llave de purgador o destornillador plano, según el modelo",""],["Un recipiente bajo o un vaso",""],["Un trapo o papel de cocina",""],["Linterna, para ver la válvula",true]],
+  diagram:"radiador",
+  steps:[
+    ["Comprueba lo básico primero","Que la llave del radiador esté abierta (girando al contrario del reloj) y que la calefacción esté encendida y pidiendo calor. Si todo el radiador está frío y los demás calientan, suele ser esa llave cerrada."],
+    ["Apaga la calefacción y espera","Con la calefacción apagada y el radiador templado, el aire se purga mejor y no te quemas. Diez minutos de espera bastan."],
+    ["Localiza el purgador","Es una válvula pequeña en una esquina superior del radiador, en el extremo contrario a la entrada del agua. Pon el recipiente debajo y el trapo a mano."],
+    ["Abre un cuarto de vuelta","Con la llave de purgador o el destornillador plano, gira despacio al contrario del reloj. Saldrá aire con un silbido. No abras más: con un cuarto de vuelta sobra."],
+    ["Cierra cuando salga agua continua","Primero aire, luego aire con gotas, y al final un chorrito de agua seguido. En ese momento cierra girando como el reloj, firme pero sin forzar."],
+    ["Repite en cada radiador que lo necesite","Empieza por el más cercano a la caldera si la tienes en casa. Si tu calefacción es central, purga igual: el aire es de tu radiador."],
+    ["Si tienes caldera propia, mira la presión","Al purgar baja la presión. En frío debería estar entre 1 y 1,5 bares en el manómetro de la caldera. Si quedó por debajo, hay que rellenar con la llave de llenado de la caldera; si no la localizas con seguridad, no toques y pregunta."]
+  ],
+  fails:["Frío por abajo y caliente por arriba: no es aire, suele ser suciedad acumulada o la llave medio cerrada. Abre la llave del todo; si sigue, es trabajo de profesional.","Vuelve el aire cada pocos días: puede haber una pequeña fuga en el circuito. Apúntalo y avisa a la propiedad o a la comunidad."],
+  stop:["La válvula del purgador está oxidada, no gira o gotea al cerrarla: no fuerces, puedes romperla y vaciar el radiador en el suelo. Llama a un fontanero o avisa a la propiedad."]
+},
+{
+  id:"luz", cat:"Calefacción y luz",
+  title:"Se ha ido la luz o salta el diferencial",
+  desc:"Encontrar qué lo provoca sin tocar nada peligroso.",
+  keywords:"luz diferencial cuadro electrico salta apagon magnetotermico enchufe bombilla",
+  intro:"Cuando salta el diferencial, la casa te está protegiendo de algo. El trabajo es encontrar qué aparato lo provoca, no obligarlo a quedarse arriba.",
+  needs:[["Linterna",true],["Pilas de repuesto para la linterna",true]],
+  warn:"Nunca toques el cuadro eléctrico con las manos mojadas ni descalza sobre suelo húmedo. Y si huele a quemado o hay chispas, no rearmes nada: baja el general y llama al 112.",
+  steps:[
+    ["Mira si es solo tu casa","Asómate a la escalera o mira por la ventana. Si todo el edificio está sin luz, es un corte general: toca esperar, y la linterna es tu mejor amiga."],
+    ["Ve al cuadro y mira qué ha saltado","El diferencial es el interruptor más ancho, con un botón de prueba. Los demás, más estrechos, son los magnetotérmicos de cada circuito: enchufes, cocina, luces."],
+    ["Si saltó un magnetotérmico","Suele ser sobrecarga: demasiadas cosas a la vez en ese circuito, típico con horno, lavadora y calefactor. Apaga algo, sube el interruptor y reparte el consumo."],
+    ["Si saltó el diferencial, desenchufa","Baja el diferencial, desenchufa los aparatos de la zona sospechosa (baño y cocina primero, que hay agua) y vuelve a subirlo. Si aguanta, ve enchufando de uno en uno hasta que salte: ese es el culpable."],
+    ["El culpable queda desenchufado","No lo vuelvas a conectar «a ver si ahora va». Si es un electrodoméstico de la casa, avisa a la propiedad; si es tuyo, a reparar o a sustituir."],
+    ["Para cambiar una bombilla","Apaga el interruptor de la pared, espera a que enfríe si estaba encendida y gira la bombilla al contrario del reloj. La nueva, como el reloj, firme sin forzar. Si es un foco empotrado y no sale con un giro suave, no tires: algunos llevan muelles."]
+  ],
+  fails:["Salta sin nada enchufado y con todo apagado: la avería está en la instalación. Déjalo bajado y avisa a la propiedad o a un electricista.","Salta solo cuando llueve o con mucha humedad: puede entrar agua en alguna caja exterior o en la terraza. Anota cuándo pasa, ayuda mucho al electricista."],
+  stop:["Hay olor a quemado, el cuadro está caliente o se oyen chasquidos: no toques nada más y llama a un electricista o al 112 si hay humo."]
+},
+{
+  id:"fuga", cat:"Agua",
+  title:"Gotea un grifo o una tubería",
+  desc:"Cortar el agua de esa zona, apretar lo justo y saber cuándo avisar.",
+  keywords:"goteo fuga grifo tuberia sifon llave paso agua",
+  intro:"Un goteo pequeño rara vez es una urgencia, pero sí es un aviso. Primero se localiza de dónde sale exactamente; casi siempre es una junta o una tuerca floja.",
+  needs:[["Linterna",true],["Trapo o papel de cocina seco",""],["Un recipiente o cubo",""],["Cinta americana, solo como apaño temporal",true]],
+  steps:[
+    ["Seca y observa","Seca bien la zona con papel y espera unos minutos. El primer punto que se humedece es el origen; el agua engaña porque resbala por la tubería y gotea lejos de la fuga."],
+    ["Localiza la llave de paso de esa zona","Bajo el fregadero y el lavabo suele haber dos llaves pequeñas, una para fría y otra para caliente. Ciérrala girando como el reloj. Si no hay o no cierra, la general está junto a la entrada o en la cocina."],
+    ["Si gotea por una tuerca del sifón","Con el agua cerrada y el cubo debajo, aprieta la tuerca <strong>con la mano</strong>, firme pero sin herramienta. Las tuercas de plástico se rajan si se aprietan con llave. Abre el agua y comprueba."],
+    ["Si gotea el grifo por la boca","Suele ser el cartucho o la junta interna. Cerrar la llave de paso de noche evita el goteo y el gasto hasta que se repare. En alquiler, esto lo arregla la propiedad: avisa con una foto o un vídeo corto del goteo."],
+    ["Apaño temporal en una tubería","Seca muy bien, envuelve la zona con cinta americana estirándola y dando varias vueltas solapadas. Es un apaño de horas o días, no una reparación: avisa igualmente."]
+  ],
+  fails:["La llave de paso no gira: no la fuerces con herramientas, puede romperse y convertir un goteo en una inundación. Cierra la general y avisa.","El goteo viene de dentro de la pared o del techo del vecino de abajo: cierra la general y avisa de inmediato a la propiedad y a la comunidad."],
+  stop:["Sale agua a chorro, la tubería está rajada o hay agua cerca de enchufes: cierra la llave general, baja el interruptor de esa zona si hay riesgo eléctrico y llama a la propiedad o al 112 si no controlas la situación."]
+},
+{
+  id:"atasco", cat:"Agua",
+  title:"Se ha atascado el desagüe",
+  desc:"Desatascador, sifón y lo que nunca hay que mezclar.",
+  keywords:"atasco desague fregadero lavabo ducha sifon desatascador pelo",
+  intro:"La mayoría de atascos son pelo, jabón y grasa a pocos centímetros de la salida. Se resuelven sin productos fuertes.",
+  needs:[["Desatascador de ventosa, si hay en casa",""],["Un cubo",""],["Guantes de fregar",""],["Linterna",true]],
+  warn:"Nunca mezcles productos desatascantes entre sí ni con lejía: la mezcla puede soltar gases peligrosos. Y con gatos en casa, cualquier producto químico se usa con la puerta cerrada y se guarda en alto.",
+  steps:[
+    ["Retira lo visible","Con guantes, quita el pelo y los restos de la rejilla o del tapón. En la ducha, esto solo resuelve la mitad de los atascos."],
+    ["Prueba con agua muy caliente","En cocina, una olla de agua casi hirviendo, echada despacio, deshace la grasa. En lavabo y ducha, agua caliente del grifo unos minutos. No en tuberías de plástico muy viejas con agua hirviendo de golpe."],
+    ["Usa la ventosa como toca","Tapa el rebosadero con un trapo húmedo, cubre la salida con la ventosa y bombea con energía diez o quince veces sin despegarla. El tapón se mueve por el vaivén, no por empujar fuerte una vez."],
+    ["Si sigue, abre el sifón","Cubo debajo, desenrosca las tuercas del sifón con la mano y vacía lo que haya dentro. Es la parte desagradable y la que casi siempre guarda el atasco. Vuelve a montar apretando con la mano y comprueba que no gotea."],
+    ["Prevención sencilla","Rejilla en la ducha, no echar aceite por el fregadero (a una botella y al punto limpio) y agua caliente un minuto tras fregar con mucha grasa."]
+  ],
+  fails:["El atasco vuelve a los pocos días o afecta a varios desagües a la vez: puede ser la bajante del edificio. Eso es de la comunidad, avisa a la propiedad."],
+  stop:["Sale agua sucia por otro desagüe al usar uno, o huele fuerte a alcantarilla en toda la casa: no eches productos, avisa a la propiedad."]
+},
+{
+  id:"lavadora", cat:"Lavadora",
+  title:"La lavadora no desagua, huele o no centrifuga",
+  desc:"Filtro, manguera y reparto de la ropa antes de llamar a nadie.",
+  keywords:"lavadora desagua centrifuga huele filtro manguera ropa mojada",
+  intro:"Tres averías típicas con arreglo casero. Antes de tocar nada, desenchufa la lavadora si vas a abrir el filtro o mover mangueras.",
+  needs:[["Un recipiente bajo o una bandeja",""],["Toallas viejas o trapos",""],["Linterna",true]],
+  warn:"Si hay agua en el tambor y la puerta no abre, no fuerces la puerta: primero vacía por el filtro como se explica abajo. Y nunca metas la mano en el tambor si la máquina está enchufada y en marcha.",
+  steps:[
+    ["No desagua y queda agua dentro","Casi siempre es el filtro atascado: una moneda, una horquilla, un calcetín. Está tras la tapita inferior frontal. Pon toallas y el recipiente, abre la tapa y desenrosca el filtro despacio: saldrá el agua que quede. Limpia el filtro y el hueco con la linterna."],
+    ["Al cerrar el filtro, aprieta bien","Enróscalo hasta el fondo con la mano. Un filtro mal cerrado es la causa número uno de charco tras la limpieza. Pon un lavado corto sin ropa para comprobar que no gotea."],
+    ["No centrifuga y la ropa sale empapada","Suele ser reparto: una sola prenda pesada, como una toalla o un nórdico, desequilibra el tambor y la máquina se protege. Reparte la ropa, añade alguna prenda más o saca la mitad y centrifuga en dos veces."],
+    ["Huele a humedad al abrir","Deja la puerta y el cajetín entreabiertos entre lavados para que seque. Limpia la goma de la puerta por dentro de su pliegue, que ahí se acumula todo, y haz de vez en cuando un lavado vacío caliente con el programa más largo."],
+    ["Vibra y se mueve","Comprueba que no haya una prenda apelotonada y que la lavadora apoye bien las cuatro patas. Una pata floja se ajusta girándola hasta que la máquina no baile al empujarla."]
+  ],
+  fails:["El filtro estaba limpio y sigue sin desaguar: revisa que la manguera de desagüe no esté doblada o aplastada detrás de la máquina.","Marca un error en la pantalla: apúntalo tal cual, con una foto. Ese código le ahorra al técnico media visita."],
+  stop:["Huele a quemado, salta el diferencial al encenderla o pierde agua por debajo tras revisar el filtro: desenchúfala, cierra su llave de agua y avisa a la propiedad si la lavadora es de la casa."]
+}
+];
+
+var KIT = [
+  ["Set de tornillos y tacos","Para colgar con taco. Recuerda la pareja: <strong>broca y taco del mismo número</strong>. Guarda los que sobren por tamaños, que mezclados no hay quien los use."],
+  ["Cuelga Fácil","Para cuadros y ganchos ligeros sin taladrar. Pared limpia y seca, presión de 30 segundos y una hora de espera antes de colgar."],
+  ["Cinta de doble cara","Lo mismo que el Cuelga Fácil, en rollo: recorta lo que necesites. Para quitarla, estira en paralelo a la pared, sin tirar hacia fuera."],
+  ["Pegamento instantáneo","Piezas pequeñas rotas. Una gota basta. Lejos de los gatos y cerrado en alto: pega la piel en segundos."],
+  ["Masilla","Tapar agujeros de tacos y marcas, y rellenar un agujero que quedó grande antes de volver a taladrar. Respeta el tiempo de secado del envase."],
+  ["Cinta americana","El apaño universal: sujeta, sella y sale del paso. Deja residuo si se queda semanas, así que para lo definitivo busca otra solución."],
+  ["Bridas","Ordenar cables y abrazar cosas. Aprieta sin estrangular y corta el sobrante a ras. Para soltar, se corta la brida."],
+  ["Metro","Medir antes de marcar y marcar antes de taladrar. La mitad de los agujeros torcidos nacen de medir a ojo."],
+  ["Linterna y pilas","Para ver dentro del sifón, detrás de la lavadora y en el cuadro eléctrico cuando se va la luz. Revisa las pilas de vez en cuando: una linterna sin pilas es un pisapapeles."],
+  ["La caja","Todo junto y siempre en el mismo sitio. El arreglo empieza por encontrar la herramienta sin vaciar tres cajones."]
+];
+
+var CATS = ["Todo","Colgar y fijar","Calefacción y luz","Agua","Lavadora"];
+
+/* ---------- Estado y render ---------- */
+var state = { cat:"Todo", query:"", guideId:"colgar", mode:"all", step:0 };
+var listEl = document.getElementById("problemList");
+var tabsEl = document.getElementById("tabs");
+var guideEl = document.getElementById("guide");
+var noResultsEl = document.getElementById("noResults");
+
+function esc(s){ return s.replace(/&/g,"&amp;").replace(/</g,"&lt;"); }
+function norm(s){ return s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,""); }
+
+function renderTabs(){
+  tabsEl.innerHTML = CATS.map(function(c){
+    return '<button type="button" data-cat="'+esc(c)+'" aria-pressed="'+(state.cat===c)+'">'+esc(c)+'</button>';
+  }).join("");
+  tabsEl.querySelectorAll("button").forEach(function(b){
+    b.addEventListener("click", function(){ state.cat = b.dataset.cat; renderTabs(); renderList(); });
+  });
+}
+
+function visibleGuides(){
+  var q = norm(state.query.trim());
+  return GUIDES.filter(function(g){
+    if(state.cat !== "Todo" && g.cat !== state.cat) return false;
+    if(!q) return true;
+    return norm(g.title+" "+g.desc+" "+g.keywords).indexOf(q) !== -1;
+  });
+}
+
+function renderList(){
+  var items = visibleGuides();
+  noResultsEl.hidden = items.length > 0;
+  listEl.innerHTML = items.map(function(g){
+    return '<li><button type="button" data-id="'+g.id+'" aria-current="'+(state.guideId===g.id)+'">'
+      + '<span class="p-title">'+esc(g.title)+'</span>'
+      + '<span class="p-desc">'+esc(g.desc)+'</span></button></li>';
+  }).join("");
+  listEl.querySelectorAll("button").forEach(function(b){
+    b.addEventListener("click", function(){ openGuide(b.dataset.id, true); });
+  });
+}
+
+function helperColgar(){
+  return '<div class="helper" id="helperColgar"><h3>Qué sistema te conviene</h3>'
+    + '<div class="fields">'
+    + '<div><label for="peso">Peso de lo que quieres colgar</label><select id="peso">'
+    + '<option value="ligero">Ligero, menos de 1 kg</option>'
+    + '<option value="medio">Medio, de 1 a 5 kg</option>'
+    + '<option value="pesado">Pesado, más de 5 kg</option></select></div>'
+    + '<div><label for="pared">Cómo es la pared</label><select id="pared">'
+    + '<option value="lisa">Lisa y pintada</option>'
+    + '<option value="rugosa">Rugosa o gotelé</option>'
+    + '<option value="pladur">Pladur, suena hueca</option>'
+    + '<option value="azulejo">Azulejo</option></select></div>'
+    + '</div><p class="result" id="helperResult" aria-live="polite"></p></div>';
+}
+function helperResultText(peso, pared){
+  if(peso === "pesado") return "<strong>Taco y tornillo, sin dudar.</strong> Nada de cinta. Si la pared es pladur, taco basculante o de mariposa, y valora dos puntos de sujeción en vez de uno.";
+  if(peso === "medio"){
+    if(pared === "pladur") return "<strong>Taco basculante o de mariposa.</strong> El taco normal gira en el pladur y no agarra. La cinta se queda corta para este peso.";
+    if(pared === "azulejo") return "<strong>Taco y tornillo taladrando el azulejo</strong>, sin percutor y con cinta de carrocero sobre el punto para que la broca no resbale. La cinta sobre azulejo aguanta poco con este peso.";
+    return "<strong>Taco y tornillo.</strong> Para 1 a 5 kg la cinta puede aguantar un tiempo y fallar un día cualquiera, normalmente de noche.";
+  }
+  if(pared === "rugosa") return "<strong>Cuelga Fácil puede fallar en pared rugosa</strong> porque no apoya del todo. Prueba en una zona discreta o ve directa al taco pequeño, del 5 o del 6.";
+  if(pared === "azulejo") return "<strong>Cinta de doble cara o gancho adhesivo</strong>, con la superficie bien limpia y seca. En azulejo la cinta agarra muy bien y se quita sin marca estirando en paralelo.";
+  if(pared === "pladur") return "<strong>Cinta de doble cara o Cuelga Fácil</strong> para algo ligero, sin problema. Si un día quieres algo más pesado ahí, taco basculante.";
+  return "<strong>Cinta de doble cara o Cuelga Fácil.</strong> Pared limpia y seca, presión de 30 segundos y una hora de espera antes de colgar. Sin agujeros y sin marca al quitarla.";
+}
+
+function extraParedes(){
+  return '<h3>Tipo de pared y taco recomendado</h3>'
+    + '<p>Si no sabes qué pared tienes, da un golpe suave con los nudillos: si suena hueca es pladur; si suena sólida y firme, es muro u hormigón.</p>'
+    + '<table><thead><tr><th>Pared</th><th>Taco</th><th>Broca</th></tr></thead><tbody>'
+    + '<tr><td>Ladrillo hueco</td><td>De nylon o de expansión, del 6 o del 8</td><td>De muro, sin percutor o con percutor suave</td></tr>'
+    + '<tr><td>Hormigón</td><td>De expansión o de nylon, del 6 o del 8</td><td>De widia, con percutor</td></tr>'
+    + '<tr><td>Pladur</td><td>Basculante o de mariposa</td><td>De madera o de metal, sin percutor</td></tr>'
+    + '<tr><td>Azulejo</td><td>De nylon, tras hacer el agujero</td><td>Para azulejo o de widia, sin percutor</td></tr>'
+    + '</tbody></table>'
+    + '<h3>Qué broca y qué tornillo para cada taco</h3>'
+    + '<p>Toca el número del taco. La broca es siempre del mismo número; el tornillo, orientativo: manda lo que diga el envase.</p>'
+    + '<div class="size-row" id="sizeRow" role="group" aria-label="Tamaño del taco">'
+    + [5,6,8,10].map(function(n){ return '<button type="button" data-size="'+n+'" aria-pressed="'+(n===6)+'">'+n+'</button>'; }).join("")
+    + '</div><p id="sizeResult" aria-live="polite"></p>';
+}
+var SCREWS = {5:"tornillo de 3 a 4 mm de grosor",6:"tornillo de 3,5 a 5 mm de grosor",8:"tornillo de 4,5 a 6 mm de grosor",10:"tornillo de 6 a 8 mm de grosor"};
+function sizeText(n){
+  return "Taco del <strong>"+n+"</strong>: broca del <strong>"+n+"</strong> y "+SCREWS[n]+". El tornillo debe atravesar lo que cuelgas y entrar en el taco casi entero.";
+}
+
+function renderGuide(){
+  var g = GUIDES.filter(function(x){ return x.id === state.guideId; })[0] || GUIDES[0];
+  var html = '<button type="button" class="back" id="backBtn">Volver a la lista</button>';
+  html += '<h2>'+esc(g.title)+'</h2><p class="intro">'+esc(g.intro)+'</p>';
+  if(g.needs && g.needs.length){
+    html += '<div class="needs"><div class="needs-label">Qué necesitas</div><ul>'
+      + g.needs.map(function(n){ return '<li>'+esc(n[0])+(n[1] ? ' <span class="from-kit">de tu caja</span>' : '')+'</li>'; }).join("")
+      + '</ul></div>';
+  }
+  if(g.warn) html += '<div class="warn"><div class="warn-title">Ojo con esto</div><p>'+esc(g.warn)+'</p></div>';
+  if(g.helper === "colgar") html += helperColgar();
+  if(g.diagram === "giro") html += diagramGiro();
+  if(g.diagram === "broca") html += diagramBroca();
+  if(g.diagram === "radiador") html += diagramRadiador();
+
+  html += '<div class="mode-switch" role="group" aria-label="Cómo ver los pasos">'
+    + '<button type="button" id="modeAll" aria-pressed="'+(state.mode==="all")+'">Ver todos los pasos</button>'
+    + '<button type="button" id="modeWalk" aria-pressed="'+(state.mode==="walk")+'">Paso a paso, con las manos ocupadas</button></div>';
+
+  if(state.mode === "all"){
+    html += '<ol class="steps">' + g.steps.map(function(s){
+      return '<li><span class="step-title">'+esc(s[0])+'</span><span class="step-body">'+s[1]+'</span></li>';
+    }).join("") + '</ol>';
+  } else {
+    var i = Math.min(state.step, g.steps.length - 1);
+    var pct = Math.round(((i+1)/g.steps.length)*100);
+    html += '<div class="walk on"><div class="progress"><div style="width:'+pct+'%"></div></div>'
+      + '<div class="walk-count">Paso '+(i+1)+' de '+g.steps.length+'</div>'
+      + '<div class="walk-title">'+esc(g.steps[i][0])+'</div>'
+      + '<div class="walk-body">'+g.steps[i][1]+'</div>'
+      + '<div class="walk-nav"><button type="button" id="walkPrev" '+(i===0?"disabled":"")+'>Anterior</button>'
+      + '<button type="button" class="primary" id="walkNext">'+(i===g.steps.length-1 ? "Terminar" : "Siguiente paso")+'</button></div></div>';
+  }
+
+  if(g.extra === "paredes") html += extraParedes();
+
+  if(g.fails && g.fails.length){
+    html += '<h3>Si no funciona</h3><ul class="plain">' + g.fails.map(function(f){ return '<li>'+esc(f)+'</li>'; }).join("") + '</ul>';
+  }
+  if(g.stop && g.stop.length){
+    html += '<div class="stop-box"><h3>Para y pide ayuda si…</h3><ul>'
+      + g.stop.map(function(s){ return '<li>'+esc(s)+'</li>'; }).join("") + '</ul></div>';
+  }
+  guideEl.innerHTML = html;
+
+  var back = document.getElementById("backBtn");
+  if(back) back.addEventListener("click", function(){
+    document.body.classList.remove("guide-open");
+    window.scrollTo({top:0, behavior:"smooth"});
+  });
+  document.getElementById("modeAll").addEventListener("click", function(){ state.mode="all"; renderGuide(); });
+  document.getElementById("modeWalk").addEventListener("click", function(){ state.mode="walk"; state.step=0; renderGuide(); });
+  var prev = document.getElementById("walkPrev"), next = document.getElementById("walkNext");
+  if(prev) prev.addEventListener("click", function(){ if(state.step>0){ state.step--; renderGuide(); } });
+  if(next) next.addEventListener("click", function(){
+    if(state.step < g.steps.length - 1){ state.step++; renderGuide(); }
+    else { state.mode="all"; state.step=0; renderGuide(); }
+  });
+
+  if(g.helper === "colgar"){
+    var peso = document.getElementById("peso"), pared = document.getElementById("pared"), res = document.getElementById("helperResult");
+    function update(){ res.innerHTML = helperResultText(peso.value, pared.value); }
+    peso.addEventListener("change", update); pared.addEventListener("change", update); update();
+  }
+  var sizeRow = document.getElementById("sizeRow");
+  if(sizeRow){
+    var sizeResult = document.getElementById("sizeResult");
+    sizeResult.innerHTML = sizeText(6);
+    sizeRow.querySelectorAll("button").forEach(function(b){
+      b.addEventListener("click", function(){
+        sizeRow.querySelectorAll("button").forEach(function(x){ x.setAttribute("aria-pressed","false"); });
+        b.setAttribute("aria-pressed","true");
+        sizeResult.innerHTML = sizeText(parseInt(b.dataset.size,10));
+      });
+    });
+  }
+}
+
+function openGuide(id, scroll){
+  state.guideId = id; state.mode = "all"; state.step = 0;
+  renderList(); renderGuide();
+  document.body.classList.add("guide-open");
+  if(scroll && window.innerWidth <= 880) window.scrollTo({top:0, behavior:"smooth"});
+}
+
+document.getElementById("search").addEventListener("input", function(e){
+  state.query = e.target.value; renderList();
+});
+
+document.getElementById("kitGrid").innerHTML = KIT.map(function(k){
+  return '<div class="kit-item"><div class="k-name">'+esc(k[0])+'</div><div class="k-use">'+k[1]+'</div></div>';
+}).join("");
+
+renderTabs();
+renderList();
+renderGuide();
+</script>
 </body>
 </html>
