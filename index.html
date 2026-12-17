@@ -37,7 +37,7 @@
   body{
     margin:0; background:var(--bg); color:var(--ink);
     font-family:"Nunito", system-ui, -apple-system, "Segoe UI", sans-serif;
-    font-size:17px; line-height:1.55; padding:26px;
+    font-size:17px; line-height:1.55; padding:clamp(14px,2.4vw,28px);
     -webkit-font-smoothing:antialiased;
   }
   button,input,select{font:inherit; color:inherit}
@@ -47,36 +47,36 @@
 
   /* ---------- Panel de la app ---------- */
   .app{
-    max-width:1300px; margin:0 auto; background:var(--panel); border-radius:38px;
-    box-shadow:var(--shadow); display:grid; grid-template-columns:112px minmax(0,1fr);
+    max-width:1240px; margin:0 auto; background:var(--panel); border-radius:38px;
+    box-shadow:var(--shadow); display:grid; grid-template-columns:118px minmax(0,1fr);
     min-height:calc(100vh - 52px);
   }
-  .main{padding:36px 40px 56px; min-width:0}
+  .main{padding:clamp(26px,3.4vw,42px) clamp(22px,3.6vw,44px) 52px; min-width:0}
 
   /* ---------- Barra lateral ---------- */
   .sidebar{
-    margin:22px 0 22px 22px; background:var(--dark); border-radius:34px; color:#fff;
-    display:flex; flex-direction:column; align-items:stretch; padding:22px 12px 18px;
-    position:sticky; top:22px; height:calc(100vh - 96px); max-height:900px;
+    margin:20px 0 20px 20px; background:var(--dark); border-radius:34px; color:#fff;
+    display:flex; flex-direction:column; align-items:stretch; padding:20px 10px 16px;
+    position:sticky; top:22px; height:calc(100vh - 96px); min-height:560px; max-height:900px;
   }
   .brand{
-    width:52px; height:52px; margin:0 auto 26px; border-radius:50%;
+    width:52px; height:52px; margin:0 auto 22px; border-radius:50%;
     background:#e7133f; display:flex; align-items:center; justify-content:center;
   }
   .brand svg{width:28px; height:28px}
-  .tabs{display:flex; flex-direction:column; gap:6px}
+  .tabs{display:flex; flex-direction:column; gap:8px}
   .tabs button,.side-extra button{
-    background:none; border:0; color:#fff; border-radius:20px; padding:11px 4px 9px;
-    display:flex; flex-direction:column; align-items:center; gap:5px; min-height:44px;
+    background:none; border:0; color:#fff; border-radius:20px; padding:10px 4px; justify-content:center;
+    display:flex; flex-direction:column; align-items:center; gap:5px; min-height:62px;
     font-size:11.5px; font-weight:800; line-height:1.15; text-align:center;
   }
-  .tabs button svg,.side-extra button svg{width:26px; height:26px}
+  .tabs button svg,.side-extra button svg{width:25px; height:25px}
   .tabs button:hover,.side-extra button:hover{background:rgba(255,255,255,.18)}
   .tabs button[aria-pressed="true"]{background:#e7133f; color:#fff}
-  .side-extra{margin-top:auto; display:flex; flex-direction:column; gap:6px; border-top:1px solid rgba(255,255,255,.3); padding-top:14px}
+  .side-extra{margin-top:auto; display:flex; flex-direction:column; gap:8px; border-top:1px solid rgba(255,255,255,.3); padding-top:14px}
 
   /* ---------- Saludo y buscador ---------- */
-  .app-header{display:flex; justify-content:space-between; align-items:flex-start; gap:36px}
+  .app-header{display:flex; justify-content:space-between; align-items:center; gap:32px}
   .greeting{max-width:640px}
   h1{font-size:clamp(38px,5vw,56px); line-height:1.05; letter-spacing:-.02em; font-weight:900; margin:0 0 14px}
   h1 span{color:var(--accent)}
@@ -87,16 +87,18 @@
     width:38px; height:38px; border-radius:50%; background:#e7133f; color:#fff;
     display:inline-flex; align-items:center; justify-content:center; font-weight:900;
   }
-  .search{position:relative; width:340px; flex:none; margin-top:10px}
+  .search{position:relative; width:min(360px,100%); flex:none}
   .search svg{position:absolute; left:20px; top:50%; transform:translateY(-50%); width:21px; height:21px; stroke:var(--muted); fill:none; stroke-width:2.2; stroke-linecap:round}
   .search input{
-    width:100%; min-height:58px; padding:14px 20px 14px 52px; border-radius:999px;
+    width:100%; min-height:56px; padding:14px 52px 14px 52px; border-radius:999px;
     border:0; background:var(--surface); font-size:16.5px; font-weight:700; color:var(--ink);
   }
   .search input::placeholder{color:var(--muted); font-weight:600}
+  .search-clear{position:absolute; right:8px; top:50%; transform:translateY(-50%); width:42px; height:42px; border:0; border-radius:50%; background:var(--surface-2); color:var(--ink); font-size:20px; font-weight:900; line-height:1; display:none; align-items:center; justify-content:center}
+  .search-clear.on{display:flex}
 
   /* ---------- Urgencias: tarjeta destacada ---------- */
-  .urgent{margin:34px 0 8px; background:var(--danger); color:#fff; border-radius:var(--radius); padding:26px 28px}
+  .urgent{margin:32px 0 0; background:var(--danger); color:#fff; border-radius:var(--radius); padding:26px 28px}
   .urgent-head{display:flex; align-items:center; gap:14px; margin-bottom:18px}
   .urgent-head .u-icon{
     width:50px; height:50px; border-radius:16px; background:#e7133f;
@@ -104,23 +106,23 @@
   }
   .urgent-head svg{width:28px; height:28px}
   .urgent h2{font-size:24px; margin:0; font-weight:900; letter-spacing:-.01em}
-  .urgent ul{margin:0; padding:0; list-style:none; display:grid; grid-template-columns:repeat(3,1fr); gap:14px}
-  .urgent li{background:rgba(255,255,255,.16); border-radius:20px; padding:18px; font-size:15.5px; font-weight:600}
+  .urgent ul{margin:0; padding:0; list-style:none; display:grid; grid-template-columns:repeat(3,1fr); gap:14px; align-items:stretch}
+  .urgent li{background:rgba(255,255,255,.16); border-radius:20px; padding:18px; display:flex; flex-direction:column; justify-content:center; font-size:15.5px; font-weight:600}
   .urgent strong{font-weight:900}
 
   /* ---------- Módulos de guías + guía abierta ---------- */
-  .layout{display:grid; grid-template-columns:380px minmax(0,1fr); gap:28px; margin-top:38px; align-items:start}
+  .layout{display:grid; grid-template-columns:372px minmax(0,1fr); gap:26px; margin-top:36px; align-items:start}
   .index-title{font-size:26px; font-weight:900; letter-spacing:-.01em; margin:0 0 18px}
   .problem-list{list-style:none; margin:0; padding:0; display:grid; grid-template-columns:1fr 1fr; gap:14px}
   .problem-list li{display:flex}
   .tile{
     position:relative; flex:1; text-align:left; border:0; border-radius:26px; color:#fff;
-    padding:20px 18px 18px; min-height:172px; display:flex; flex-direction:column;
+    padding:19px 18px 18px; min-height:164px; width:100%; display:flex; flex-direction:column;
     transition:transform .15s ease, box-shadow .15s ease;
   }
   .tile:hover{transform:translateY(-3px)}
-  .tile svg{width:42px; height:42px; stroke-width:1.6}
-  .tile .p-title{display:block; font-weight:900; font-size:17px; line-height:1.25; margin-top:auto; padding-top:16px}
+  .tile svg{width:40px; height:40px; stroke-width:1.6}
+  .tile .p-title{display:block; font-weight:900; font-size:16.5px; line-height:1.28; margin-top:auto; padding-top:18px}
   .tile .p-desc{display:block; font-size:13.5px; font-weight:700; line-height:1.4; margin-top:5px; opacity:.94}
   .tile[aria-current="true"]{box-shadow:inset 0 0 0 3px var(--panel), 0 0 0 3px var(--ink)}
   .tile[aria-current="true"]::after{
@@ -135,10 +137,10 @@
   .no-results{color:var(--muted); font-weight:700; padding:20px 4px}
 
   /* ---------- Guía ---------- */
-  .guide{background:var(--surface); border-radius:32px; padding:34px 36px; min-width:0}
+  .guide{background:var(--surface); border-radius:32px; padding:clamp(24px,3vw,36px); min-width:0}
   .back{
     display:none; background:#e7133f; color:#fff; border:0; border-radius:999px;
-    padding:13px 24px; min-height:48px; font-weight:900; margin-bottom:22px;
+    padding:13px 24px; min-height:52px; font-weight:900; margin-bottom:22px;
   }
   .guide h2{font-size:clamp(28px,3.6vw,38px); line-height:1.15; letter-spacing:-.02em; margin:0 0 12px; font-weight:900}
   .guide .intro{font-size:18px; color:var(--muted); margin:0 0 26px; max-width:38em; font-weight:600}
@@ -150,24 +152,24 @@
   .needs{background:var(--panel); border-radius:24px; padding:20px 22px; margin:0 0 18px}
   .needs .needs-label{font-weight:900; font-size:16px; margin-bottom:12px}
   .needs ul{list-style:none; margin:0; padding:0; display:flex; flex-wrap:wrap; gap:9px}
-  .needs li{background:var(--surface-2); border-radius:999px; padding:8px 15px; font-size:15px; font-weight:700}
+  .needs li{background:var(--surface-2); border-radius:999px; padding:8px 15px; font-size:15px; font-weight:700; min-height:40px; display:inline-flex; align-items:center; gap:6px}
   .needs li .from-kit{color:var(--accent); font-weight:900; font-size:13px}
 
   .warn{background:var(--warn-bg); color:var(--warn-ink); border-radius:24px; padding:20px 22px; margin:20px 0}
   .warn .warn-title{font-weight:900; margin-bottom:6px; font-size:17px}
   .warn p{margin:0; max-width:none; font-weight:600}
 
-  .mode-switch{display:flex; gap:5px; margin:28px 0 18px; background:var(--surface-2); border-radius:999px; padding:5px}
+  .mode-switch{display:flex; gap:5px; margin:26px 0 18px; background:var(--surface-2); border-radius:999px; padding:5px}
   .mode-switch button{
     flex:1; border:0; background:transparent; border-radius:999px;
-    padding:12px 16px; min-height:48px; font-weight:900; color:var(--muted); font-size:15px;
+    padding:12px 16px; min-height:54px; display:flex; align-items:center; justify-content:center; text-align:center; line-height:1.25; font-weight:900; color:var(--muted); font-size:15px;
   }
   .mode-switch button[aria-pressed="true"]{background:var(--panel); color:var(--ink); box-shadow:0 4px 14px rgba(54,54,54,.18)}
 
   ol.steps{list-style:none; counter-reset:step; margin:0; padding:0}
   ol.steps li{
     counter-increment:step; position:relative; background:var(--panel); border-radius:24px;
-    padding:22px 24px 22px 82px; margin-bottom:13px;
+    padding:21px 24px 21px 82px; margin-bottom:12px; min-height:86px; display:flex; flex-direction:column; justify-content:center;
   }
   ol.steps li::before{
     content:counter(step); position:absolute; left:22px; top:20px;
@@ -188,7 +190,7 @@
   .walk .walk-body{font-size:18px; color:var(--muted); font-weight:600}
   .walk .walk-body strong{color:var(--ink)}
   .walk-nav{display:flex; gap:12px; margin-top:30px}
-  .walk-nav button{flex:1; min-height:56px; border-radius:999px; font-weight:900; border:0; background:var(--surface-2); color:var(--ink)}
+  .walk-nav button{flex:1; min-height:58px; padding:12px 16px; border-radius:999px; font-weight:900; border:0; background:var(--surface-2); color:var(--ink)}
   .walk-nav button.primary{background:#e7133f; color:#fff}
   .walk-nav button:disabled{opacity:.4; cursor:default}
 
@@ -198,7 +200,7 @@
   figure.diagram{margin-left:0; margin-right:0}
 
   table{width:100%; border-collapse:collapse; margin:14px 0 6px; font-size:16px; background:var(--panel); border-radius:22px; overflow:hidden}
-  th,td{text-align:left; padding:14px 16px; border-bottom:1px solid var(--line); vertical-align:top}
+  th,td{text-align:left; padding:14px 16px; overflow-wrap:anywhere; border-bottom:1px solid var(--line); vertical-align:top}
   th{font-size:14px; color:var(--muted); font-weight:900}
   tr:last-child td{border-bottom:0}
   td:first-child{font-weight:900}
@@ -208,7 +210,7 @@
   .helper .fields{display:grid; grid-template-columns:1fr 1fr; gap:16px}
   .helper label{display:block; font-weight:900; font-size:15px; margin-bottom:8px}
   .helper select{
-    width:100%; min-height:54px; border:0; border-radius:16px; padding:12px 16px;
+    width:100%; min-height:56px; border:0; border-radius:16px; padding:12px 16px;
     background:var(--surface); font-size:16px; font-weight:700; color:var(--ink);
   }
   .helper .result{margin:20px 0 0; background:var(--pink-soft); border-radius:18px; padding:18px 20px; font-size:17px; font-weight:600; max-width:none}
@@ -216,7 +218,7 @@
 
   .size-row{display:flex; flex-wrap:wrap; gap:12px; margin:14px 0}
   .size-row button{
-    width:60px; height:60px; border-radius:50%; border:0; background:var(--panel);
+    width:58px; height:58px; border-radius:50%; border:0; background:var(--panel);
     font-weight:900; font-size:19px; color:var(--ink);
   }
   .size-row button[aria-pressed="true"]{background:#e7133f; color:#fff}
@@ -229,11 +231,12 @@
   .stop-box li{margin:7px 0}
 
   /* ---------- Caja y lavadora ---------- */
-  .below{margin-top:64px}
+  .below{margin-top:56px}
   .below h2{font-size:clamp(28px,4vw,38px); letter-spacing:-.02em; margin:0 0 12px; font-weight:900}
   .below .lead{color:var(--muted); font-size:18px; max-width:40em; margin:0 0 8px; font-weight:600}
-  .kit-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:16px; margin-top:26px}
-  .kit-item{background:var(--surface); border-radius:26px; padding:24px}
+  .kit-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:16px; margin-top:26px; align-items:stretch}
+  .kit-item:last-child{grid-column:1 / -1}
+  .kit-item{background:var(--surface); border-radius:26px; padding:24px; display:flex; flex-direction:column}
   .k-icon{
     width:54px; height:54px; border-radius:18px; color:#fff; margin-bottom:16px;
     display:flex; align-items:center; justify-content:center;
@@ -243,16 +246,58 @@
   .kit-item .k-use{color:var(--muted); margin-top:5px; font-weight:600; font-size:15.5px}
   .kit-item .k-use strong{color:var(--ink)}
 
-  .formula{background:#e7133f; color:#fff; border-radius:30px; padding:30px; margin-top:26px}
-  .formula h3{margin:0 0 8px; font-size:22px; font-weight:900}
-  .formula p{color:rgba(255,255,255,.92); margin:0 0 22px; max-width:40em; font-weight:600}
-  .formula .lines{display:grid; grid-template-columns:1fr 1fr; gap:13px}
-  .formula .line{
-    background:rgba(255,255,255,.16); border-radius:18px; min-height:72px;
-    display:flex; align-items:flex-start; padding:16px 18px; font-weight:800; font-size:15.5px;
-  }
 
-  footer{margin-top:64px; background:var(--surface); border-radius:26px; padding:26px 28px; color:var(--muted); font-weight:600}
+  /* ---------- Lavadora completa ---------- */
+  .washer-picker{background:var(--surface); border-radius:30px; padding:clamp(22px,3vw,30px); margin-top:26px}
+  .washer-picker h3,.washer-block h3,.drawer-box h3{margin:0 0 8px; font-size:21px; font-weight:900; letter-spacing:-.01em}
+  .washer-picker .hint{color:var(--muted); font-weight:600; margin:0 0 18px}
+  .load-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:12px}
+  .load-grid button{min-height:58px; border:0; border-radius:18px; padding:12px 14px; background:var(--panel); color:var(--ink); font-weight:900; font-size:15.5px; line-height:1.25; display:flex; align-items:center; justify-content:center; text-align:center}
+  .load-grid button[aria-pressed="true"]{background:#e7133f; color:#fff}
+  .load-result{margin:16px 0 0; background:var(--pink-soft); border-radius:20px; padding:19px 21px; font-weight:600; color:var(--ink)}
+  .load-result strong{font-weight:900}
+  .load-result .lr-main{display:block; font-size:18px; font-weight:900; margin-bottom:5px}
+  .washer-grid{display:grid; grid-template-columns:1fr 1fr; gap:16px; margin-top:16px; align-items:stretch}
+  .washer-block{background:var(--surface); border-radius:28px; padding:clamp(22px,3vw,28px)}
+  .washer-block p{margin:0 0 12px; color:var(--muted); font-weight:600}
+  .washer-block ul{margin:0; padding:0; list-style:none}
+  .washer-block li{position:relative; padding:9px 0 9px 28px; font-weight:600; color:var(--muted); border-bottom:1px solid var(--line)}
+  .washer-block li:last-child{border-bottom:0; padding-bottom:2px}
+  .washer-block li::before{content:""; position:absolute; left:2px; top:17px; width:9px; height:9px; border-radius:50%; background:var(--accent)}
+  .washer-block li strong{color:var(--ink); font-weight:900}
+  .drawer-box{background:var(--surface); border-radius:30px; padding:clamp(22px,3vw,30px); margin-top:16px}
+  .drawer{display:grid; grid-template-columns:1fr 1.35fr .8fr; gap:12px; margin:20px 0 6px}
+  .drawer .slot{background:var(--panel); border-radius:22px; padding:20px 18px; text-align:center; display:flex; flex-direction:column; align-items:center; justify-content:flex-start; min-height:168px}
+  .drawer .slot .sym{width:52px; height:52px; border-radius:50%; background:#363636; color:#fff; display:flex; align-items:center; justify-content:center; font-size:21px; font-weight:900; margin-bottom:12px}
+  .drawer .slot.main-slot .sym{background:#e7133f}
+  .drawer .slot .slot-name{font-weight:900; font-size:16.5px; line-height:1.3}
+  .drawer .slot .slot-use{color:var(--muted); font-weight:600; font-size:14.5px; line-height:1.45; margin-top:6px}
+  .drawer-note{color:var(--muted); font-weight:600; margin:14px 0 0}
+  .drawer-note strong{color:var(--ink)}
+  .stain-rows{margin:0; padding:0; list-style:none}
+  .washer-block .stain-rows li::before{display:none}
+  .stain-rows li{display:grid; padding-left:0; grid-template-columns:132px 1fr; gap:14px; padding:11px 0; border-bottom:1px solid var(--line); font-weight:600; color:var(--muted)}
+  .stain-rows li:last-child{border-bottom:0}
+  .stain-rows .stain-name{font-weight:900; color:var(--ink)}
+  .formula{background:#363636; color:#fff; border-radius:30px; padding:clamp(24px,3.4vw,34px); margin-top:16px}
+  .formula h3{margin:0 0 8px; font-size:23px; font-weight:900}
+  .formula>p{color:rgba(255,255,255,.88); margin:0 0 22px; max-width:42em; font-weight:600}
+  .formula .fields{display:grid; grid-template-columns:1fr 1fr; gap:16px}
+  .formula label{display:block; font-weight:900; font-size:14.5px; margin-bottom:8px}
+  .formula input,.formula textarea{width:100%; min-height:54px; border:0; border-radius:16px; padding:13px 16px; background:#fff; color:#363636; font:inherit; font-weight:700; font-size:16px}
+  .formula textarea{min-height:84px; resize:vertical}
+  .formula input::placeholder,.formula textarea::placeholder{color:#7a7a7a; font-weight:600}
+  .formula .wide{grid-column:1 / -1}
+  .formula-actions{display:flex; flex-wrap:wrap; gap:12px; align-items:center; margin-top:20px}
+  .formula-actions button{min-height:54px; border-radius:999px; padding:13px 26px; font-weight:900; border:0}
+  .formula-actions .copy-note{background:#e7133f; color:#fff}
+  .formula-actions .clear-note{background:rgba(255,255,255,.16); color:#fff}
+  .formula-status{font-weight:800; color:#ff83a5; min-height:24px}
+  .washer-faults{display:flex; flex-wrap:wrap; gap:16px; align-items:center; justify-content:space-between; background:var(--pink-soft); border-radius:28px; padding:22px 26px; margin-top:16px}
+  .washer-faults p{margin:0; font-weight:700; max-width:34em}
+  .washer-faults button{min-height:54px; border:0; border-radius:999px; padding:13px 26px; background:#e7133f; color:#fff; font-weight:900; flex:none}
+
+  footer{margin-top:56px; background:var(--surface); border-radius:26px; padding:26px 28px; color:var(--muted); font-weight:600}
   footer p{margin:0; max-width:44em}
   footer strong{color:var(--ink)}
 
@@ -261,30 +306,32 @@
     .layout{grid-template-columns:1fr}
     .problem-list{grid-template-columns:repeat(4,1fr)}
     .kit-grid{grid-template-columns:1fr 1fr}
-    .app-header{flex-direction:column; gap:24px}
-    .search{width:100%; max-width:520px}
+    .app-header{flex-direction:column; align-items:stretch; gap:22px}
+    .search{width:100%; max-width:none}
+    .washer-grid{grid-template-columns:1fr}
   }
 
   /* ---------- Móvil: barra inferior tipo app ---------- */
   @media (max-width: 880px){
     body{padding:0}
     .app{border-radius:0; grid-template-columns:1fr; min-height:100vh; box-shadow:none}
-    .main{padding:28px 18px 128px}
+    .main{padding:24px 16px 124px}
     .sidebar{
       position:fixed; left:14px; right:14px; bottom:calc(12px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
-      top:auto; margin:0; height:auto; max-height:none; z-index:50;
-      border-radius:30px; padding:10px 10px; box-shadow:0 18px 40px rgba(54,54,54,.45);
+      top:auto; margin:0; height:auto; min-height:0; max-height:none; z-index:50;
+      border-radius:30px; padding:8px; box-shadow:0 18px 40px rgba(54,54,54,.45);
     }
     .brand,.side-extra{display:none}
-    .tabs{flex-direction:row; gap:2px}
-    .tabs button{flex:1; padding:9px 2px 7px; font-size:10.5px; border-radius:22px}
+    .tabs{flex-direction:row; gap:4px}
+    .tabs button{flex:1; padding:8px 2px; min-height:58px; font-size:11px; border-radius:22px}
     .tabs button svg{width:24px; height:24px}
-    h1{font-size:42px}
+    h1{font-size:40px}
+    .dedication{font-size:17px}
     .urgent{padding:22px 20px}
     .urgent ul{grid-template-columns:1fr}
-    .problem-list{grid-template-columns:1fr 1fr; gap:13px}
-    .tile{min-height:190px; padding:18px 16px 16px}
-    .guide{display:none; padding:26px 20px; border-radius:28px}
+    .problem-list{grid-template-columns:1fr 1fr; gap:12px}
+    .tile{min-height:182px; padding:18px 16px}
+    .guide{display:none; padding:24px 18px; border-radius:28px}
     body.guide-open .guide{display:block}
     body.guide-open .col-index,
     body.guide-open .app-header,
@@ -292,14 +339,25 @@
     body.guide-open .below,
     body.guide-open footer{display:none}
     body.guide-open .layout{margin-top:0}
-    .back{display:inline-block}
+    .back{display:flex; width:100%; align-items:center; justify-content:center; text-align:center}
     .kit-grid{grid-template-columns:1fr}
     .helper .fields{grid-template-columns:1fr}
-    .formula .lines{grid-template-columns:1fr}
+    .formula .fields{grid-template-columns:1fr}
+    .load-grid{grid-template-columns:1fr 1fr}
+    .drawer{grid-template-columns:1fr}
+    .drawer .slot{min-height:0; padding:18px}
+    .stain-rows li{grid-template-columns:1fr; gap:2px}
+    .washer-faults button{width:100%}
+    .formula-actions button{flex:1}
     .mode-switch{flex-direction:column; border-radius:26px}
-    ol.steps li{padding:20px 20px 20px 74px}
+    ol.steps li{padding:19px 18px 19px 72px; min-height:80px}
     ol.steps li::before{left:18px}
     td:first-child{white-space:normal}
+  }
+  @media (max-width: 380px){
+    .tile .p-title{font-size:15px}
+    .tile .p-desc{font-size:12.5px}
+    .load-grid{grid-template-columns:1fr}
   }
   @media print{
     body{background:#fff; padding:0}
@@ -340,7 +398,8 @@
       </div>
       <div class="search">
         <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
-        <input id="search" type="search" placeholder="Buscar: radiador, taco, goteo, diferencial…" aria-label="Buscar en el manual">
+        <input id="search" type="search" placeholder="Buscar en el manual" aria-label="Buscar en el manual">
+        <button type="button" class="search-clear" id="searchClear" aria-label="Borrar búsqueda">×</button>
       </div>
     </header>
 
@@ -375,21 +434,147 @@
     </section>
 
     <section class="below" id="washerSection" aria-labelledby="washer-title">
-      <h2 id="washer-title">La lavadora, a la manera de Fer</h2>
-      <p class="lead">Fer no usa detergente ni suavizante convencionales: pone la lavadora con sus propias mezclas. Esa parte no está escrita en ningún sitio todavía, así que este hueco es para que la complete él a mano antes de entregarte el manual. Nada de inventársela.</p>
-      <div class="formula">
-        <h3>Para completar por Fer</h3>
-        <p>Qué mezcla va en cada compartimento, cuánta cantidad, qué programa para la ropa de diario y qué programa para sábanas y toallas. Y si hay algún truco con el olor o las manchas, también aquí.</p>
-        <div class="lines">
-          <div class="line">Mezcla principal y cantidad</div>
-          <div class="line">Compartimento donde va</div>
-          <div class="line">Programa de diario</div>
-          <div class="line">Programa de sábanas y toallas</div>
-          <div class="line">Trucos y avisos</div>
-          <div class="line">Cada cuánto limpiar el filtro</div>
+      <h2 id="washer-title">La lavadora, paso a paso</h2>
+      <p class="lead">Poner una lavadora bien es siempre la misma rutina: separar, revisar, cargar sin pasarse y elegir programa. Fer no usa detergente ni suavizante convencionales, pone sus propias mezclas; su nota va al final de esta sección.</p>
+
+      <div class="washer-picker">
+        <h3>¿Qué vas a lavar?</h3>
+        <p class="hint">Toca una opción y te dice programa, temperatura y centrifugado. Si la etiqueta de una prenda dice otra cosa, manda la etiqueta.</p>
+        <div class="load-grid" id="loadGrid" role="group" aria-label="Tipo de colada">
+          <button type="button" data-load="diario" aria-pressed="true">Ropa de diario</button>
+          <button type="button" data-load="blanco" aria-pressed="false">Blanco, sábanas y toallas</button>
+          <button type="button" data-load="color" aria-pressed="false">Color y oscuro</button>
+          <button type="button" data-load="delicada" aria-pressed="false">Delicada y lana</button>
+          <button type="button" data-load="deporte" aria-pressed="false">Deporte y sintético</button>
+          <button type="button" data-load="sucio" aria-pressed="false">Muy sucio</button>
+        </div>
+        <p class="load-result" id="loadResult" aria-live="polite"></p>
+      </div>
+
+      <div class="washer-grid">
+        <div class="washer-block">
+          <h3>Antes de cargar</h3>
+          <ul>
+            <li><strong>Separa en montones:</strong> blanco, color claro, oscuro y delicado. Una prenda roja nueva puede teñir una colada entera: las primeras veces, lávala aparte o con oscuros.</li>
+            <li><strong>Vacía los bolsillos</strong> y mira que no queden pañuelos de papel: uno solo deja pelusa en toda la ropa.</li>
+            <li><strong>Cierra cremalleras y botones</strong>, abrocha los sujetadores y mete lo delicado en una bolsa de red. Así nada se engancha ni se deforma.</li>
+            <li><strong>Del revés</strong> lo oscuro, lo estampado y los vaqueros: el roce del lavado se lo lleva el interior y el color dura más.</li>
+            <li><strong>Sacude cada prenda</strong> antes de meterla, sobre todo con Hamlet y Teseo en casa: la mitad del pelo se queda fuera así.</li>
+          </ul>
+        </div>
+
+        <div class="washer-block">
+          <h3>Cargar sin pasarse</h3>
+          <ul>
+            <li><strong>Tres cuartas partes del tambor, como mucho.</strong> Tiene que caber tu mano abierta encima de la ropa sin apretar. Si va a reventar, la ropa no se mueve y no se lava.</li>
+            <li><strong>Mezcla tamaños:</strong> sábanas con prendas pequeñas dentro, para que no se haga una bola única que salga mojada por dentro.</li>
+            <li><strong>Nunca una sola prenda pesada</strong> (una toalla grande, un nórdico): desequilibra el tambor y la máquina no centrifuga. Añade prendas o parte la colada en dos.</li>
+            <li><strong>Más producto no lava más.</strong> Pasarse deja residuos, olor y la ropa áspera. La cantidad justa es la que anote Fer en su nota.</li>
+          </ul>
         </div>
       </div>
-      <p class="lead" style="margin-top:22px">Mientras tanto, si la lavadora no desagua, huele mal o no centrifuga, en la lista de arriba tienes la guía de averías sencillas.</p>
+
+      <div class="drawer-box">
+        <h3>El cajetín, compartimento a compartimento</h3>
+        <p class="drawer-note" style="margin-top:0">Cada lavadora dibuja los símbolos un poco distinto, pero significan siempre lo mismo:</p>
+        <div class="drawer">
+          <div class="slot">
+            <span class="sym" aria-hidden="true">I</span>
+            <span class="slot-name">Prelavado</span>
+            <span class="slot-use">Solo si eliges un programa con prelavado, para ropa muy sucia. En un lavado normal queda vacío.</span>
+          </div>
+          <div class="slot main-slot">
+            <span class="sym" aria-hidden="true">II</span>
+            <span class="slot-name">Lavado principal</span>
+            <span class="slot-use">Aquí va el producto de lavar en un programa normal, salvo que la nota de Fer diga otro sitio para su mezcla.</span>
+          </div>
+          <div class="slot">
+            <span class="sym" aria-hidden="true">✿</span>
+            <span class="slot-name">Suavizante</span>
+            <span class="slot-use">El de la flor. Fer no usa suavizante convencional: vacío, salvo que su nota indique otra cosa. Nunca lo llenes por encima de la marca.</span>
+          </div>
+        </div>
+        <p class="drawer-note">Si un día usas un producto en cápsula o directamente en el tambor, no pongas nada en el cajetín a la vez. Y si el cajetín acumula restos, sale tirando de él (suele llevar una pestaña): enjuágalo bajo el grifo y vuelve a meterlo.</p>
+      </div>
+
+      <div class="washer-grid">
+        <div class="washer-block">
+          <h3>Manchas: actuar pronto</h3>
+          <ul class="stain-rows">
+            <li><span class="stain-name">Grasa y aceite</span><span>Un poco de producto de lavar platos sobre la mancha, frotar suave y a la lavadora. Cuanto antes, mejor sale.</span></li>
+            <li><span class="stain-name">Café y vino</span><span>Enjuaga enseguida con agua fría, sin frotar fuerte. No la dejes secar antes de lavarla.</span></li>
+            <li><span class="stain-name">Sangre</span><span>Siempre agua fría, nunca caliente: el calor la fija. Remoja en frío y luego lava normal.</span></li>
+            <li><span class="stain-name">Barro</span><span>Déjalo secar del todo, cepilla lo seco y después lava. Mojado, solo se extiende.</span></li>
+            <li><span class="stain-name">Si no sale</span><span>No la seques con calor ni la planches: el calor fija la mancha. Repite el lavado o déjala en remojo y vuelve a intentarlo.</span></li>
+          </ul>
+        </div>
+
+        <div class="washer-block">
+          <h3>Pelo de Hamlet y Teseo</h3>
+          <ul>
+            <li><strong>Antes:</strong> sacude la prenda y pasa el rodillo quitapelusas. El pelo que entra, en buena parte sale pegado a la ropa mojada.</li>
+            <li><strong>Mantas y camas de los gatos,</strong> en una colada aparte de tu ropa, y sacudidas fuera antes de meterlas.</li>
+            <li><strong>Al sacar la ropa,</strong> sacude cada prenda al tender y pasa el rodillo al guardarla si aún queda algo.</li>
+            <li><strong>Después de una colada con mucho pelo,</strong> limpia el pliegue de la goma de la puerta y revisa el filtro: ahí se acumula.</li>
+          </ul>
+        </div>
+
+        <div class="washer-block">
+          <h3>Ropa delicada</h3>
+          <ul>
+            <li><strong>Programa de delicado o lana,</strong> agua fría o 30&nbsp;°C y centrifugado suave o sin centrifugar.</li>
+            <li><strong>En bolsa de red:</strong> sujetadores, medias, prendas con encaje o tirantes que se enredan.</li>
+            <li><strong>Jerséis de lana:</strong> no los cuelgues mojados, se estiran. Sécalos en plano sobre una toalla, dándoles su forma.</li>
+            <li><strong>Ante la duda, a mano</strong> con agua fría y un poco de producto, sin retorcer: apretar suave y secar en plano.</li>
+          </ul>
+        </div>
+
+        <div class="washer-block">
+          <h3>Tender bien</h3>
+          <ul>
+            <li><strong>Saca la ropa en cuanto acabe.</strong> Olvidada dentro, coge olor a humedad y se arruga el doble.</li>
+            <li><strong>Sacude cada prenda</strong> y estírala con las manos antes de tender: así casi no hay que planchar.</li>
+            <li><strong>Camisas y vestidos, en percha.</strong> Pantalones por la cintura, camisetas por el bajo, para que la pinza no marque donde se ve.</li>
+            <li><strong>Color y oscuro, del revés y sin sol directo</strong> si puedes: el sol se come el color.</li>
+            <li><strong>Deja aire entre prendas.</strong> Tender muy junto en un piso húmedo es la receta del olor a cerrado.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="washer-block" style="margin-top:16px">
+        <h3>Que la lavadora dure y no huela</h3>
+        <ul>
+          <li><strong>Al terminar, puerta y cajetín entreabiertos</strong> hasta que se sequen por dentro. Es el gesto que más evita el olor a humedad.</li>
+          <li><strong>La goma de la puerta:</strong> pasa un trapo por dentro de su pliegue de vez en cuando; ahí se quedan agua, pelo y pelusa.</li>
+          <li><strong>El filtro</strong> (tras la tapita inferior): revísalo cada mes más o menos, o antes si desagua mal. Toalla y recipiente bajo antes de abrirlo, que sale el agua que quede.</li>
+          <li><strong>Un lavado vacío caliente</strong> de vez en cuando, con el programa largo, limpia el interior. Sin ropa y sin pasarse de producto.</li>
+          <li><strong>Si vibra o se mueve,</strong> revisa que apoye bien las cuatro patas y que no haya una sola prenda pesada apelotonada.</li>
+        </ul>
+      </div>
+
+      <div class="formula" id="mezclaFer">
+        <h3>La mezcla de Fer</h3>
+        <p>Fer pone la lavadora con sus propias mezclas, sin detergente ni suavizante convencionales. La receta es suya y va de su letra: estos campos son para que la deje escrita aquí en un minuto.</p>
+        <div class="fields">
+          <div><label for="mixMain">Mezcla principal</label><input id="mixMain" type="text" placeholder="Qué es y cómo se prepara" autocomplete="off"></div>
+          <div><label for="mixAmount">Cantidad por lavado</label><input id="mixAmount" type="text" placeholder="Cuánto, y si cambia con la carga" autocomplete="off"></div>
+          <div><label for="mixSlot">Dónde va</label><input id="mixSlot" type="text" placeholder="Compartimento o directo al tambor" autocomplete="off"></div>
+          <div><label for="mixDaily">Programa de diario</label><input id="mixDaily" type="text" placeholder="Programa y temperatura" autocomplete="off"></div>
+          <div><label for="mixSheets">Sábanas y toallas</label><input id="mixSheets" type="text" placeholder="Programa y temperatura" autocomplete="off"></div>
+          <div><label for="mixCare">Cada cuánto limpiar el filtro</label><input id="mixCare" type="text" placeholder="Su ritmo, tal como lo hace él" autocomplete="off"></div>
+          <div class="wide"><label for="mixTips">Trucos y avisos</label><textarea id="mixTips" placeholder="Manchas, olor, qué no mezclar, qué no hacer nunca…"></textarea></div>
+        </div>
+        <div class="formula-actions">
+          <button type="button" class="copy-note" id="copyMix">Copiar la nota</button>
+          <button type="button" class="clear-note" id="clearMix">Vaciar</button>
+          <span class="formula-status" id="mixStatus" aria-live="polite"></span>
+        </div>
+      </div>
+
+      <div class="washer-faults">
+        <p>¿No desagua, huele mal o no centrifuga? Eso tiene su guía, con el filtro y el reparto de la ropa explicados.</p>
+        <button type="button" id="openWasherFaults">Ver averías de la lavadora</button>
+      </div>
     </section>
 
     <footer>
@@ -615,7 +800,7 @@ var GUIDES = [
   id:"lavadora", cat:"Lavadora",
   title:"La lavadora no desagua, huele o no centrifuga",
   desc:"Filtro, manguera y reparto de la ropa antes de llamar a nadie.",
-  keywords:"lavadora desagua centrifuga huele filtro manguera ropa mojada",
+  keywords:"lavadora desagua centrifuga huele filtro manguera ropa mojada poner colada programa temperatura tender manchas pelo gato cajetin separar delicada",
   intro:"Tres averías típicas con arreglo casero. Antes de tocar nada, desenchufa la lavadora si vas a abrir el filtro o mover mangueras.",
   needs:[["Un recipiente bajo o una bandeja",""],["Toallas viejas o trapos",""],["Linterna",true]],
   warn:"Si hay agua en el tambor y la puerta no abre, no fuerces la puerta: primero vacía por el filtro como se explica abajo. Y nunca metas la mano en el tambor si la máquina está enchufada y en marcha.",
@@ -697,10 +882,11 @@ var noResultsEl = document.getElementById("noResults");
 function esc(s){ return s.replace(/&/g,"&amp;").replace(/</g,"&lt;"); }
 function norm(s){ return s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,""); }
 
+var CAT_SHORT = {"Todo":"Todo","Colgar y fijar":"Colgar","Calefacción y luz":"Luz y calor","Agua":"Agua","Lavadora":"Lavadora"};
 function renderTabs(){
   tabsEl.innerHTML = CATS.map(function(c){
-    return '<button type="button" data-cat="'+esc(c)+'" aria-pressed="'+(state.cat===c)+'">'
-      + icon(CAT_ICONS[c]) + '<span>'+esc(c)+'</span></button>';
+    return '<button type="button" data-cat="'+esc(c)+'" aria-label="Ver: '+esc(c)+'" aria-pressed="'+(state.cat===c)+'">'
+      + icon(CAT_ICONS[c]) + '<span>'+esc(CAT_SHORT[c] || c)+'</span></button>';
   }).join("");
   tabsEl.querySelectorAll("button").forEach(function(b){
     b.addEventListener("click", function(){
@@ -868,8 +1054,78 @@ function openGuide(id, scroll){
   if(scroll && window.innerWidth <= 880) window.scrollTo({top:0, behavior:"smooth"});
 }
 
-document.getElementById("search").addEventListener("input", function(e){
-  state.query = e.target.value; renderList();
+var searchInput = document.getElementById("search");
+var searchClear = document.getElementById("searchClear");
+searchInput.addEventListener("input", function(e){
+  state.query = e.target.value;
+  searchClear.classList.toggle("on", !!e.target.value);
+  renderList();
+});
+searchClear.addEventListener("click", function(){
+  searchInput.value = ""; state.query = "";
+  searchClear.classList.remove("on");
+  renderList(); searchInput.focus();
+});
+
+/* ---------- Lavadora: selector de colada ---------- */
+var LOADS = {
+  diario:["Algodón o mixto, 30–40 °C, centrifugado normal",
+    "La colada de cada día. <strong>30 °C si está poco sucia</strong> y 40 °C si hay sudor o suciedad normal. Separada por colores y sin llenar el tambor del todo."],
+  blanco:["Algodón, 40–60 °C, centrifugado fuerte",
+    "<strong>60 °C para sábanas y toallas</strong> si la etiqueta lo permite, 40 °C para el blanco de diario. Solo blanco: una prenda de color lo tiñe todo."],
+  color:["Mixto o color, 30 °C, centrifugado normal",
+    "Agua fría o 30 °C y prendas del revés para cuidar el color. Lo oscuro, junto y lejos del blanco. Tender sin sol directo."],
+  delicada:["Delicado o lana, frío o 30 °C, centrifugado suave",
+    "Poca carga, bolsa de red para lo que se enreda y nada de retorcer al sacar. Los jerséis se secan en plano sobre una toalla."],
+  deporte:["Sintético o deporte, 30 °C, centrifugado suave",
+    "Del revés, sin suavizante: en la ropa técnica tapa el tejido y deja olor. Si huele a sudor acumulado, déjala en remojo antes de lavar."],
+  sucio:["Algodón, 40 °C, con prelavado si tu lavadora lo tiene",
+    "Sacude y cepilla lo seco antes, trata las manchas y no llenes el tambor: la ropa muy sucia necesita sitio para moverse. Solo entonces tiene sentido el compartimento I."]
+};
+var loadGrid = document.getElementById("loadGrid");
+var loadResult = document.getElementById("loadResult");
+function showLoad(key){
+  var item = LOADS[key] || LOADS.diario;
+  loadResult.innerHTML = '<span class="lr-main">'+item[0]+'</span>' + item[1];
+  loadGrid.querySelectorAll("button").forEach(function(b){
+    b.setAttribute("aria-pressed", String(b.dataset.load === key));
+  });
+}
+loadGrid.querySelectorAll("button").forEach(function(b){
+  b.addEventListener("click", function(){ showLoad(b.dataset.load); });
+});
+showLoad("diario");
+
+/* ---------- La mezcla de Fer: nota rellenable y copiable ---------- */
+var MIX_FIELDS = [
+  ["mixMain","Mezcla principal"],["mixAmount","Cantidad por lavado"],["mixSlot","Dónde va"],
+  ["mixDaily","Programa de diario"],["mixSheets","Sábanas y toallas"],
+  ["mixCare","Cada cuánto limpiar el filtro"],["mixTips","Trucos y avisos"]
+];
+var mixStatus = document.getElementById("mixStatus");
+document.getElementById("copyMix").addEventListener("click", function(){
+  var lines = MIX_FIELDS.map(function(f){
+    var v = document.getElementById(f[0]).value.trim();
+    return f[1] + ": " + (v || "—");
+  });
+  var text = "La mezcla de Fer\n" + lines.join("\n");
+  function done(msg){ mixStatus.textContent = msg; }
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(text).then(function(){
+      done("Nota copiada. Pégala donde quieras guardarla.");
+    }, function(){ done("No se pudo copiar automáticamente."); });
+  } else {
+    done("Copia no disponible en este navegador.");
+  }
+});
+document.getElementById("clearMix").addEventListener("click", function(){
+  MIX_FIELDS.forEach(function(f){ document.getElementById(f[0]).value = ""; });
+  mixStatus.textContent = "";
+  document.getElementById("mixMain").focus();
+});
+document.getElementById("openWasherFaults").addEventListener("click", function(){
+  openGuide("lavadora", false);
+  document.getElementById("guide").scrollIntoView({behavior:"smooth"});
 });
 
 document.getElementById("kitGrid").innerHTML = KIT.map(function(k, i){
