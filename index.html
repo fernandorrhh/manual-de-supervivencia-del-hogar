@@ -279,20 +279,6 @@
   .stain-rows li{display:grid; padding-left:0; grid-template-columns:132px 1fr; gap:14px; padding:11px 0; border-bottom:1px solid var(--line); font-weight:600; color:var(--muted)}
   .stain-rows li:last-child{border-bottom:0}
   .stain-rows .stain-name{font-weight:900; color:var(--ink)}
-  .formula{background:#363636; color:#fff; border-radius:30px; padding:clamp(24px,3.4vw,34px); margin-top:16px}
-  .formula h3{margin:0 0 8px; font-size:23px; font-weight:900}
-  .formula>p{color:rgba(255,255,255,.88); margin:0 0 22px; max-width:42em; font-weight:600}
-  .formula .fields{display:grid; grid-template-columns:1fr 1fr; gap:16px}
-  .formula label{display:block; font-weight:900; font-size:14.5px; margin-bottom:8px}
-  .formula input,.formula textarea{width:100%; min-height:54px; border:0; border-radius:16px; padding:13px 16px; background:#fff; color:#363636; font:inherit; font-weight:700; font-size:16px}
-  .formula textarea{min-height:84px; resize:vertical}
-  .formula input::placeholder,.formula textarea::placeholder{color:#7a7a7a; font-weight:600}
-  .formula .wide{grid-column:1 / -1}
-  .formula-actions{display:flex; flex-wrap:wrap; gap:12px; align-items:center; margin-top:20px}
-  .formula-actions button{min-height:54px; border-radius:999px; padding:13px 26px; font-weight:900; border:0}
-  .formula-actions .copy-note{background:#e7133f; color:#fff}
-  .formula-actions .clear-note{background:rgba(255,255,255,.16); color:#fff}
-  .formula-status{font-weight:800; color:#ff83a5; min-height:24px}
   .washer-faults{display:flex; flex-wrap:wrap; gap:16px; align-items:center; justify-content:space-between; background:var(--pink-soft); border-radius:28px; padding:22px 26px; margin-top:16px}
   .washer-faults p{margin:0; font-weight:700; max-width:34em}
   .washer-faults button{min-height:54px; border:0; border-radius:999px; padding:13px 26px; background:#e7133f; color:#fff; font-weight:900; flex:none}
@@ -342,13 +328,11 @@
     .back{display:flex; width:100%; align-items:center; justify-content:center; text-align:center}
     .kit-grid{grid-template-columns:1fr}
     .helper .fields{grid-template-columns:1fr}
-    .formula .fields{grid-template-columns:1fr}
     .load-grid{grid-template-columns:1fr 1fr}
     .drawer{grid-template-columns:1fr}
     .drawer .slot{min-height:0; padding:18px}
     .stain-rows li{grid-template-columns:1fr; gap:2px}
     .washer-faults button{width:100%}
-    .formula-actions button{flex:1}
     .mode-switch{flex-direction:column; border-radius:26px}
     ol.steps li{padding:19px 18px 19px 72px; min-height:80px}
     ol.steps li::before{left:18px}
@@ -435,7 +419,7 @@
 
     <section class="below" id="washerSection" aria-labelledby="washer-title">
       <h2 id="washer-title">La lavadora, paso a paso</h2>
-      <p class="lead">Poner una lavadora bien es siempre la misma rutina: separar, revisar, cargar sin pasarse y elegir programa. Fer no usa detergente ni suavizante convencionales, pone sus propias mezclas; su nota va al final de esta sección.</p>
+      <p class="lead">Poner una lavadora bien es siempre la misma rutina: separar, revisar, cargar sin pasarse y elegir programa. Con eso la ropa sale limpia, sin olor y sin maltratar el tejido.</p>
 
       <div class="washer-picker">
         <h3>¿Qué vas a lavar?</h3>
@@ -469,7 +453,7 @@
             <li><strong>Tres cuartas partes del tambor, como mucho.</strong> Tiene que caber tu mano abierta encima de la ropa sin apretar. Si va a reventar, la ropa no se mueve y no se lava.</li>
             <li><strong>Mezcla tamaños:</strong> sábanas con prendas pequeñas dentro, para que no se haga una bola única que salga mojada por dentro.</li>
             <li><strong>Nunca una sola prenda pesada</strong> (una toalla grande, un nórdico): desequilibra el tambor y la máquina no centrifuga. Añade prendas o parte la colada en dos.</li>
-            <li><strong>Más producto no lava más.</strong> Pasarse deja residuos, olor y la ropa áspera. La cantidad justa es la que anote Fer en su nota.</li>
+            <li><strong>Más producto no lava más.</strong> Pasarse deja residuos, olor y la ropa áspera. La cantidad justa es la que indique el envase para tu carga: si echas de menos, se nota en la suciedad; si echas de más, en los residuos.</li>
           </ul>
         </div>
       </div>
@@ -486,12 +470,12 @@
           <div class="slot main-slot">
             <span class="sym" aria-hidden="true">II</span>
             <span class="slot-name">Lavado principal</span>
-            <span class="slot-use">Aquí va el producto de lavar en un programa normal, salvo que la nota de Fer diga otro sitio para su mezcla.</span>
+            <span class="slot-use">Aquí va el detergente en un programa normal. La cantidad, la que indique el envase según la carga.</span>
           </div>
           <div class="slot">
             <span class="sym" aria-hidden="true">✿</span>
             <span class="slot-name">Suavizante</span>
-            <span class="slot-use">El de la flor. Fer no usa suavizante convencional: vacío, salvo que su nota indique otra cosa. Nunca lo llenes por encima de la marca.</span>
+            <span class="slot-use">El de la flor. Solo si lo usas, y nunca por encima de la marca. En toallas y ropa técnica, mejor sin él: les quita absorción.</span>
           </div>
         </div>
         <p class="drawer-note">Si un día usas un producto en cápsula o directamente en el tambor, no pongas nada en el cajetín a la vez. Y si el cajetín acumula restos, sale tirando de él (suele llevar una pestaña): enjuágalo bajo el grifo y vuelve a meterlo.</p>
@@ -552,24 +536,6 @@
         </ul>
       </div>
 
-      <div class="formula" id="mezclaFer">
-        <h3>La mezcla de Fer</h3>
-        <p>Fer pone la lavadora con sus propias mezclas, sin detergente ni suavizante convencionales. La receta es suya y va de su letra: estos campos son para que la deje escrita aquí en un minuto.</p>
-        <div class="fields">
-          <div><label for="mixMain">Mezcla principal</label><input id="mixMain" type="text" placeholder="Qué es y cómo se prepara" autocomplete="off"></div>
-          <div><label for="mixAmount">Cantidad por lavado</label><input id="mixAmount" type="text" placeholder="Cuánto, y si cambia con la carga" autocomplete="off"></div>
-          <div><label for="mixSlot">Dónde va</label><input id="mixSlot" type="text" placeholder="Compartimento o directo al tambor" autocomplete="off"></div>
-          <div><label for="mixDaily">Programa de diario</label><input id="mixDaily" type="text" placeholder="Programa y temperatura" autocomplete="off"></div>
-          <div><label for="mixSheets">Sábanas y toallas</label><input id="mixSheets" type="text" placeholder="Programa y temperatura" autocomplete="off"></div>
-          <div><label for="mixCare">Cada cuánto limpiar el filtro</label><input id="mixCare" type="text" placeholder="Su ritmo, tal como lo hace él" autocomplete="off"></div>
-          <div class="wide"><label for="mixTips">Trucos y avisos</label><textarea id="mixTips" placeholder="Manchas, olor, qué no mezclar, qué no hacer nunca…"></textarea></div>
-        </div>
-        <div class="formula-actions">
-          <button type="button" class="copy-note" id="copyMix">Copiar la nota</button>
-          <button type="button" class="clear-note" id="clearMix">Vaciar</button>
-          <span class="formula-status" id="mixStatus" aria-live="polite"></span>
-        </div>
-      </div>
 
       <div class="washer-faults">
         <p>¿No desagua, huele mal o no centrifuga? Eso tiene su guía, con el filtro y el reparto de la ropa explicados.</p>
@@ -1096,33 +1062,6 @@ loadGrid.querySelectorAll("button").forEach(function(b){
 });
 showLoad("diario");
 
-/* ---------- La mezcla de Fer: nota rellenable y copiable ---------- */
-var MIX_FIELDS = [
-  ["mixMain","Mezcla principal"],["mixAmount","Cantidad por lavado"],["mixSlot","Dónde va"],
-  ["mixDaily","Programa de diario"],["mixSheets","Sábanas y toallas"],
-  ["mixCare","Cada cuánto limpiar el filtro"],["mixTips","Trucos y avisos"]
-];
-var mixStatus = document.getElementById("mixStatus");
-document.getElementById("copyMix").addEventListener("click", function(){
-  var lines = MIX_FIELDS.map(function(f){
-    var v = document.getElementById(f[0]).value.trim();
-    return f[1] + ": " + (v || "—");
-  });
-  var text = "La mezcla de Fer\n" + lines.join("\n");
-  function done(msg){ mixStatus.textContent = msg; }
-  if(navigator.clipboard && navigator.clipboard.writeText){
-    navigator.clipboard.writeText(text).then(function(){
-      done("Nota copiada. Pégala donde quieras guardarla.");
-    }, function(){ done("No se pudo copiar automáticamente."); });
-  } else {
-    done("Copia no disponible en este navegador.");
-  }
-});
-document.getElementById("clearMix").addEventListener("click", function(){
-  MIX_FIELDS.forEach(function(f){ document.getElementById(f[0]).value = ""; });
-  mixStatus.textContent = "";
-  document.getElementById("mixMain").focus();
-});
 document.getElementById("openWasherFaults").addEventListener("click", function(){
   openGuide("lavadora", false);
   document.getElementById("guide").scrollIntoView({behavior:"smooth"});
