@@ -4,356 +4,13 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="light dark" />
-<link rel="icon" href="data:," />
+<meta name="theme-color" content="#363636" />
+<link rel="icon" href="icon.svg" type="image/svg+xml" />
+<link rel="manifest" href="manifest.webmanifest" />
 <title>Manual de supervivencia del hogar</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
-<style>
-  :root{
-    --bg:#cccccc; --panel:#ffffff; --surface:#f4f4f4; --surface-2:#e7e7e7;
-    --ink:#363636; --muted:#5f5f5f; --line:#e2e2e2;
-    --accent:#e7133f; --accent-dark:#c40e35; --pink:#ff83a5; --pink-soft:#ffe3ec;
-    --dark:#363636;
-    --warn-bg:#ffe3ec; --warn-ink:#7a1030;
-    --danger:#363636; --danger-soft:#ffe3ec; --danger-ink:#8c0f2e;
-    --shadow:0 24px 60px rgba(54,54,54,.28);
-    --radius:28px;
-  }
-  @media (prefers-color-scheme: dark){
-    :root{
-      --bg:#1c1c1c; --panel:#2b2b2b; --surface:#363636; --surface-2:#454545;
-      --ink:#f5f5f5; --muted:#cccccc; --line:#4a4a4a;
-      --accent:#ff4d73; --accent-dark:#ff83a5; --pink:#ff83a5; --pink-soft:#4a2432;
-      --dark:#1f1f1f;
-      --warn-bg:#4a2432; --warn-ink:#ffc2d4;
-      --danger:#1f1f1f; --danger-soft:#4a2432; --danger-ink:#ffc2d4;
-      --shadow:0 24px 60px rgba(0,0,0,.5);
-    }
-  }
-  *{box-sizing:border-box}
-  html{scroll-behavior:smooth}
-  @media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} *{transition:none !important} }
-  body{
-    margin:0; background:var(--bg); color:var(--ink);
-    font-family:"Nunito", system-ui, -apple-system, "Segoe UI", sans-serif;
-    font-size:17px; line-height:1.55; padding:clamp(14px,2.4vw,28px);
-    -webkit-font-smoothing:antialiased;
-  }
-  button,input,select{font:inherit; color:inherit}
-  button{cursor:pointer}
-  :focus-visible{outline:3px solid var(--accent-dark); outline-offset:2px; border-radius:10px}
-  svg.ic{fill:none; stroke:currentColor; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; flex:none}
-
-  /* ---------- Panel de la app ---------- */
-  .app{
-    max-width:1240px; margin:0 auto; background:var(--panel); border-radius:38px;
-    box-shadow:var(--shadow); display:grid; grid-template-columns:118px minmax(0,1fr);
-    min-height:calc(100vh - 52px);
-  }
-  .main{padding:clamp(26px,3.4vw,42px) clamp(22px,3.6vw,44px) 52px; min-width:0}
-
-  /* ---------- Barra lateral ---------- */
-  .sidebar{
-    margin:20px 0 20px 20px; background:var(--dark); border-radius:34px; color:#fff;
-    display:flex; flex-direction:column; align-items:stretch; padding:20px 10px 16px;
-    position:sticky; top:22px; height:calc(100vh - 96px); min-height:560px; max-height:900px;
-  }
-  .brand{
-    width:52px; height:52px; margin:0 auto 22px; border-radius:50%;
-    background:#e7133f; display:flex; align-items:center; justify-content:center;
-  }
-  .brand svg{width:28px; height:28px}
-  .tabs{display:flex; flex-direction:column; gap:8px}
-  .tabs button,.side-extra button{
-    background:none; border:0; color:#fff; border-radius:20px; padding:10px 4px; justify-content:center;
-    display:flex; flex-direction:column; align-items:center; gap:5px; min-height:62px;
-    font-size:11.5px; font-weight:800; line-height:1.15; text-align:center;
-  }
-  .tabs button svg,.side-extra button svg{width:25px; height:25px}
-  .tabs button:hover,.side-extra button:hover{background:rgba(255,255,255,.18)}
-  .tabs button[aria-pressed="true"]{background:#e7133f; color:#fff}
-  .side-extra{margin-top:auto; display:flex; flex-direction:column; gap:8px; border-top:1px solid rgba(255,255,255,.3); padding-top:14px}
-
-  /* ---------- Saludo y buscador ---------- */
-  .app-header{display:flex; justify-content:space-between; align-items:center; gap:32px}
-  .greeting{max-width:640px}
-  h1{font-size:clamp(38px,5vw,56px); line-height:1.05; letter-spacing:-.02em; font-weight:900; margin:0 0 14px}
-  h1 span{color:var(--accent)}
-  .dedication{font-size:18px; color:var(--muted); margin:0; max-width:36em; font-weight:600}
-  .dedication strong{color:var(--ink)}
-  .sign{margin:16px 0 0; font-weight:900; display:flex; align-items:center; gap:10px}
-  .avatar{
-    width:38px; height:38px; border-radius:50%; background:#e7133f; color:#fff;
-    display:inline-flex; align-items:center; justify-content:center; font-weight:900;
-  }
-  .search{position:relative; width:min(360px,100%); flex:none}
-  .search svg{position:absolute; left:20px; top:50%; transform:translateY(-50%); width:21px; height:21px; stroke:var(--muted); fill:none; stroke-width:2.2; stroke-linecap:round}
-  .search input{
-    width:100%; min-height:56px; padding:14px 52px 14px 52px; border-radius:999px;
-    border:0; background:var(--surface); font-size:16.5px; font-weight:700; color:var(--ink);
-  }
-  .search input::placeholder{color:var(--muted); font-weight:600}
-  .search-clear{position:absolute; right:8px; top:50%; transform:translateY(-50%); width:42px; height:42px; border:0; border-radius:50%; background:var(--surface-2); color:var(--ink); font-size:20px; font-weight:900; line-height:1; display:none; align-items:center; justify-content:center}
-  .search-clear.on{display:flex}
-
-  /* ---------- Urgencias: tarjeta destacada ---------- */
-  .urgent{margin:32px 0 0; background:var(--danger); color:#fff; border-radius:var(--radius); padding:26px 28px}
-  .urgent-head{display:flex; align-items:center; gap:14px; margin-bottom:18px}
-  .urgent-head .u-icon{
-    width:50px; height:50px; border-radius:16px; background:#e7133f;
-    display:flex; align-items:center; justify-content:center;
-  }
-  .urgent-head svg{width:28px; height:28px}
-  .urgent h2{font-size:24px; margin:0; font-weight:900; letter-spacing:-.01em}
-  .urgent ul{margin:0; padding:0; list-style:none; display:grid; grid-template-columns:repeat(3,1fr); gap:14px; align-items:stretch}
-  .urgent li{background:rgba(255,255,255,.16); border-radius:20px; padding:18px; display:flex; flex-direction:column; justify-content:center; font-size:15.5px; font-weight:600}
-  .urgent strong{font-weight:900}
-
-  /* ---------- Módulos de guías + guía abierta ---------- */
-  .layout{display:grid; grid-template-columns:372px minmax(0,1fr); gap:26px; margin-top:36px; align-items:start}
-  .index-title{font-size:26px; font-weight:900; letter-spacing:-.01em; margin:0 0 18px}
-  .problem-list{list-style:none; margin:0; padding:0; display:grid; grid-template-columns:1fr 1fr; gap:14px}
-  .problem-list li{display:flex}
-  .tile{
-    position:relative; flex:1; text-align:left; border:0; border-radius:26px; color:#fff;
-    padding:19px 18px 18px; min-height:164px; width:100%; display:flex; flex-direction:column;
-    transition:transform .15s ease, box-shadow .15s ease;
-  }
-  .tile:hover{transform:translateY(-3px)}
-  .tile svg{width:40px; height:40px; stroke-width:1.6}
-  .tile .p-title{display:block; font-weight:900; font-size:16.5px; line-height:1.28; margin-top:auto; padding-top:18px}
-  .tile .p-desc{display:block; font-size:13.5px; font-weight:700; line-height:1.4; margin-top:5px; opacity:.94}
-  .tile[aria-current="true"]{box-shadow:inset 0 0 0 3px var(--panel), 0 0 0 3px var(--ink)}
-  .tile[aria-current="true"]::after{
-    content:"✓"; position:absolute; top:14px; right:14px; width:28px; height:28px;
-    border-radius:50%; background:#fff; color:var(--ink); font-weight:900; font-size:16px;
-    display:flex; align-items:center; justify-content:center;
-  }
-  .c-raspberry{background:#e7133f}
-  .c-pink{background:#ff83a5; color:#363636}
-  .c-charcoal{background:#363636}
-  .c-grey{background:#e4e4e4; color:#363636}
-  .no-results{color:var(--muted); font-weight:700; padding:20px 4px}
-
-  /* ---------- Guía ---------- */
-  .guide{background:var(--surface); border-radius:32px; padding:clamp(24px,3vw,36px); min-width:0}
-  .back{
-    display:none; background:#e7133f; color:#fff; border:0; border-radius:999px;
-    padding:13px 24px; min-height:52px; font-weight:900; margin-bottom:22px;
-  }
-  .guide h2{font-size:clamp(28px,3.6vw,38px); line-height:1.15; letter-spacing:-.02em; margin:0 0 12px; font-weight:900}
-  .guide .intro{font-size:18px; color:var(--muted); margin:0 0 26px; max-width:38em; font-weight:600}
-  .guide h3{font-size:21px; margin:38px 0 12px; letter-spacing:-.01em; font-weight:900}
-  .guide p{margin:0 0 14px; max-width:40em}
-  .guide ul.plain{margin:0 0 14px; padding-left:22px; max-width:40em}
-  .guide ul.plain li{margin:7px 0}
-
-  .needs{background:var(--panel); border-radius:24px; padding:20px 22px; margin:0 0 18px}
-  .needs .needs-label{font-weight:900; font-size:16px; margin-bottom:12px}
-  .needs ul{list-style:none; margin:0; padding:0; display:flex; flex-wrap:wrap; gap:9px}
-  .needs li{background:var(--surface-2); border-radius:999px; padding:8px 15px; font-size:15px; font-weight:700; min-height:40px; display:inline-flex; align-items:center; gap:6px}
-  .needs li .from-kit{color:var(--accent); font-weight:900; font-size:13px}
-
-  .warn{background:var(--warn-bg); color:var(--warn-ink); border-radius:24px; padding:20px 22px; margin:20px 0}
-  .warn .warn-title{font-weight:900; margin-bottom:6px; font-size:17px}
-  .warn p{margin:0; max-width:none; font-weight:600}
-
-  .mode-switch{display:flex; gap:5px; margin:26px 0 18px; background:var(--surface-2); border-radius:999px; padding:5px}
-  .mode-switch button{
-    flex:1; border:0; background:transparent; border-radius:999px;
-    padding:12px 16px; min-height:54px; display:flex; align-items:center; justify-content:center; text-align:center; line-height:1.25; font-weight:900; color:var(--muted); font-size:15px;
-  }
-  .mode-switch button[aria-pressed="true"]{background:var(--panel); color:var(--ink); box-shadow:0 4px 14px rgba(54,54,54,.18)}
-
-  ol.steps{list-style:none; counter-reset:step; margin:0; padding:0}
-  ol.steps li{
-    counter-increment:step; position:relative; background:var(--panel); border-radius:24px;
-    padding:21px 24px 21px 82px; margin-bottom:12px; min-height:86px; display:flex; flex-direction:column; justify-content:center;
-  }
-  ol.steps li::before{
-    content:counter(step); position:absolute; left:22px; top:20px;
-    width:42px; height:42px; border-radius:50%; background:var(--accent); color:#fff;
-    display:flex; align-items:center; justify-content:center; font-weight:900; font-size:18px;
-  }
-  @media (prefers-color-scheme: dark){ ol.steps li::before{color:#fff} }
-  ol.steps .step-title{font-weight:900; display:block; margin-bottom:3px; font-size:17.5px}
-  ol.steps .step-body{color:var(--muted); font-weight:600}
-  ol.steps .step-body strong{color:var(--ink)}
-
-  .walk{display:none; background:var(--panel); border-radius:28px; padding:30px 28px}
-  .walk.on{display:block}
-  .walk .progress{height:10px; background:var(--surface-2); border-radius:999px; overflow:hidden; margin-bottom:22px}
-  .walk .progress div{height:100%; background:var(--accent); border-radius:999px; transition:width .25s ease}
-  .walk .walk-count{font-size:14px; font-weight:900; color:var(--accent); margin-bottom:8px}
-  .walk .walk-title{font-size:26px; font-weight:900; letter-spacing:-.01em; line-height:1.2; margin-bottom:10px}
-  .walk .walk-body{font-size:18px; color:var(--muted); font-weight:600}
-  .walk .walk-body strong{color:var(--ink)}
-  .walk-nav{display:flex; gap:12px; margin-top:30px}
-  .walk-nav button{flex:1; min-height:58px; padding:12px 16px; border-radius:999px; font-weight:900; border:0; background:var(--surface-2); color:var(--ink)}
-  .walk-nav button.primary{background:#e7133f; color:#fff}
-  .walk-nav button:disabled{opacity:.4; cursor:default}
-
-  .diagram{margin:22px 0; padding:24px; border-radius:26px; background:var(--panel); color:var(--accent-dark)}
-  .diagram svg{display:block; width:100%; height:auto}
-  .diagram figcaption{color:var(--muted); font-size:15px; margin-top:14px; font-weight:600}
-  figure.diagram{margin-left:0; margin-right:0}
-
-  table{width:100%; border-collapse:collapse; margin:14px 0 6px; font-size:16px; background:var(--panel); border-radius:22px; overflow:hidden}
-  th,td{text-align:left; padding:14px 16px; overflow-wrap:anywhere; border-bottom:1px solid var(--line); vertical-align:top}
-  th{font-size:14px; color:var(--muted); font-weight:900}
-  tr:last-child td{border-bottom:0}
-  td:first-child{font-weight:900}
-
-  .helper{background:var(--panel); border-radius:26px; padding:26px; margin:22px 0}
-  .helper h3{margin-top:0}
-  .helper .fields{display:grid; grid-template-columns:1fr 1fr; gap:16px}
-  .helper label{display:block; font-weight:900; font-size:15px; margin-bottom:8px}
-  .helper select{
-    width:100%; min-height:56px; border:0; border-radius:16px; padding:12px 16px;
-    background:var(--surface); font-size:16px; font-weight:700; color:var(--ink);
-  }
-  .helper .result{margin:20px 0 0; background:var(--pink-soft); border-radius:18px; padding:18px 20px; font-size:17px; font-weight:600; max-width:none}
-  .helper .result strong{font-weight:900}
-
-  .size-row{display:flex; flex-wrap:wrap; gap:12px; margin:14px 0}
-  .size-row button{
-    width:58px; height:58px; border-radius:50%; border:0; background:var(--panel);
-    font-weight:900; font-size:19px; color:var(--ink);
-  }
-  .size-row button[aria-pressed="true"]{background:#e7133f; color:#fff}
-  #sizeResult{font-weight:600; color:var(--muted)}
-  #sizeResult strong{color:var(--ink)}
-
-  .stop-box{background:var(--danger-soft); color:var(--danger-ink); border-radius:26px; padding:24px 26px; margin:32px 0 0}
-  .stop-box h3{margin-top:0}
-  .stop-box ul{margin:0; padding-left:22px; font-weight:600}
-  .stop-box li{margin:7px 0}
-
-  /* ---------- Caja y lavadora ---------- */
-  .below{margin-top:56px}
-  .below h2{font-size:clamp(28px,4vw,38px); letter-spacing:-.02em; margin:0 0 12px; font-weight:900}
-  .below .lead{color:var(--muted); font-size:18px; max-width:40em; margin:0 0 8px; font-weight:600}
-  .kit-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:16px; margin-top:26px; align-items:stretch}
-  .kit-item:last-child{grid-column:1 / -1}
-  .kit-item{background:var(--surface); border-radius:26px; padding:24px; display:flex; flex-direction:column}
-  .k-icon{
-    width:54px; height:54px; border-radius:18px; color:#fff; margin-bottom:16px;
-    display:flex; align-items:center; justify-content:center;
-  }
-  .k-icon svg{width:30px; height:30px}
-  .kit-item .k-name{font-weight:900; font-size:18px}
-  .kit-item .k-use{color:var(--muted); margin-top:5px; font-weight:600; font-size:15.5px}
-  .kit-item .k-use strong{color:var(--ink)}
-
-
-  /* ---------- Lavadora completa ---------- */
-  .washer-picker{background:var(--surface); border-radius:30px; padding:clamp(22px,3vw,30px); margin-top:26px}
-  .washer-picker h3,.washer-block h3,.drawer-box h3{margin:0 0 8px; font-size:21px; font-weight:900; letter-spacing:-.01em}
-  .washer-picker .hint{color:var(--muted); font-weight:600; margin:0 0 18px}
-  .load-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:12px}
-  .load-grid button{min-height:58px; border:0; border-radius:18px; padding:12px 14px; background:var(--panel); color:var(--ink); font-weight:900; font-size:15.5px; line-height:1.25; display:flex; align-items:center; justify-content:center; text-align:center}
-  .load-grid button[aria-pressed="true"]{background:#e7133f; color:#fff}
-  .load-result{margin:16px 0 0; background:var(--pink-soft); border-radius:20px; padding:19px 21px; font-weight:600; color:var(--ink)}
-  .load-result strong{font-weight:900}
-  .load-result .lr-main{display:block; font-size:18px; font-weight:900; margin-bottom:5px}
-  .washer-grid{display:grid; grid-template-columns:1fr 1fr; gap:16px; margin-top:16px; align-items:stretch}
-  .washer-block{background:var(--surface); border-radius:28px; padding:clamp(22px,3vw,28px)}
-  .washer-block p{margin:0 0 12px; color:var(--muted); font-weight:600}
-  .washer-block ul{margin:0; padding:0; list-style:none}
-  .washer-block li{position:relative; padding:9px 0 9px 28px; font-weight:600; color:var(--muted); border-bottom:1px solid var(--line)}
-  .washer-block li:last-child{border-bottom:0; padding-bottom:2px}
-  .washer-block li::before{content:""; position:absolute; left:2px; top:17px; width:9px; height:9px; border-radius:50%; background:var(--accent)}
-  .washer-block li strong{color:var(--ink); font-weight:900}
-  .drawer-box{background:var(--surface); border-radius:30px; padding:clamp(22px,3vw,30px); margin-top:16px}
-  .drawer{display:grid; grid-template-columns:1fr 1.35fr .8fr; gap:12px; margin:20px 0 6px}
-  .drawer .slot{background:var(--panel); border-radius:22px; padding:20px 18px; text-align:center; display:flex; flex-direction:column; align-items:center; justify-content:flex-start; min-height:168px}
-  .drawer .slot .sym{width:52px; height:52px; border-radius:50%; background:#363636; color:#fff; display:flex; align-items:center; justify-content:center; font-size:21px; font-weight:900; margin-bottom:12px}
-  .drawer .slot.main-slot .sym{background:#e7133f}
-  .drawer .slot .slot-name{font-weight:900; font-size:16.5px; line-height:1.3}
-  .drawer .slot .slot-use{color:var(--muted); font-weight:600; font-size:14.5px; line-height:1.45; margin-top:6px}
-  .drawer-note{color:var(--muted); font-weight:600; margin:14px 0 0}
-  .drawer-note strong{color:var(--ink)}
-  .stain-rows{margin:0; padding:0; list-style:none}
-  .washer-block .stain-rows li::before{display:none}
-  .stain-rows li{display:grid; padding-left:0; grid-template-columns:132px 1fr; gap:14px; padding:11px 0; border-bottom:1px solid var(--line); font-weight:600; color:var(--muted)}
-  .stain-rows li:last-child{border-bottom:0}
-  .stain-rows .stain-name{font-weight:900; color:var(--ink)}
-  .washer-faults{display:flex; flex-wrap:wrap; gap:16px; align-items:center; justify-content:space-between; background:var(--pink-soft); border-radius:28px; padding:22px 26px; margin-top:16px}
-  .washer-faults p{margin:0; font-weight:700; max-width:34em}
-  .washer-faults button{min-height:54px; border:0; border-radius:999px; padding:13px 26px; background:#e7133f; color:#fff; font-weight:900; flex:none}
-
-  footer{margin-top:56px; background:var(--surface); border-radius:26px; padding:26px 28px; color:var(--muted); font-weight:600}
-  footer p{margin:0; max-width:44em}
-  footer strong{color:var(--ink)}
-
-  /* ---------- Pantallas intermedias ---------- */
-  @media (max-width: 1120px){
-    .layout{grid-template-columns:1fr}
-    .problem-list{grid-template-columns:repeat(4,1fr)}
-    .kit-grid{grid-template-columns:1fr 1fr}
-    .app-header{flex-direction:column; align-items:stretch; gap:22px}
-    .search{width:100%; max-width:none}
-    .washer-grid{grid-template-columns:1fr}
-  }
-
-  /* ---------- Móvil: barra inferior tipo app ---------- */
-  @media (max-width: 880px){
-    body{padding:0}
-    .app{border-radius:0; grid-template-columns:1fr; min-height:100vh; box-shadow:none}
-    .main{padding:24px 16px 124px}
-    .sidebar{
-      position:fixed; left:14px; right:14px; bottom:calc(12px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
-      top:auto; margin:0; height:auto; min-height:0; max-height:none; z-index:50;
-      border-radius:30px; padding:8px; box-shadow:0 18px 40px rgba(54,54,54,.45);
-    }
-    .brand,.side-extra{display:none}
-    .tabs{flex-direction:row; gap:4px}
-    .tabs button{flex:1; padding:8px 2px; min-height:58px; font-size:11px; border-radius:22px}
-    .tabs button svg{width:24px; height:24px}
-    h1{font-size:40px}
-    .dedication{font-size:17px}
-    .urgent{padding:22px 20px}
-    .urgent ul{grid-template-columns:1fr}
-    .problem-list{grid-template-columns:1fr 1fr; gap:12px}
-    .tile{min-height:182px; padding:18px 16px}
-    .guide{display:none; padding:24px 18px; border-radius:28px}
-    body.guide-open .guide{display:block}
-    body.guide-open .col-index,
-    body.guide-open .app-header,
-    body.guide-open .urgent,
-    body.guide-open .below,
-    body.guide-open footer{display:none}
-    body.guide-open .layout{margin-top:0}
-    .back{display:flex; width:100%; align-items:center; justify-content:center; text-align:center}
-    .kit-grid{grid-template-columns:1fr}
-    .helper .fields{grid-template-columns:1fr}
-    .load-grid{grid-template-columns:1fr 1fr}
-    .drawer{grid-template-columns:1fr}
-    .drawer .slot{min-height:0; padding:18px}
-    .stain-rows li{grid-template-columns:1fr; gap:2px}
-    .washer-faults button{width:100%}
-    .mode-switch{flex-direction:column; border-radius:26px}
-    ol.steps li{padding:19px 18px 19px 72px; min-height:80px}
-    ol.steps li::before{left:18px}
-    td:first-child{white-space:normal}
-  }
-  @media (max-width: 380px){
-    .tile .p-title{font-size:15px}
-    .tile .p-desc{font-size:12.5px}
-    .load-grid{grid-template-columns:1fr}
-  }
-  @media print{
-    body{background:#fff; padding:0}
-    .app{box-shadow:none; border-radius:0; grid-template-columns:1fr}
-    .sidebar,.search,.mode-switch,.walk-nav,.back,.col-index{display:none}
-    .guide{display:block; background:#fff}
-    .layout{grid-template-columns:1fr}
-    .main{padding:0}
-  }
-</style>
+<link rel="stylesheet" href="styles.css" />
 </head>
-<body>
+<body class="app-page" data-view="home">
 <div class="app">
 
   <aside class="sidebar">
@@ -361,6 +18,21 @@
       <svg class="ic" viewBox="0 0 24 24"><path d="M3 11l9-8 9 8"/><path d="M5 9.5V20h14V9.5"/><path d="M10 20v-6h4v6"/></svg>
     </div>
     <nav class="tabs" id="tabs" aria-label="Filtrar por tema"></nav>
+    <div class="mobile-actions">
+      <button type="button" data-scroll="urgentSection" aria-label="Ir a urgencias">
+        <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4L2.8 20h18.4L12 4z"/><path d="M12 10v4.5"/><path d="M12 17.4h.01"/></svg>
+        <span>Urgencia</span>
+      </button>
+      <button type="button" id="moreBtn" aria-expanded="false" aria-controls="morePanel" aria-label="Más destinos">
+        <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/></svg>
+        <span>Más</span>
+      </button>
+    </div>
+    <div class="more-panel" id="morePanel" hidden>
+      <button type="button" data-scroll="kitSection">Tu caja</button>
+      <button type="button" data-scroll="washerSection">Lavadora completa</button>
+      <button type="button" data-scroll="urgentSection">Urgencias</button>
+    </div>
     <div class="side-extra">
       <button type="button" data-scroll="kitSection">
         <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="8" width="18" height="12" rx="2"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/><path d="M3 13h18"/></svg>
@@ -387,7 +59,13 @@
       </div>
     </header>
 
-    <section class="urgent" aria-labelledby="urgent-title">
+    <button type="button" class="urgent-banner" data-view-btn="urgencia">
+      <span class="ub-icon" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24"><path d="M12 4L2.8 20h18.4L12 4z"/><path d="M12 10v4.5"/><path d="M12 17.4h.01"/></svg></span>
+      <span class="ub-text"><strong>Si es urgente, esto primero</strong><small>Agua, gas o chispas: qué hacer ya</small></span>
+      <span class="ub-arrow" aria-hidden="true">›</span>
+    </button>
+
+    <section class="urgent" id="urgentSection" aria-labelledby="urgent-title">
       <div class="urgent-head">
         <span class="u-icon" aria-hidden="true">
           <svg class="ic" viewBox="0 0 24 24"><path d="M12 4L2.8 20h18.4L12 4z"/><path d="M12 10v4.5"/><path d="M12 17.4h.01"/></svg>
@@ -396,19 +74,27 @@
       </div>
       <ul>
         <li><strong>Sale agua sin parar:</strong> cierra la llave general del agua. Suele estar junto a la entrada o en la cocina, con una palanca o una rueda. Después, respira y busca la fuga con calma.</li>
-        <li><strong>Huele a gas:</strong> no toques interruptores ni enchufes, abre ventanas, sal de casa con los gatos y llama al <strong>112</strong> desde fuera.</li>
-        <li><strong>Chispas, humo o olor a quemado eléctrico:</strong> baja el interruptor general del cuadro eléctrico si puedes hacerlo sin tocar nada mojado, y llama al <strong>112</strong>.</li>
+        <li><strong>Huele a gas:</strong> no toques interruptores ni enchufes, abre ventanas, si puedes hacerlo sin riesgo, cierra la llave de corte del gas, sal de casa con los gatos y llama al <strong><a class="tel-112" href="tel:112">112</a></strong> desde fuera.</li>
+        <li><strong>Chispas, humo o olor a quemado eléctrico:</strong> baja el interruptor general del cuadro eléctrico si puedes hacerlo sin tocar nada mojado, y llama al <strong><a class="tel-112" href="tel:112">112</a></strong>.</li>
       </ul>
     </section>
 
     <div class="layout">
       <div class="col-index">
         <h2 class="index-title">¿Qué te pasa en casa?</h2>
+        <nav class="cat-chips" id="catChips" aria-label="Filtrar por tema"></nav>
         <ul class="problem-list" id="problemList"></ul>
-        <p class="no-results" id="noResults" hidden>Nada con esas palabras. Prueba con «agua», «colgar» o «luz», o mira la lista completa quitando el filtro.</p>
+        <div class="no-results" id="noResults" hidden>
+          <p id="noResultsMsg" aria-live="polite">Nada con esas palabras. Prueba con una de estas, o mira la lista completa quitando el filtro.</p>
+          <div class="suggest">
+            <button type="button" data-suggest="agua">agua</button>
+            <button type="button" data-suggest="colgar">colgar</button>
+            <button type="button" data-suggest="luz">luz</button>
+          </div>
+        </div>
       </div>
 
-      <section class="guide" id="guide" aria-live="polite"></section>
+      <section class="guide" id="guide"></section>
     </div>
 
     <section class="below" id="kitSection" aria-labelledby="kit-title">
@@ -549,6 +235,58 @@
   </div>
 
 </div>
+
+<nav class="mobile-nav" aria-label="Navegación principal">
+  <button type="button" data-view-btn="home" aria-current="page">
+    <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-8 9 8"/><path d="M5 9.5V20h14V9.5"/><path d="M10 20v-6h4v6"/></svg>
+    <span>Inicio</span>
+  </button>
+  <button type="button" id="navSearch">
+    <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+    <span>Buscar</span>
+  </button>
+  <button type="button" class="nav-urgent" data-view-btn="urgencia" aria-label="Urgencias">
+    <span class="nav-urgent-circle"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4L2.8 20h18.4L12 4z"/><path d="M12 10v4.5"/><path d="M12 17.4h.01"/></svg></span>
+    <span>Urgencia</span>
+  </button>
+  <button type="button" data-view-btn="caja">
+    <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="8" width="18" height="12" rx="2"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/><path d="M3 13h18"/></svg>
+    <span>Caja</span>
+  </button>
+  <button type="button" id="moreBtnMobile" aria-expanded="false" aria-controls="moreSheet">
+    <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/></svg>
+    <span>Más</span>
+  </button>
+</nav>
+<div class="sheet-scrim" id="sheetScrim" hidden></div>
+<section class="more-sheet" id="moreSheet" role="dialog" aria-modal="true" aria-labelledby="moreSheetTitle" hidden>
+  <div class="sheet-handle" aria-hidden="true"></div>
+  <h2 id="moreSheetTitle">Más secciones</h2>
+  <button type="button" class="sheet-row" data-sheet-cat="Colgar y fijar">
+    <span class="sheet-icon c-pink"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2"/><circle cx="9" cy="9" r="1.8"/><path d="M4 16.5l4.5-4.5 3.5 3.5 3-3 5 5"/></svg></span>
+    <span class="sheet-text"><strong>Colgar y fijar</strong><small>Cuadros, baldas, tacos y tornillos</small></span>
+  </button>
+  <button type="button" class="sheet-row" data-sheet-cat="Calefacción y luz">
+    <span class="sheet-icon c-grey"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5a2 2 0 0 1 2 2V14a4.2 4.2 0 1 1-4 0V5.5a2 2 0 0 1 2-2z"/><circle cx="12" cy="17.2" r="1.6"/></svg></span>
+    <span class="sheet-text"><strong>Luz y calor</strong><small>Radiadores, bombillas y cuadro eléctrico</small></span>
+  </button>
+  <button type="button" class="sheet-row" data-sheet-cat="Agua">
+    <span class="sheet-icon c-charcoal"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c3 4 6 7.2 6 10.5a6 6 0 1 1-12 0C6 10.2 9 7 12 3z"/></svg></span>
+    <span class="sheet-text"><strong>Agua</strong><small>Fugas, grifos y atascos</small></span>
+  </button>
+  <button type="button" class="sheet-row" data-view-btn="lavadora">
+    <span class="sheet-icon c-raspberry"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="3"/><circle cx="12" cy="13.5" r="4.5"/><path d="M7 6.2h.01M10.5 6.2H14"/></svg></span>
+    <span class="sheet-text"><strong>Lavadora</strong><small>Programas, cajetín y averías</small></span>
+  </button>
+  <button type="button" class="sheet-row" data-view-btn="caja">
+    <span class="sheet-icon c-pink"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="8" width="18" height="12" rx="2"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/><path d="M3 13h18"/></svg></span>
+    <span class="sheet-text"><strong>Tu caja</strong><small>Qué tienes en casa y para qué sirve</small></span>
+  </button>
+  <button type="button" class="sheet-row" data-view-btn="urgencia">
+    <span class="sheet-icon c-raspberry"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4L2.8 20h18.4L12 4z"/><path d="M12 10v4.5"/><path d="M12 17.4h.01"/></svg></span>
+    <span class="sheet-text"><strong>Urgencias</strong><small>Agua, gas o chispas: qué hacer ya</small></span>
+  </button>
+</section>
 
 <script>
 "use strict";
@@ -846,22 +584,74 @@ var guideEl = document.getElementById("guide");
 var noResultsEl = document.getElementById("noResults");
 
 function esc(s){ return s.replace(/&/g,"&amp;").replace(/</g,"&lt;"); }
+function link112(html){ return html.replace(/\b112\b/g, '<a class="tel-112" href="tel:112">112</a>'); }
+function kitAnchor(name){
+  var n = norm(name);
+  var map = [
+    ["cinta de doble cara","kit-cinta-de-doble-cara"],
+    ["cuelga facil","kit-cuelga-facil"],
+    ["tacos y tornillos","kit-set-de-tornillos-y-tacos"],
+    ["pegamento","kit-pegamento-instantaneo"],
+    ["masilla","kit-masilla"],
+    ["cinta americana","kit-cinta-americana"],
+    ["bridas","kit-bridas"],
+    ["metro","kit-metro"],
+    ["linterna","kit-linterna-y-pilas"],
+    ["pilas","kit-linterna-y-pilas"]
+  ];
+  for(var i=0;i<map.length;i++){ if(n.indexOf(map[i][0]) !== -1) return map[i][1]; }
+  return "";
+}
+function kitId(name){ return "kit-" + norm(name).replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,""); }
 function norm(s){ return s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,""); }
 
 var CAT_SHORT = {"Todo":"Todo","Colgar y fijar":"Colgar","Calefacción y luz":"Luz y calor","Agua":"Agua","Lavadora":"Lavadora"};
+var chipsEl = document.getElementById("catChips");
+function isMobile(){ return window.innerWidth <= 880; }
+function setView(name){
+  document.body.dataset.view = name;
+  document.body.classList.remove("guide-open");
+  closeSheet();
+  document.querySelectorAll(".mobile-nav [data-view-btn]").forEach(function(b){
+    if(b.dataset.viewBtn === name) b.setAttribute("aria-current","page");
+    else b.removeAttribute("aria-current");
+  });
+  window.scrollTo({top:0, behavior:"instant"});
+}
+function selectCat(c){
+  state.cat = c;
+  document.body.classList.remove("guide-open");
+  renderTabs(); renderList();
+  if(c === "Lavadora"){
+    if(isMobile()){ setView("lavadora"); }
+    else {
+      var w = document.getElementById("washerSection");
+      if(w) w.scrollIntoView({behavior:"smooth", block:"start"});
+    }
+  } else if(isMobile()){
+    setView("home");
+    var list = document.getElementById("problemList");
+    if(list) list.scrollIntoView({behavior:"smooth", block:"start"});
+  } else {
+    window.scrollTo({top:0, behavior:"smooth"});
+  }
+}
 function renderTabs(){
   tabsEl.innerHTML = CATS.map(function(c){
     return '<button type="button" data-cat="'+esc(c)+'" aria-label="Ver: '+esc(c)+'" aria-pressed="'+(state.cat===c)+'">'
       + icon(CAT_ICONS[c]) + '<span>'+esc(CAT_SHORT[c] || c)+'</span></button>';
   }).join("");
   tabsEl.querySelectorAll("button").forEach(function(b){
-    b.addEventListener("click", function(){
-      state.cat = b.dataset.cat;
-      document.body.classList.remove("guide-open");
-      renderTabs(); renderList();
-      window.scrollTo({top:0, behavior:"smooth"});
-    });
+    b.addEventListener("click", function(){ selectCat(b.dataset.cat); });
   });
+  if(chipsEl){
+    chipsEl.innerHTML = CATS.map(function(c){
+      return '<button type="button" data-cat="'+esc(c)+'" aria-pressed="'+(state.cat===c)+'">'+esc(CAT_SHORT[c] || c)+'</button>';
+    }).join("");
+    chipsEl.querySelectorAll("button").forEach(function(b){
+      b.addEventListener("click", function(){ selectCat(b.dataset.cat); });
+    });
+  }
 }
 
 function visibleGuides(){
@@ -869,7 +659,11 @@ function visibleGuides(){
   return GUIDES.filter(function(g){
     if(state.cat !== "Todo" && g.cat !== state.cat) return false;
     if(!q) return true;
-    return norm(g.title+" "+g.desc+" "+g.keywords).indexOf(q) !== -1;
+    var hay = g.title+" "+g.desc+" "+g.keywords+" "+(g.intro||"")+" "+(g.warn||"")
+      + " " + (g.needs||[]).map(function(n){ return n[0]; }).join(" ")
+      + " " + g.steps.map(function(st){ return st[0]+" "+st[1].replace(/<[^>]+>/g," "); }).join(" ")
+      + " " + (g.fails||[]).join(" ") + " " + (g.stop||[]).join(" ");
+    return norm(hay).indexOf(q) !== -1;
   });
 }
 
@@ -938,13 +732,17 @@ function sizeText(n){
 function renderGuide(){
   var g = GUIDES.filter(function(x){ return x.id === state.guideId; })[0] || GUIDES[0];
   var html = '<button type="button" class="back" id="backBtn">Volver a la lista</button>';
-  html += '<h2>'+esc(g.title)+'</h2><p class="intro">'+esc(g.intro)+'</p>';
+  html += '<h2 id="guideTitle" tabindex="-1">'+esc(g.title)+'</h2><p class="intro">'+esc(g.intro)+'</p>';
   if(g.needs && g.needs.length){
     html += '<div class="needs"><div class="needs-label">Qué necesitas</div><ul>'
-      + g.needs.map(function(n){ return '<li>'+esc(n[0])+(n[1] ? ' <span class="from-kit">de tu caja</span>' : '')+'</li>'; }).join("")
+      + g.needs.map(function(n){
+          var label = esc(n[0]) + (n[1] ? ' <span class="from-kit">de tu caja</span>' : '');
+          var anchor = n[1] ? kitAnchor(n[0]) : "";
+          return '<li>' + (anchor ? '<a class="kit-link" href="#'+anchor+'">'+label+'</a>' : label) + '</li>';
+        }).join("")
       + '</ul></div>';
   }
-  if(g.warn) html += '<div class="warn"><div class="warn-title">Ojo con esto</div><p>'+esc(g.warn)+'</p></div>';
+  if(g.warn) html += '<div class="warn"><div class="warn-title">Ojo con esto</div><p>'+link112(esc(g.warn))+'</p></div>';
   if(g.helper === "colgar") html += helperColgar();
   if(g.diagram === "giro") html += diagramGiro();
   if(g.diagram === "broca") html += diagramBroca();
@@ -962,7 +760,7 @@ function renderGuide(){
     var i = Math.min(state.step, g.steps.length - 1);
     var pct = Math.round(((i+1)/g.steps.length)*100);
     html += '<div class="walk on"><div class="progress"><div style="width:'+pct+'%"></div></div>'
-      + '<div class="walk-count">Paso '+(i+1)+' de '+g.steps.length+'</div>'
+      + '<div class="walk-count" aria-live="polite">Paso '+(i+1)+' de '+g.steps.length+'</div>'
       + '<div class="walk-title">'+esc(g.steps[i][0])+'</div>'
       + '<div class="walk-body">'+g.steps[i][1]+'</div>'
       + '<div class="walk-nav"><button type="button" id="walkPrev" '+(i===0?"disabled":"")+'>Anterior</button>'
@@ -972,25 +770,46 @@ function renderGuide(){
   if(g.extra === "paredes") html += extraParedes();
 
   if(g.fails && g.fails.length){
-    html += '<h3>Si no funciona</h3><ul class="plain">' + g.fails.map(function(f){ return '<li>'+esc(f)+'</li>'; }).join("") + '</ul>';
+    html += '<h3>Si no funciona</h3><ul class="plain">' + g.fails.map(function(f){ return '<li>'+link112(esc(f))+'</li>'; }).join("") + '</ul>';
   }
   if(g.stop && g.stop.length){
     html += '<div class="stop-box"><h3>Para y pide ayuda si…</h3><ul>'
-      + g.stop.map(function(s){ return '<li>'+esc(s)+'</li>'; }).join("") + '</ul></div>';
+      + g.stop.map(function(s){ return '<li>'+link112(esc(s))+'</li>'; }).join("") + '</ul></div>';
   }
+  html += '<button type="button" class="back back-bottom" id="backBtnBottom">Volver a la lista</button>';
   guideEl.innerHTML = html;
 
-  var back = document.getElementById("backBtn");
-  if(back) back.addEventListener("click", function(){
+  function goBack(){
     document.body.classList.remove("guide-open");
-    window.scrollTo({top:0, behavior:"smooth"});
+    if(isMobile()) setView("home");
+    else window.scrollTo({top:0, behavior:"smooth"});
+  }
+  var back = document.getElementById("backBtn");
+  if(back) back.addEventListener("click", goBack);
+  var backBottom = document.getElementById("backBtnBottom");
+  if(backBottom) backBottom.addEventListener("click", goBack);
+  guideEl.querySelectorAll("a.kit-link").forEach(function(a){
+    a.addEventListener("click", function(e){
+      document.body.classList.remove("guide-open");
+      if(isMobile()){
+        e.preventDefault();
+        setView("caja");
+        var target = document.querySelector(a.getAttribute("href"));
+        if(target) setTimeout(function(){ target.scrollIntoView({behavior:"smooth", block:"center"}); }, 60);
+      }
+    });
   });
   document.getElementById("modeAll").addEventListener("click", function(){ state.mode="all"; renderGuide(); });
   document.getElementById("modeWalk").addEventListener("click", function(){ state.mode="walk"; state.step=0; renderGuide(); });
   var prev = document.getElementById("walkPrev"), next = document.getElementById("walkNext");
-  if(prev) prev.addEventListener("click", function(){ if(state.step>0){ state.step--; renderGuide(); } });
+  function showWalk(){
+    renderGuide();
+    var walk = guideEl.querySelector(".walk");
+    if(walk) walk.scrollIntoView({behavior:"smooth", block:"start"});
+  }
+  if(prev) prev.addEventListener("click", function(){ if(state.step>0){ state.step--; showWalk(); } });
   if(next) next.addEventListener("click", function(){
-    if(state.step < g.steps.length - 1){ state.step++; renderGuide(); }
+    if(state.step < g.steps.length - 1){ state.step++; showWalk(); }
     else { state.mode="all"; state.step=0; renderGuide(); }
   });
 
@@ -1017,7 +836,11 @@ function openGuide(id, scroll){
   state.guideId = id; state.mode = "all"; state.step = 0;
   renderList(); renderGuide();
   document.body.classList.add("guide-open");
-  if(scroll && window.innerWidth <= 880) window.scrollTo({top:0, behavior:"smooth"});
+  if(scroll && window.innerWidth <= 880){
+    window.scrollTo({top:0, behavior:"smooth"});
+    var title = document.getElementById("guideTitle");
+    if(title) title.focus({preventScroll:true});
+  }
 }
 
 var searchInput = document.getElementById("search");
@@ -1026,6 +849,14 @@ searchInput.addEventListener("input", function(e){
   state.query = e.target.value;
   searchClear.classList.toggle("on", !!e.target.value);
   renderList();
+});
+document.querySelectorAll("[data-suggest]").forEach(function(b){
+  b.addEventListener("click", function(){
+    searchInput.value = b.dataset.suggest;
+    state.query = b.dataset.suggest;
+    searchClear.classList.add("on");
+    renderList();
+  });
 });
 searchClear.addEventListener("click", function(){
   searchInput.value = ""; state.query = "";
@@ -1069,21 +900,75 @@ document.getElementById("openWasherFaults").addEventListener("click", function()
 
 document.getElementById("kitGrid").innerHTML = KIT.map(function(k, i){
   var st = KIT_STYLE[i] || ["box","c-raspberry"];
-  return '<div class="kit-item"><div class="k-icon '+st[1]+'">'+icon(st[0])+'</div>'
+  return '<div class="kit-item" id="'+kitId(k[0])+'"><div class="k-icon '+st[1]+'">'+icon(st[0])+'</div>'
     + '<div class="k-name">'+esc(k[0])+'</div><div class="k-use">'+k[1]+'</div></div>';
 }).join("");
 
+var moreBtn = document.getElementById("moreBtn");
+var morePanel = document.getElementById("morePanel");
+if(moreBtn && morePanel){
+  moreBtn.addEventListener("click", function(){
+    var open = morePanel.hidden;
+    morePanel.hidden = !open;
+    moreBtn.setAttribute("aria-expanded", String(open));
+  });
+}
 document.querySelectorAll("[data-scroll]").forEach(function(b){
   b.addEventListener("click", function(){
     document.body.classList.remove("guide-open");
+    if(morePanel){ morePanel.hidden = true; }
+    if(moreBtn){ moreBtn.setAttribute("aria-expanded","false"); }
+    if(isMobile()){
+      var map = {kitSection:"caja", washerSection:"lavadora", urgentSection:"urgencia"};
+      setView(map[b.dataset.scroll] || "home");
+      return;
+    }
     var target = document.getElementById(b.dataset.scroll);
     if(target) target.scrollIntoView({behavior:"smooth"});
   });
 });
 
+/* ---------- Navegación móvil tipo app ---------- */
+var moreSheet = document.getElementById("moreSheet");
+var sheetScrim = document.getElementById("sheetScrim");
+var moreBtnMobile = document.getElementById("moreBtnMobile");
+function openSheet(){
+  if(!moreSheet) return;
+  moreSheet.hidden = false;
+  if(sheetScrim) sheetScrim.hidden = false;
+  if(moreBtnMobile) moreBtnMobile.setAttribute("aria-expanded","true");
+  var first = moreSheet.querySelector(".sheet-row");
+  if(first) first.focus();
+}
+function closeSheet(){
+  if(!moreSheet || moreSheet.hidden) return;
+  moreSheet.hidden = true;
+  if(sheetScrim) sheetScrim.hidden = true;
+  if(moreBtnMobile) moreBtnMobile.setAttribute("aria-expanded","false");
+}
+if(moreBtnMobile) moreBtnMobile.addEventListener("click", function(){
+  if(moreSheet.hidden) openSheet(); else closeSheet();
+});
+if(sheetScrim) sheetScrim.addEventListener("click", closeSheet);
+document.addEventListener("keydown", function(e){ if(e.key === "Escape") closeSheet(); });
+document.querySelectorAll("[data-view-btn]").forEach(function(b){
+  b.addEventListener("click", function(){ setView(b.dataset.viewBtn); });
+});
+document.querySelectorAll("[data-sheet-cat]").forEach(function(b){
+  b.addEventListener("click", function(){ closeSheet(); selectCat(b.dataset.sheetCat); });
+});
+var navSearch = document.getElementById("navSearch");
+if(navSearch) navSearch.addEventListener("click", function(){
+  setView("home");
+  setTimeout(function(){ searchInput.focus(); }, 60);
+});
+
 renderTabs();
 renderList();
 renderGuide();
+if("serviceWorker" in navigator){
+  window.addEventListener("load", function(){ navigator.serviceWorker.register("sw.js").catch(function(){}); });
+}
 </script>
 </body>
 </html>

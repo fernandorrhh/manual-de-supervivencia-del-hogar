@@ -2,12 +2,12 @@
 <html lang="es">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#363636">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="manifest" href="manifest.webmanifest">
   <title>Arreglos en casa · Manual del hogar</title>
   <meta name="description" content="Tornillos, tacos, puertas y ventanas: lo que se arregla con un destornillador.">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Hind+Madurai:wght@400;500;600;700&family=Lora:ital,wght@0,400;0,500;0,600;1,400&family=Montserrat:wght@600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -19,8 +19,8 @@
 </header>
 
 <div class="layout">
-    <details class="lateral" open>
-      <summary>Temas del manual</summary>
+    <details class="lateral">
+      <summary>Temas</summary>
       <nav aria-label="Temas del manual">
         <ol>
           <li><a href="index.html">Inicio</a></li>
@@ -74,6 +74,7 @@
       <h3>Cinta de doble cara</h3>
       <p>Sirve para cuadros ligeros y ganchos, nunca para algo pesado. Limpia y seca bien la superficie, presiona la pieza durante 30 segundos y espera una hora antes de colgar nada.</p>
       <p>Para quitarla sin dejar marca, estira la cinta despacio y en paralelo a la pared, sin tirar hacia fuera. Si se resiste, calienta un poco la cinta con el secador.</p>
+      <!-- REVISAR: enlace externo a iFixit, confirmar si se mantiene -->
       <div class="ifixit"><span>Tacos, tornillos y brocas, con guías.</span><a class="btn btn-contorno" href="https://es.ifixit.com/Search?query=taco+y+tornillo+pared" target="_blank" rel="noopener">Ver en iFixit</a></div>
     </div>
   </div>
@@ -94,6 +95,7 @@
       <p>Una gota de aceite lubricante en el ojo de la cerradura suele bastar. Evita el aceite de cocina, porque se espesa y acaba atascando más. Si la llave cuesta mucho girar, no fuerces. Avisa a un cerrajero.</p>
       <h3>Ventana que no cierra bien</h3>
       <p>Comprueba primero si hay algo atascado en el marco o en el cierre. Si lo que pasa es que entra aire o hace frío, revisa la goma o burlete del marco: si está cuarteada o despegada, cámbiala. Es barato y se nota enseguida en la calefacción.</p>
+      <!-- REVISAR: enlace externo a iFixit, confirmar si se mantiene -->
       <div class="ifixit"><span>Bisagras y cerraduras, paso a paso.</span><a class="btn btn-contorno" href="https://es.ifixit.com/Search?query=bisagra+puerta" target="_blank" rel="noopener">Ver en iFixit</a></div>
     </div>
   </div>
@@ -108,6 +110,6 @@
   </div>
 </footer>
 
-<script src="script.js"></script>
+<script src="app.js" defer></script>
 </body>
 </html>
