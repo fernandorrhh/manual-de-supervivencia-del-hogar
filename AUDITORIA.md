@@ -197,3 +197,33 @@ en capturas se adaptó solo eso:
 - El resto del contenido es el de la rama `propuesta/auditoria-movil`
   (8 commits locales; el parche completo quedó en
   `propuesta.patch` fuera del repo).
+
+## Iteración «de un vistazo» (26 de diciembre de 2026)
+
+Tras probar la versión publicada, el autor pidió que se pudiera manejar
+de un vistazo rápido, sin bajar mucho. Cambios solo de presentación
+móvil (sin tocar textos técnicos ni nombres):
+
+- Inicio como panel compacto: saludo y firma en una línea, buscador de
+  48 px, urgencia en una fila de 54 px, título con conteo («10 guías»),
+  chips de categoría y rejilla de 2 columnas con tarjetas pequeñas
+  horizontales (icono + título corto + categoría; la descripción queda
+  en la etiqueta accesible y dentro de cada guía). Fuera las tarjetas
+  de 156 px con descripción.
+- Guía: botón de volver compacto, título e introducción primero,
+  «Qué necesitas» en pastillas densas, selector «Todos los pasos /
+  Paso a paso» en una fila, pasos densos y diagrama después de los
+  pasos en vez de antes.
+- Caja en rejilla compacta de 2 columnas; lavadora con selector de
+  colada en 3 columnas y bloques densos; urgencia con las tres
+  acciones en una pantalla.
+- Páginas de tema en móvil: sin ilustración decorativa vacía, título y
+  contenido esencial primero, tipografía y márgenes compactos.
+- Caché del service worker a `manual-hogar-v3`.
+
+Medido en Chromium headless (360×740, 390×844, 430×932, claro y
+oscuro): antes, el inicio medía 1.733 px de alto a 390 px con solo
+2 guías enteras visibles sin bajar; después mide 857 px con las
+**10 guías enteras visibles sin bajar** (a 360 px: 1.793 → 740 px,
+también las 10 visibles; a 430 px, 932 px sin scroll). Sin desborde
+horizontal, sin errores de consola y con objetivos táctiles ≥44 px.

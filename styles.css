@@ -852,7 +852,10 @@ body.app-page {
   }
   @media (hover: hover){ .tile:hover{transform:translateY(-3px)} }
   .tile svg{width:40px; height:40px; stroke-width:1.6}
-  .tile .p-title{display:block; font-weight:900; font-size:17px; line-height:1.28; margin-top:auto; padding-top:18px}
+  .tile .tile-icon{display:block}
+  .tile .p-text{display:block; margin-top:auto; padding-top:18px}
+  .tile .p-cat{display:none}
+  .tile .p-title{display:block; font-weight:900; font-size:17px; line-height:1.28}
   .tile .p-desc{display:block; font-size:14px; font-weight:700; line-height:1.4; margin-top:5px; opacity:.94}
   .tile[aria-current="true"]{box-shadow:inset 0 0 0 3px var(--panel), 0 0 0 3px var(--ink)}
   .tile[aria-current="true"]::after{
@@ -1188,6 +1191,118 @@ body.app-page {
     .tile .p-desc{font-size:13.5px}
     .load-grid{grid-template-columns:1fr}
   }
+
+  /* ---------- Móvil de un vistazo: panel compacto, sin bajar mucho ---------- */
+  @media (max-width: 880px){
+    .main{padding-top:calc(12px + env(safe-area-inset-top, 0px)); padding-bottom:calc(96px + env(safe-area-inset-bottom, 0px))}
+    .app-header{gap:10px}
+    .greeting{display:flex; align-items:center; justify-content:space-between; gap:12px}
+    h1{font-size:27px; line-height:1.1}
+    .sign{margin:0; font-size:14px; gap:7px}
+    .avatar{width:28px; height:28px; font-size:13px}
+    .search input{min-height:48px; padding-top:10px; padding-bottom:10px; font-size:16px}
+    .urgent-banner{margin-top:10px; min-height:54px; padding:8px 14px; border-radius:18px; gap:10px}
+    .urgent-banner .ub-icon{width:36px; height:36px; border-radius:12px}
+    .urgent-banner .ub-text strong{font-size:15.5px}
+    .urgent-banner .ub-text small{font-size:13px}
+    .layout{margin-top:14px}
+    .index-title{font-size:20px; margin:0 0 8px; display:flex; align-items:baseline; justify-content:space-between; gap:10px}
+    .guide-count{font-size:13px; font-weight:900; color:var(--muted); white-space:nowrap}
+    .cat-chips{padding:0 2px 10px; gap:7px}
+    .cat-chips button{min-height:44px; padding:0 15px; font-size:14.5px}
+    .problem-list{gap:9px}
+    .tile{min-height:70px; padding:11px 12px; border-radius:19px; flex-direction:row; align-items:center; gap:11px}
+    .tile .tile-icon{flex:none; width:38px; height:38px; border-radius:13px; display:flex; align-items:center; justify-content:center; background:rgba(255,255,255,.22)}
+    .tile.c-pink .tile-icon,.tile.c-grey .tile-icon{background:rgba(54,54,54,.12)}
+    .tile svg{width:23px; height:23px; stroke-width:1.9}
+    .tile .p-text{margin:0; padding:0; min-width:0}
+    .tile .p-title{font-size:15px; line-height:1.22}
+    .tile .p-cat{display:block; font-size:12px; font-weight:900; opacity:.78; margin-top:2px}
+    .tile .p-desc{display:none}
+    .tile[aria-current="true"]::after{top:8px; right:8px; width:22px; height:22px; font-size:13px}
+    .no-results{padding:14px 4px}
+
+    /* Guía: lo esencial primero y pasos densos */
+    .guide{padding:18px 16px; border-radius:24px}
+    .back{min-height:46px; padding:10px 18px; margin-bottom:14px; width:auto}
+    .back-bottom{width:100%; margin-top:20px}
+    .guide h2{font-size:25px; margin-bottom:8px}
+    .guide .intro{font-size:16px; margin-bottom:14px}
+    .needs{padding:13px 14px; border-radius:18px; margin-bottom:12px}
+    .needs .needs-label{font-size:14px; margin-bottom:8px}
+    .needs ul{gap:7px}
+    .needs li{padding:5px 11px; font-size:13.5px; min-height:44px; border-radius:15px; line-height:1.3}
+    .warn{padding:14px 16px; border-radius:18px; margin:12px 0}
+    .mode-switch{flex-direction:row; border-radius:999px; margin:14px 0 12px; padding:4px}
+    .mode-switch button{min-height:46px; padding:9px 10px; font-size:14.5px}
+    ol.steps li{padding:13px 14px 13px 56px; min-height:0; margin-bottom:9px; border-radius:18px}
+    ol.steps li::before{left:13px; top:13px; width:32px; height:32px; font-size:15px}
+    ol.steps .step-title{font-size:16px}
+    ol.steps .step-body{font-size:15px; line-height:1.45}
+    .guide h3{font-size:19px; margin:24px 0 8px}
+    .diagram{padding:16px; margin:14px 0; border-radius:20px}
+    .helper{padding:16px; margin:14px 0; border-radius:20px}
+    .helper .result{padding:14px 16px; font-size:16px}
+    .walk{padding:18px 16px; border-radius:22px}
+    .walk .walk-title{font-size:22px}
+    .walk .walk-body{font-size:16.5px}
+    .walk-nav{margin-top:18px}
+    .stop-box{padding:16px 18px; border-radius:20px; margin-top:20px}
+
+    /* Urgencia: tres acciones legibles sin pantalla infinita */
+    &[data-view="urgencia"] .urgent{padding:16px; border-radius:24px}
+    .urgent-head{margin-bottom:12px; gap:11px}
+    .urgent-head .u-icon{width:42px; height:42px; border-radius:14px}
+    .urgent h2{font-size:21px}
+    &[data-view="urgencia"] .urgent ul{gap:10px}
+    &[data-view="urgencia"] .urgent li{padding:13px 15px; font-size:15.5px; border-radius:17px}
+
+    /* Caja: rejilla compacta de un vistazo */
+    .below h2{font-size:25px; margin-bottom:6px}
+    .below .lead{font-size:15.5px}
+    .kit-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:10px; margin-top:16px}
+    .kit-item{padding:14px; border-radius:20px}
+    .kit-item:last-child{grid-column:auto}
+    .k-icon{width:40px; height:40px; border-radius:13px; margin-bottom:9px}
+    .k-icon svg{width:23px; height:23px}
+    .kit-item .k-name{font-size:15.5px; line-height:1.25}
+    .kit-item .k-use{font-size:13.5px; line-height:1.4}
+
+    /* Lavadora: selector primero, bloques densos */
+    .washer-picker{padding:16px; border-radius:22px; margin-top:16px}
+    .washer-picker h3,.washer-block h3,.drawer-box h3{font-size:18px}
+    .washer-picker .hint{font-size:14.5px; margin-bottom:12px}
+    .load-grid{grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px}
+    .load-grid button{min-height:52px; padding:8px 6px; font-size:13.5px; border-radius:15px}
+    .load-result{padding:14px 16px; margin-top:12px; font-size:15px}
+    .load-result .lr-main{font-size:16.5px}
+    .washer-grid{gap:10px; margin-top:10px}
+    .washer-block{padding:16px; border-radius:22px}
+    .washer-block li{padding:7px 0 7px 24px; font-size:15px; line-height:1.45}
+    .drawer-box{padding:16px; border-radius:22px; margin-top:10px}
+    .drawer{gap:8px; margin:12px 0 4px}
+    .drawer .slot{padding:13px 10px; border-radius:17px}
+    .drawer .slot .sym{width:42px; height:42px; font-size:18px; margin-bottom:8px}
+    .drawer .slot .slot-use{font-size:13.5px}
+    .washer-faults{padding:16px; border-radius:22px; margin-top:10px}
+    footer{margin-top:24px; padding:18px; border-radius:20px}
+  }
+  @media (max-width: 380px){
+    .main{padding-left:max(13px, env(safe-area-inset-left, 0px)); padding-right:max(13px, env(safe-area-inset-right, 0px))}
+    h1{font-size:25px}
+    .search input{min-height:46px}
+    .urgent-banner{min-height:50px; margin-top:8px}
+    .layout{margin-top:11px}
+    .index-title{font-size:19px; margin-bottom:6px}
+    .cat-chips{padding-bottom:8px; gap:6px}
+    .problem-list{gap:8px}
+    .tile{min-height:63px; padding:9px 10px; gap:8px; border-radius:17px}
+    .tile .tile-icon{width:32px; height:32px; border-radius:11px}
+    .tile svg{width:20px; height:20px}
+    .tile .p-title{font-size:14px; overflow-wrap:anywhere}
+    .tile .p-cat{display:none}
+    .load-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+  }
   @media print{
     body{background:#fff; padding:0}
     .app{box-shadow:none; border-radius:0; grid-template-columns:1fr}
@@ -1210,4 +1325,28 @@ body.app-page {
   .lateral a[aria-current="page"]:hover { background: var(--olive); }
   .saltos a:hover { background: var(--olive-tint); color: var(--ink); }
   .tarjeta-tema:hover { box-shadow: none; }
+}
+
+/* Páginas de tema en móvil de un vistazo: título y contenido esencial primero */
+@media (max-width: 880px) {
+  body:not(.app-page) { font-size: 1.02rem; line-height: 1.55; }
+  .barra .contenedor { min-height: 3rem; }
+  .contenedor { width: min(100% - 2rem, var(--container)); }
+  .layout { display: block; }
+  .lateral { margin: 0.6rem auto 0; width: min(100% - 2rem, 980px); }
+  .lateral summary { min-height: 48px; }
+  .pagina { padding-bottom: 1.2rem; }
+  .pagina .tema { padding: 1.1rem 0 1.4rem; }
+  .pagina > .tema:first-child { padding-top: 1.1rem; }
+  .tema .ilustracion { display: none; }
+  .numero { margin: 0 0 0.2rem; font-size: 0.95rem; }
+  .tema h2 { font-size: 1.65rem; margin-bottom: 0.55rem; }
+  .tema h3 { font-size: 1.12rem; margin: 1.25rem 0 0.4rem; }
+  .tema p { margin-bottom: 0.7rem; }
+  .cuerpo table { font-size: 0.95rem; }
+  .cuerpo th, .cuerpo td { padding: 0.6rem 0.7rem; }
+  .aviso { padding: 0.9rem 1rem; margin: 1rem 0; }
+  .ifixit { margin: 1rem 0; }
+  .siguiente-tema { margin: 1.2rem auto; width: min(100% - 2rem, 980px); }
+  .pie { padding-top: 1.2rem; }
 }

@@ -81,7 +81,7 @@
 
     <div class="layout">
       <div class="col-index">
-        <h2 class="index-title">¿Qué te pasa en casa?</h2>
+        <h2 class="index-title">¿Qué te pasa en casa? <span class="guide-count" id="guideCount"></span></h2>
         <nav class="cat-chips" id="catChips" aria-label="Filtrar por tema"></nav>
         <ul class="problem-list" id="problemList"></ul>
         <div class="no-results" id="noResults" hidden>
@@ -667,15 +667,25 @@ function visibleGuides(){
   });
 }
 
+var GUIDE_SHORT = {
+  colgar:"Colgar un cuadro o una balda", destornillador:"Qué destornillador usar",
+  tornillo:"Un tornillo no agarra", pegar:"Pegar sin taladrar",
+  agujero:"Tapar un agujero", radiador:"Radiador frío o con ruido",
+  luz:"Se ha ido la luz", fuga:"Gotea un grifo o tubería",
+  atasco:"Desagüe atascado", lavadora:"Lavadora: averías"
+};
 function renderList(){
   var items = visibleGuides();
   noResultsEl.hidden = items.length > 0;
+  var count = document.getElementById("guideCount");
+  if(count) count.textContent = items.length === GUIDES.length ? items.length + " guías" : items.length + " de " + GUIDES.length;
   listEl.innerHTML = items.map(function(g){
     var st = GUIDE_STYLE[g.id] || ["home","c-raspberry"];
-    return '<li><button type="button" class="tile '+st[1]+'" data-id="'+g.id+'" aria-current="'+(state.guideId===g.id)+'">'
-      + icon(st[0])
-      + '<span class="p-title">'+esc(g.title)+'</span>'
-      + '<span class="p-desc">'+esc(g.desc)+'</span></button></li>';
+    return '<li><button type="button" class="tile '+st[1]+'" data-id="'+g.id+'" aria-current="'+(state.guideId===g.id)+'" aria-label="'+esc(g.title)+'. '+esc(g.desc)+'">'
+      + '<span class="tile-icon">'+icon(st[0])+'</span>'
+      + '<span class="p-text"><span class="p-title">'+esc(GUIDE_SHORT[g.id] || g.title)+'</span>'
+      + '<span class="p-cat">'+esc(CAT_SHORT[g.cat] || g.cat)+'</span>'
+      + '<span class="p-desc">'+esc(g.desc)+'</span></span></button></li>';
   }).join("");
   listEl.querySelectorAll("button").forEach(function(b){
     b.addEventListener("click", function(){ openGuide(b.dataset.id, true); });
@@ -744,13 +754,10 @@ function renderGuide(){
   }
   if(g.warn) html += '<div class="warn"><div class="warn-title">Ojo con esto</div><p>'+link112(esc(g.warn))+'</p></div>';
   if(g.helper === "colgar") html += helperColgar();
-  if(g.diagram === "giro") html += diagramGiro();
-  if(g.diagram === "broca") html += diagramBroca();
-  if(g.diagram === "radiador") html += diagramRadiador();
 
   html += '<div class="mode-switch" role="group" aria-label="Cómo ver los pasos">'
-    + '<button type="button" id="modeAll" aria-pressed="'+(state.mode==="all")+'">Ver todos los pasos</button>'
-    + '<button type="button" id="modeWalk" aria-pressed="'+(state.mode==="walk")+'">Paso a paso, con las manos ocupadas</button></div>';
+    + '<button type="button" id="modeAll" aria-pressed="'+(state.mode==="all")+'">Todos los pasos</button>'
+    + '<button type="button" id="modeWalk" aria-pressed="'+(state.mode==="walk")+'">Paso a paso</button></div>';
 
   if(state.mode === "all"){
     html += '<ol class="steps">' + g.steps.map(function(s){
@@ -767,6 +774,9 @@ function renderGuide(){
       + '<button type="button" class="primary" id="walkNext">'+(i===g.steps.length-1 ? "Terminar" : "Siguiente paso")+'</button></div></div>';
   }
 
+  if(g.diagram === "giro") html += diagramGiro();
+  if(g.diagram === "broca") html += diagramBroca();
+  if(g.diagram === "radiador") html += diagramRadiador();
   if(g.extra === "paredes") html += extraParedes();
 
   if(g.fails && g.fails.length){
