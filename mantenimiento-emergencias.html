@@ -2,12 +2,12 @@
 <html lang="es">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#363636">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="manifest" href="manifest.webmanifest">
   <title>Mantenimiento y emergencias · Manual del hogar</title>
   <meta name="description" content="Humedades, el calendario de tareas y qué hacer cuando algo falla.">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Hind+Madurai:wght@400;500;600;700&family=Lora:ital,wght@0,400;0,500;0,600;1,400&family=Montserrat:wght@600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -19,8 +19,8 @@
 </header>
 
 <div class="layout">
-    <details class="lateral" open>
-      <summary>Temas del manual</summary>
+    <details class="lateral">
+      <summary>Temas</summary>
       <nav aria-label="Temas del manual">
         <ol>
           <li><a href="index.html">Inicio</a></li>
@@ -50,6 +50,7 @@
       </ul>
       <h3>Si aparece moho</h3>
       <p>Pequeñas manchas en la silicona del baño se limpian con agua y lejía diluida, con guantes y ventilando. Usa lejía sola, nunca mezclada con otros productos. Si la mancha vuelve o la pared está húmeda al tacto, no es un problema de limpieza: avisa a la comunidad o a un profesional para revisar la causa.</p>
+      <!-- REVISAR: enlace externo a iFixit, confirmar si se mantiene -->
       <div class="ifixit"><span>Moho y humedades en paredes.</span><a class="btn btn-contorno" href="https://es.ifixit.com/Search?query=moho+humedad+pared" target="_blank" rel="noopener">Ver en iFixit</a></div>
     </div>
   </div>
@@ -105,13 +106,13 @@
           <li><strong>No enciendas ni apagues</strong> la luz, ni uses el móvil dentro de la casa.</li>
           <li>Cierra la llave de corte del gas, si sabes dónde está.</li>
           <li>Abre ventanas y sal de casa.</li>
-          <li>Desde fuera, llama al <strong>112</strong>.</li>
+          <li>Desde fuera, llama al <strong><a class="tel-112" href="tel:112">112</a></strong>.</li>
         </ol>
         <p>No intentes buscar la fuga tú sola.</p>
       </div>
       <h3>Teléfonos útiles</h3>
       <ul>
-        <li><strong>Emergencias:</strong> 112</li>
+        <li><strong>Emergencias:</strong> <a class="tel-112" href="tel:112">112</a></li>
         <li><strong>Electricista:</strong> guarda aquí el número de tu electricista de confianza</li>
         <li><strong>Fontanero:</strong> guarda aquí el número de tu fontanero de confianza</li>
         <li><strong>Cerrajero:</strong> guarda aquí el número de un cerrajero de confianza</li>
@@ -131,6 +132,6 @@
   </div>
 </footer>
 
-<script src="script.js"></script>
+<script src="app.js" defer></script>
 </body>
 </html>

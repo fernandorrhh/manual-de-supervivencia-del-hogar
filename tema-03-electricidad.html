@@ -2,12 +2,12 @@
 <html lang="es">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#363636">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="manifest" href="manifest.webmanifest">
   <title>Electricidad · Manual del hogar</title>
   <meta name="description" content="Manual práctico del hogar: electricidad.">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Hind+Madurai:wght@400;500;600;700&family=Lora:ital,wght@0,400;0,500;0,600;1,400&family=Montserrat:wght@600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -19,8 +19,8 @@
 </header>
 
 <div class="layout">
-    <details class="lateral" open>
-      <summary>Temas del manual</summary>
+    <details class="lateral">
+      <summary>Temas</summary>
       <nav aria-label="Temas del manual">
         <ol>
           <li><a href="index.html"><span class="n">⌂</span> Inicio</a></li>
@@ -69,6 +69,7 @@
       <p>Si el enchufe tiene quemaduras o el cable está pelado, no lo toques: llama a un electricista.</p>
       <h3>Bombillas y pilas</h3>
       <p>Antes de cambiar una bombilla, apaga el interruptor y espera a que se enfríe. Para las pilas, revisa el tipo que pone en el mando o en el aparato (AA, AAA o de botón) y cámbialas todas a la vez para que no se descompensen.</p>
+      <!-- REVISAR: enlace externo a iFixit, confirmar si se mantiene -->
       <div class="ifixit"><span>Cómo cambiar un enchufe, paso a paso.</span><a class="btn btn-contorno" href="https://es.ifixit.com/Search?query=cambiar+enchufe" target="_blank" rel="noopener">Ver en iFixit</a></div>
     </div>
   </div>
@@ -83,6 +84,6 @@
   </div>
 </footer>
 
-<script src="script.js"></script>
+<script src="app.js" defer></script>
 </body>
 </html>

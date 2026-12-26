@@ -2,12 +2,12 @@
 <html lang="es">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#363636">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="manifest" href="manifest.webmanifest">
   <title>Cómo usar este manual · Manual del hogar</title>
   <meta name="description" content="Manual práctico del hogar: cómo usar este manual.">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Hind+Madurai:wght@400;500;600;700&family=Lora:ital,wght@0,400;0,500;0,600;1,400&family=Montserrat:wght@600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -19,8 +19,8 @@
 </header>
 
 <div class="layout">
-    <details class="lateral" open>
-      <summary>Temas del manual</summary>
+    <details class="lateral">
+      <summary>Temas</summary>
       <nav aria-label="Temas del manual">
         <ol>
           <li><a href="index.html"><span class="n">⌂</span> Inicio</a></li>
@@ -53,6 +53,7 @@
       <h2>Cómo usar este manual</h2>
       <p>Este manual reúne lo que se aprende sobre el piso a base de prueba y error, para que no tengas que descubrirlo tú sola. Nada aquí es una obligación: es un recurso para tenerlo a mano cuando lo necesites.</p>
       <p>Cada tema va con pasos cortos. Si algo ya lo sabes, sáltatelo sin problema. Y si algo no encaja con cómo está el piso, confía en tu criterio: tú vives aquí y conoces la casa mejor que nadie.</p>
+      <!-- REVISAR: enlace externo a iFixit, confirmar si se mantiene -->
       <div class="ifixit"><span>Más arreglos del hogar, con guías paso a paso.</span><a class="btn btn-contorno" href="https://es.ifixit.com/Search?query=arreglos+del+hogar" target="_blank" rel="noopener">Ver en iFixit</a></div>
     </div>
   </div>
@@ -67,6 +68,6 @@
   </div>
 </footer>
 
-<script src="script.js"></script>
+<script src="app.js" defer></script>
 </body>
 </html>
