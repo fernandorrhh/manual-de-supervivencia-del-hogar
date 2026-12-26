@@ -32,8 +32,13 @@
       <button type="button" data-scroll="kitSection">Tu caja</button>
       <button type="button" data-scroll="washerSection">Lavadora completa</button>
       <button type="button" data-scroll="urgentSection">Urgencias</button>
+      <div class="side-themes" id="sideThemes"></div>
     </div>
     <div class="side-extra">
+      <button type="button" id="themesBtn" aria-expanded="false" aria-controls="morePanel">
+        <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14v16H5z"/><path d="M9 8h6M9 12h6M9 16h4"/></svg>
+        <span>Temas</span>
+      </button>
       <button type="button" data-scroll="kitSection">
         <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="8" width="18" height="12" rx="2"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/><path d="M3 13h18"/></svg>
         <span>Tu caja</span>
@@ -85,7 +90,8 @@
         <nav class="cat-chips" id="catChips" aria-label="Filtrar por tema"></nav>
         <ul class="problem-list" id="problemList"></ul>
         <div class="no-results" id="noResults" hidden>
-          <p id="noResultsMsg" aria-live="polite">Nada con esas palabras. Prueba con una de estas, o mira la lista completa quitando el filtro.</p>
+          <p id="noResultsMsg" aria-live="polite">Nada con esas palabras.</p>
+          <button type="button" class="clear-all" id="clearAllBtn">Ver las 10 guías</button>
           <div class="suggest">
             <button type="button" data-suggest="agua">agua</button>
             <button type="button" data-suggest="colgar">colgar</button>
@@ -107,7 +113,16 @@
       <h2 id="washer-title">La lavadora, paso a paso</h2>
       <p class="lead">Poner una lavadora bien es siempre la misma rutina: separar, revisar, cargar sin pasarse y elegir programa. Con eso la ropa sale limpia, sin olor y sin maltratar el tejido.</p>
 
-      <div class="washer-picker">
+      <div class="washer-doors" role="group" aria-label="Qué necesitas de la lavadora">
+        <button type="button" class="washer-door door-colada" id="doorColada">
+          <strong>Poner una colada</strong><small>Programa, temperatura y cajetín</small>
+        </button>
+        <button type="button" class="washer-door door-faults" id="doorFaults">
+          <strong>Algo va mal</strong><small>No desagua, huele o no centrifuga</small>
+        </button>
+      </div>
+
+      <div class="washer-picker" id="washerPicker">
         <h3>¿Qué vas a lavar?</h3>
         <p class="hint">Toca una opción y te dice programa, temperatura y centrifugado. Si la etiqueta de una prenda dice otra cosa, manda la etiqueta.</p>
         <div class="load-grid" id="loadGrid" role="group" aria-label="Tipo de colada">
@@ -286,6 +301,8 @@
     <span class="sheet-icon c-raspberry"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4L2.8 20h18.4L12 4z"/><path d="M12 10v4.5"/><path d="M12 17.4h.01"/></svg></span>
     <span class="sheet-text"><strong>Urgencias</strong><small>Agua, gas o chispas: qué hacer ya</small></span>
   </button>
+  <h3 class="sheet-group">Más temas del manual</h3>
+  <div id="sheetThemes"></div>
 </section>
 
 <script>
@@ -576,6 +593,51 @@ var KIT_STYLE = [
 ];
 
 
+
+/* ---------- Búsqueda: sinónimos coloquiales, seguridad y temas ---------- */
+var GUIDE_SYN = {
+  colgar:"espejo estanteria balda repisa poster lamina marco gancho perchero colgar algo poner cuadro taladrar agujero colgar",
+  destornillador:"atornillar desatornillar apretar aflojar estrella plano hacia donde gira tornillo duro",
+  tornillo:"taco suelto taco gira agujero grande se sale tornillo rosca pasada balda floja",
+  pegar:"adhesivo cinta pegamento sin hacer agujeros quitar cinta sin marca bridas cables",
+  agujero:"masilla grieta marca pared agujero taco pintar parche dejar pared bien",
+  radiador:"purgar purgador purjador llave purga aire radiador gorgoteo calienta abajo calefaccion fria presion caldera",
+  luz:"no hay luz apagon plomos han saltado plomos cuadro electrico magnetotermico bombilla parpadea enchufe no funciona sin luz",
+  fuga:"goteo gotea fuga se sale agua llave paso sifon monomando grifo duro charco fregadero",
+  atasco:"no traga no baja agua fregadero lavabo ducha pelo ventosa desatascador huele mal desague olor alcantarilla atascado",
+  lavadora:"no centrifuga ropa empapada no desagua huele mal filtro vibra se mueve cajetin programa manchas pelo gato colada lavar ropa"
+};
+var GUIDE_SAFETY = {
+  colgar:"Para y pide ayuda si la pared suena hueca y el taco no agarra, o si al taladrar sale agua o salta la luz.",
+  destornillador:"Para y pide ayuda si el tornillo sujeta algo eléctrico o de fontanería y no sabes qué hay detrás.",
+  tornillo:"Para y pide ayuda si lo que cuelga es pesado o va sobre la cama o el sofá: taco nuevo en agujero nuevo.",
+  pegar:"Para y pide ayuda si pesa más de lo que aguanta tu mano sin esfuerzo o es de cristal: eso va con taco.",
+  agujero:"Para y pide ayuda si la grieta es larga, crece con el tiempo o atraviesa la pared: avisa a la propiedad.",
+  radiador:"Para y pide ayuda si la válvula está oxidada, no gira o gotea al cerrarla: no la fuerces.",
+  luz:"Para y pide ayuda si huele a quemado, el cuadro está caliente o se oyen chasquidos: llama a un electricista o al 112 si hay humo.",
+  fuga:"Para y pide ayuda si sale agua a chorro, la tubería está rajada o hay agua cerca de enchufes: cierra la llave general.",
+  atasco:"Para y pide ayuda si sale agua sucia por otro desagüe o huele fuerte a alcantarilla en toda la casa.",
+  lavadora:"Para y pide ayuda si huele a quemado, salta el diferencial o pierde agua por debajo tras revisar el filtro."
+};
+var THEMES = [
+  {href:"tema-00-como-usar.html", title:"Cómo usar este manual", desc:"Por dónde empezar y cómo buscar", cat:null, keys:"como usar manual empezar ayuda buscar"},
+  {href:"tema-01-seguridad.html", title:"Antes de empezar: seguridad", desc:"Normas básicas antes de tocar nada", cat:null, keys:"seguridad normas basicas precauciones gatos"},
+  {href:"tema-02-herramientas.html", title:"Herramientas básicas", desc:"Qué herramienta es cada una", cat:"Colgar y fijar", keys:"herramientas destornillador alicates llave inglesa taladro broca nivel"},
+  {href:"tema-03-electricidad.html", title:"Electricidad", desc:"Cuadro eléctrico, bombillas y pilas", cat:"Calefacción y luz", keys:"cuadro electrico diferencial magnetotermico bombilla pilas mando enchufe interruptor no funciona"},
+  {href:"tema-04-agua-calefaccion.html", title:"Agua, calefacción y caldera", desc:"Grifo, purgar, presión y cisterna", cat:"Agua", keys:"grifo gotea purgar radiador caldera presion cisterna no para fuga agua caliente"},
+  {href:"tema-05-tornillos-tacos.html", title:"Tornillos, tacos y colgar cosas", desc:"Broca, taco, pared y cinta", cat:"Colgar y fijar", keys:"tornillo taco broca pared colgar cinta doble cara atornillar"},
+  {href:"tema-06-puertas-ventanas.html", title:"Puertas y ventanas", desc:"Puerta que roza, cerradura y ventana", cat:"Colgar y fijar", keys:"puerta roza no cierra cerradura atascada llave no gira ventana no cierra entra aire bisagra picaporte manilla persiana"},
+  {href:"tema-07-cocina.html", title:"Cocina y vitrocerámica", desc:"Vitro, fregadero y cal", cat:"Agua", keys:"cocina vitroceramica vitro fregadero desatascar cal cafetera hervidor"},
+  {href:"tema-08-lavadora.html", title:"Lavadora y ropa", desc:"Vaqueros y mantenimiento", cat:"Lavadora", keys:"lavadora ropa vaqueros mantenimiento filtro"},
+  {href:"tema-09-productos-limpieza.html", title:"Productos de limpieza", desc:"Qué hace cada uno y mezclas prohibidas", cat:null, keys:"limpieza productos lejia amoniaco mezclas desengrasante cal"},
+  {href:"tema-10-humedades.html", title:"Humedades, moho y ventilación", desc:"Si aparece moho, qué mirar", cat:"Agua", keys:"humedad moho ventilacion manchas negras pared condensacion"},
+  {href:"tema-11-calendario.html", title:"Calendario de mantenimiento", desc:"Qué revisar cada mes y cada año", cat:null, keys:"calendario mantenimiento revisar mes ano recordatorio"},
+  {href:"tema-12-emergencias.html", title:"Emergencias y teléfonos útiles", desc:"Luz, fuga, gas y a quién llamar", cat:null, keys:"emergencia telefonos utiles olor gas fuga luz 112 llamar"},
+  {href:"checklist.html", title:"Checklist imprimible", desc:"Lista para imprimir junto al cuadro", cat:null, keys:"checklist imprimible lista imprimir cuadro electrico"},
+  {href:"extra-versalles.html", title:"Extra: cómo mantener Versalles en pie", desc:"El extra con cariño del manual", cat:null, keys:"versalles extra palacio"},
+  {href:"dedicatoria.html", title:"Dedicatoria", desc:"Para ti, con cariño", cat:null, keys:"dedicatoria carino fer"}
+];
+
 /* ---------- Estado y render ---------- */
 var state = { cat:"Todo", query:"", guideId:"colgar", mode:"all", step:0 };
 var listEl = document.getElementById("problemList");
@@ -605,34 +667,126 @@ function kitAnchor(name){
 function kitId(name){ return "kit-" + norm(name).replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,""); }
 function norm(s){ return s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,""); }
 
-var CAT_SHORT = {"Todo":"Todo","Colgar y fijar":"Colgar","Calefacción y luz":"Luz y calor","Agua":"Agua","Lavadora":"Lavadora"};
+var CAT_SHORT = {"Todo":"Todo","Colgar y fijar":"Colgar","Calefacción y luz":"Luz","Agua":"Agua","Lavadora":"Lavadora"};
 var chipsEl = document.getElementById("catChips");
 function isMobile(){ return window.innerWidth <= 880; }
-function setView(name){
+/* ---------- Historial: que atrás vuelva dentro del manual ---------- */
+var currentNav = {kind:"home", cat:"Todo", query:""};
+var applyingNav = false;
+function navHash(n){
+  if(n.kind === "guide") return "#guia=" + n.guideId;
+  if(n.kind === "view") return "#vista=" + n.view;
+  if(n.kind === "sheet") return "#mas";
+  return "#inicio";
+}
+function syncCurrentNav(){
+  try{
+    var n = Object.assign({}, currentNav, {cat:state.cat, query:state.query, scrollY:window.scrollY});
+    history.replaceState(n, "", navHash(n));
+    currentNav = n;
+  }catch(e){}
+}
+function pushNav(n, replace){
+  if(applyingNav) return;
+  if(!replace) syncCurrentNav();
+  n = Object.assign({cat:state.cat, query:state.query}, n);
+  try{
+    if(replace) history.replaceState(n, "", navHash(n));
+    else history.pushState(n, "", navHash(n));
+  }catch(e){}
+  currentNav = n;
+}
+function applyNav(n){
+  applyingNav = true;
+  currentNav = n || {kind:"home", cat:"Todo", query:""};
+  if(currentNav.cat) state.cat = currentNav.cat;
+  if(typeof currentNav.query === "string"){
+    state.query = currentNav.query;
+    searchInput.value = currentNav.query;
+    searchClear.classList.toggle("on", !!currentNav.query);
+  }
+  closeSheetUI();
+  if(currentNav.kind === "guide"){
+    state.guideId = currentNav.guideId; state.mode = currentNav.mode || "all"; state.step = currentNav.step || 0;
+    renderTabs(); renderList(); renderGuide();
+    document.body.dataset.view = "home";
+    document.body.classList.add("guide-open");
+    window.scrollTo({top:0, behavior:"instant"});
+    var t = document.getElementById("guideTitle");
+    if(t && isMobile()) t.focus({preventScroll:true});
+  } else if(currentNav.kind === "view"){
+    document.body.classList.remove("guide-open");
+    renderTabs(); renderList();
+    setViewUI(currentNav.view);
+    if(currentNav.anchor){
+      var target = document.querySelector(currentNav.anchor);
+      if(target) setTimeout(function(){ target.scrollIntoView({behavior:"smooth", block:"center"}); }, 60);
+    } else if(!isMobile()){
+      var map = {caja:"kitSection", lavadora:"washerSection", urgencia:"urgentSection"};
+      var el = document.getElementById(map[currentNav.view] || "");
+      if(el) el.scrollIntoView({behavior:"smooth", block:"start"});
+      else window.scrollTo({top:0, behavior:"instant"});
+    }
+  } else if(currentNav.kind === "sheet"){
+    document.body.classList.remove("guide-open");
+    renderTabs(); renderList();
+    setViewUI(currentNav.view || "home");
+    openSheetUI();
+  } else {
+    document.body.classList.remove("guide-open");
+    renderTabs(); renderList();
+    setViewUI("home");
+    if(currentNav.cat === "Lavadora" && !isMobile()){
+      var w = document.getElementById("washerSection");
+      if(w) w.scrollIntoView({behavior:"smooth", block:"start"});
+    } else {
+      window.scrollTo({top:currentNav.scrollY || 0, behavior:"instant"});
+    }
+  }
+  applyingNav = false;
+}
+window.addEventListener("popstate", function(e){
+  applyNav(e.state || {kind:"home", cat:"Todo", query:""});
+});
+
+function setViewUI(name){
   document.body.dataset.view = name;
   document.body.classList.remove("guide-open");
-  closeSheet();
+  closeSheetUI();
   document.querySelectorAll(".mobile-nav [data-view-btn]").forEach(function(b){
     if(b.dataset.viewBtn === name) b.setAttribute("aria-current","page");
     else b.removeAttribute("aria-current");
   });
   window.scrollTo({top:0, behavior:"instant"});
 }
-function selectCat(c){
+function setView(name, opts){
+  opts = opts || {};
+  var fromSheet = currentNav.kind === "sheet";
+  setViewUI(name);
+  if(!opts.skipNav && !applyingNav){
+    pushNav({kind:"view", view:name}, fromSheet || opts.replace);
+  }
+}
+function selectCat(c, opts){
+  opts = opts || {};
+  var fromSheet = currentNav.kind === "sheet";
   state.cat = c;
   document.body.classList.remove("guide-open");
   renderTabs(); renderList();
   if(c === "Lavadora"){
-    if(isMobile()){ setView("lavadora"); }
+    if(isMobile()){ setView("lavadora", {replace:fromSheet}); }
     else {
+      if(!applyingNav) pushNav({kind:"home", cat:c}, fromSheet);
       var w = document.getElementById("washerSection");
       if(w) w.scrollIntoView({behavior:"smooth", block:"start"});
     }
   } else if(isMobile()){
-    setView("home");
+    setViewUI("home");
+    if(!applyingNav) pushNav({kind:"home", cat:c}, fromSheet);
     var list = document.getElementById("problemList");
-    if(list) list.scrollIntoView({behavior:"smooth", block:"start"});
+    if(list && !opts.noScroll) list.scrollIntoView({behavior:"smooth", block:"start"});
   } else {
+    if(!applyingNav) pushNav({kind:"home", cat:c}, fromSheet);
     window.scrollTo({top:0, behavior:"smooth"});
   }
 }
@@ -654,17 +808,115 @@ function renderTabs(){
   }
 }
 
-function visibleGuides(){
-  var q = norm(state.query.trim());
-  return GUIDES.filter(function(g){
-    if(state.cat !== "Todo" && g.cat !== state.cat) return false;
-    if(!q) return true;
-    var hay = g.title+" "+g.desc+" "+g.keywords+" "+(g.intro||"")+" "+(g.warn||"")
-      + " " + (g.needs||[]).map(function(n){ return n[0]; }).join(" ")
-      + " " + g.steps.map(function(st){ return st[0]+" "+st[1].replace(/<[^>]+>/g," "); }).join(" ")
-      + " " + (g.fails||[]).join(" ") + " " + (g.stop||[]).join(" ");
-    return norm(hay).indexOf(q) !== -1;
+/* ---------- Búsqueda por palabras, sinónimos y erratas ---------- */
+var STOPWORDS = {"se":1,"me":1,"ha":1,"he":1,"quiero":1,"como":1,"el":1,"la":1,"los":1,"las":1,"un":1,"una":1,"unos":1,"unas":1,"de":1,"del":1,"en":1,"a":1,"al":1,"y":1,"o":1,"que":1,"mi":1,"mis":1,"tu":1,"su":1,"es":1,"esta":1,"este":1,"esto":1,"por":1,"para":1,"con":1,"sin":1,"no":1,"hay":1,"va":1,"van":1,"le":1,"lo":1,"te":1,"ya":1,"muy":1,"mas":1,"cuando":1,"donde":1,"porque":1,"hace":1,"hacer":1,"tengo":1,"tiene":1};
+function tokensOf(text){
+  return norm(String(text || "")).replace(/[^a-z0-9ñ ]+/g," ").split(/\s+/).filter(Boolean);
+}
+function queryTokens(q){
+  var toks = tokensOf(q).filter(function(t){ return !STOPWORDS[t]; });
+  return toks.length ? toks : tokensOf(q);
+}
+function stem(w){
+  if(w.length > 6) w = w.replace(/(ando|iendo|ados|adas|ado|ada|idos|idas|ido|ida)$/,"");
+  if(w.length > 5) w = w.replace(/(ar|er|ir)$/,"");
+  if(w.length > 4) w = w.replace(/(os|as|es|o|a|e)$/,"");
+  return w;
+}
+function lev(a,b){
+  if(Math.abs(a.length-b.length) > 2) return 99;
+  var prev = [], cur = [], i, j;
+  for(j=0;j<=b.length;j++) prev[j]=j;
+  for(i=1;i<=a.length;i++){
+    cur[0]=i;
+    for(j=1;j<=b.length;j++){
+      cur[j]=Math.min(prev[j]+1, cur[j-1]+1, prev[j-1]+(a[i-1]===b[j-1]?0:1));
+    }
+    prev = cur.slice();
+  }
+  return prev[b.length];
+}
+function wordQuality(token, word){
+  if(token.length <= 3) return token === word ? 1 : 0;
+  if(token === word) return 1;
+  if(stem(token) === stem(word)) return 0.92;
+  if(token.length >= 4 && word.length >= 4 && (word.indexOf(token) === 0 || token.indexOf(word) === 0)) return 0.55;
+  if(token.length >= 5){
+    var d = lev(token, word);
+    if(d === 1) return 0.75;
+    if(d === 2 && token.length >= 9) return 0.6;
+  }
+  return 0;
+}
+function stripHtml(html){ return String(html || "").replace(/<[^>]+>/g," "); }
+function searchEntries(){
+  var entries = [];
+  GUIDES.forEach(function(g){
+    entries.push({
+      type:"Guía", title:GUIDE_SHORT[g.id] || g.title, desc:g.desc, cat:g.cat, guideId:g.id, boost:6,
+      titleText:g.title+" "+(GUIDE_SHORT[g.id]||""),
+      keyText:g.keywords+" "+(GUIDE_SYN[g.id]||""),
+      descText:g.desc,
+      bodyText:(g.intro||"")+" "+(g.warn||"")+" "+(g.needs||[]).map(function(n){return n[0];}).join(" ")
+        +" "+g.steps.map(function(st){return st[0]+" "+stripHtml(st[1]);}).join(" ")
+        +" "+(g.fails||[]).join(" ")+" "+(g.stop||[]).join(" ")
+    });
   });
+  entries.push({type:"Urgencia", title:"Urgencia: sale agua sin parar", desc:"Cierra la llave general del agua", cat:null, view:"urgencia", boost:2,
+    titleText:"urgencia sale agua sin parar inundacion", keyText:"urgencia agua chorro inundacion llave general 112", descText:"agua sin parar", bodyText:"cierra la llave general busca la fuga"});
+  entries.push({type:"Urgencia", title:"Urgencia: huele a gas", desc:"Sal de casa y llama al 112 desde fuera", cat:null, view:"urgencia", boost:2,
+    titleText:"urgencia huele a gas olor a gas", keyText:"gas olor gas 112 llave corte gas salir casa gatos", descText:"huele a gas", bodyText:"no toques interruptores abre ventanas sal de casa llama 112"});
+  entries.push({type:"Urgencia", title:"Urgencia: chispas o humo", desc:"Baja el interruptor general y llama al 112", cat:null, view:"urgencia", boost:2,
+    titleText:"urgencia chispas humo quemado electrico", keyText:"chispas humo olor quemado electrico 112 cuadro", descText:"chispas humo", bodyText:"baja interruptor general llama 112"});
+  entries.push({type:"Caja", title:"Tu caja, pieza a pieza", desc:"Qué tienes en casa y para qué sirve", cat:null, view:"caja", boost:1,
+    titleText:"tu caja herramientas", keyText:"caja herramientas que tengo en casa", descText:"que tienes en casa", bodyText:KIT.map(function(k){return k[0];}).join(" ")});
+  KIT.forEach(function(k){
+    entries.push({type:"Caja", title:k[0], desc:stripHtml(k[1]), cat:null, view:"caja", anchor:"#"+kitId(k[0]), boost:1,
+      titleText:k[0], keyText:"caja "+k[0], descText:stripHtml(k[1]), bodyText:stripHtml(k[1])});
+  });
+  THEMES.forEach(function(t){
+    entries.push({type:"Tema", title:t.title, desc:t.desc, cat:t.cat, href:t.href, boost:0,
+      titleText:t.title, keyText:t.keys, descText:t.desc, bodyText:t.title+" "+t.desc+" "+t.keys});
+  });
+  return entries;
+}
+function scoreEntry(entry, toks, rawQuery){
+  var fields = [
+    [tokensOf(entry.titleText), 12],
+    [tokensOf(entry.keyText), 9],
+    [tokensOf(entry.descText), 6],
+    [tokensOf(entry.bodyText), 2.5]
+  ];
+  var score = entry.boost || 0, matched = 0;
+  toks.forEach(function(token){
+    var best = 0;
+    fields.forEach(function(f){
+      f[0].forEach(function(word){
+        var q = wordQuality(token, word);
+        if(q) best = Math.max(best, q * f[1]);
+      });
+    });
+    if(best >= 1.5) matched++;
+    score += best;
+  });
+  var phrase = toks.join(" ");
+  if(phrase.length > 3 && norm(entry.titleText).indexOf(phrase) !== -1) score += 15;
+  else if(phrase.length > 3 && norm(entry.keyText).indexOf(phrase) !== -1) score += 8;
+  if(toks.indexOf("gas") !== -1 && entry.type === "Urgencia" && /gas/.test(entry.titleText)) score += 25;
+  return {score:score, matched:matched, coverage:toks.length ? matched/toks.length : 0};
+}
+function searchResults(){
+  var toks = queryTokens(state.query);
+  if(!toks.length) return [];
+  return searchEntries()
+    .filter(function(e){ return state.cat === "Todo" || e.cat === state.cat; })
+    .map(function(e){ var r = scoreEntry(e, toks, state.query); e._score = r.score; e._coverage = r.coverage; return e; })
+    .filter(function(e){ return e._coverage >= (toks.length <= 2 ? 1 : 0.66) && e._score >= 9 * toks.length; })
+    .sort(function(a,b){ return (b._coverage - a._coverage) || (b._score - a._score); })
+    .slice(0, 8);
+}
+function visibleGuides(){
+  return GUIDES.filter(function(g){ return state.cat === "Todo" || g.cat === state.cat; });
 }
 
 var GUIDE_SHORT = {
@@ -675,10 +927,52 @@ var GUIDE_SHORT = {
   atasco:"Desagüe atascado", lavadora:"Lavadora: averías"
 };
 function renderList(){
-  var items = visibleGuides();
-  noResultsEl.hidden = items.length > 0;
   var count = document.getElementById("guideCount");
+  var searching = !!state.query.trim();
+  if(searching){
+    var results = searchResults();
+    noResultsEl.hidden = results.length > 0;
+    if(count) count.textContent = results.length + (results.length === 1 ? " resultado" : " resultados");
+    var msg = document.getElementById("noResultsMsg");
+    if(msg && !results.length){
+      msg.textContent = state.cat === "Todo"
+        ? "Nada con «" + state.query.trim() + "». Prueba con una de estas palabras o mira la lista completa."
+        : "Nada en " + (CAT_SHORT[state.cat] || state.cat) + " con «" + state.query.trim() + "». Prueba con otra palabra o mira la lista completa.";
+    }
+    listEl.className = "problem-list search-results";
+    listEl.innerHTML = results.map(function(e, i){
+      var badge = e.type === "Tema" ? "Tema" : e.type;
+      return '<li><button type="button" class="result-row" data-result="'+i+'">'
+        + '<span class="result-badge badge-'+norm(e.type)+'">'+esc(badge)+'</span>'
+        + '<span class="result-text"><span class="result-title">'+esc(e.title)+'</span>'
+        + '<span class="result-desc">'+esc(e.desc)+'</span></span>'
+        + '<span class="result-arrow" aria-hidden="true">›</span></button></li>';
+    }).join("");
+    listEl.querySelectorAll("[data-result]").forEach(function(b){
+      b.addEventListener("click", function(){
+        var e = results[parseInt(b.dataset.result,10)];
+        if(e.guideId) openGuide(e.guideId, true);
+        else if(e.href) window.location.href = e.href;
+        else if(e.view){
+          setViewUI(e.view);
+          pushNav({kind:"view", view:e.view, anchor:e.anchor || null});
+          if(e.anchor){
+            var target = document.querySelector(e.anchor);
+            if(target) setTimeout(function(){ target.scrollIntoView({behavior:"smooth", block:"center"}); }, 60);
+          } else if(!isMobile()){
+            var map = {caja:"kitSection", lavadora:"washerSection", urgencia:"urgentSection"};
+            var el = document.getElementById(map[e.view] || "");
+            if(el) el.scrollIntoView({behavior:"smooth", block:"start"});
+          }
+        }
+      });
+    });
+    return;
+  }
+  var items = visibleGuides();
+  noResultsEl.hidden = true;
   if(count) count.textContent = items.length === GUIDES.length ? items.length + " guías" : items.length + " de " + GUIDES.length;
+  listEl.className = "problem-list";
   listEl.innerHTML = items.map(function(g){
     var st = GUIDE_STYLE[g.id] || ["home","c-raspberry"];
     return '<li><button type="button" class="tile '+st[1]+'" data-id="'+g.id+'" aria-current="'+(state.guideId===g.id)+'" aria-label="'+esc(g.title)+'. '+esc(g.desc)+'">'
@@ -743,6 +1037,11 @@ function renderGuide(){
   var g = GUIDES.filter(function(x){ return x.id === state.guideId; })[0] || GUIDES[0];
   var html = '<button type="button" class="back" id="backBtn">Volver a la lista</button>';
   html += '<h2 id="guideTitle" tabindex="-1">'+esc(g.title)+'</h2><p class="intro">'+esc(g.intro)+'</p>';
+  if(GUIDE_SAFETY[g.id]){
+    html += '<div class="safety-summary"><span>'+link112(esc(GUIDE_SAFETY[g.id]))+'</span>'
+      + '<button type="button" class="safety-link" id="safetyLink">Para y pide ayuda si…</button></div>';
+  }
+  if(g.helper === "colgar") html += helperColgar();
   if(g.needs && g.needs.length){
     html += '<div class="needs"><div class="needs-label">Qué necesitas</div><ul>'
       + g.needs.map(function(n){
@@ -753,7 +1052,6 @@ function renderGuide(){
       + '</ul></div>';
   }
   if(g.warn) html += '<div class="warn"><div class="warn-title">Ojo con esto</div><p>'+link112(esc(g.warn))+'</p></div>';
-  if(g.helper === "colgar") html += helperColgar();
 
   html += '<div class="mode-switch" role="group" aria-label="Cómo ver los pasos">'
     + '<button type="button" id="modeAll" aria-pressed="'+(state.mode==="all")+'">Todos los pasos</button>'
@@ -783,36 +1081,42 @@ function renderGuide(){
     html += '<h3>Si no funciona</h3><ul class="plain">' + g.fails.map(function(f){ return '<li>'+link112(esc(f))+'</li>'; }).join("") + '</ul>';
   }
   if(g.stop && g.stop.length){
-    html += '<div class="stop-box"><h3>Para y pide ayuda si…</h3><ul>'
+    html += '<div class="stop-box" id="stopBox"><h3>Para y pide ayuda si…</h3><ul>'
       + g.stop.map(function(s){ return '<li>'+link112(esc(s))+'</li>'; }).join("") + '</ul></div>';
   }
   html += '<button type="button" class="back back-bottom" id="backBtnBottom">Volver a la lista</button>';
   guideEl.innerHTML = html;
 
   function goBack(){
+    if(currentNav.kind === "guide" && history.length > 1){ history.back(); return; }
     document.body.classList.remove("guide-open");
     if(isMobile()) setView("home");
     else window.scrollTo({top:0, behavior:"smooth"});
   }
+  var safetyLink = document.getElementById("safetyLink");
+  if(safetyLink) safetyLink.addEventListener("click", function(){
+    var stop = document.getElementById("stopBox");
+    if(stop) stop.scrollIntoView({behavior:"smooth", block:"start"});
+  });
   var back = document.getElementById("backBtn");
   if(back) back.addEventListener("click", goBack);
   var backBottom = document.getElementById("backBtnBottom");
   if(backBottom) backBottom.addEventListener("click", goBack);
   guideEl.querySelectorAll("a.kit-link").forEach(function(a){
     a.addEventListener("click", function(e){
+      e.preventDefault();
       document.body.classList.remove("guide-open");
-      if(isMobile()){
-        e.preventDefault();
-        setView("caja");
-        var target = document.querySelector(a.getAttribute("href"));
-        if(target) setTimeout(function(){ target.scrollIntoView({behavior:"smooth", block:"center"}); }, 60);
-      }
+      setViewUI("caja");
+      pushNav({kind:"view", view:"caja", anchor:a.getAttribute("href")});
+      var target = document.querySelector(a.getAttribute("href"));
+      if(target) setTimeout(function(){ target.scrollIntoView({behavior:"smooth", block:"center"}); }, 60);
     });
   });
-  document.getElementById("modeAll").addEventListener("click", function(){ state.mode="all"; renderGuide(); });
-  document.getElementById("modeWalk").addEventListener("click", function(){ state.mode="walk"; state.step=0; renderGuide(); });
+  document.getElementById("modeAll").addEventListener("click", function(){ state.mode="all"; pushNav({kind:"guide", guideId:g.id, mode:state.mode, step:state.step}, true); renderGuide(); });
+  document.getElementById("modeWalk").addEventListener("click", function(){ state.mode="walk"; state.step=0; pushNav({kind:"guide", guideId:g.id, mode:state.mode, step:state.step}, true); renderGuide(); });
   var prev = document.getElementById("walkPrev"), next = document.getElementById("walkNext");
   function showWalk(){
+    pushNav({kind:"guide", guideId:g.id, mode:state.mode, step:state.step}, true);
     renderGuide();
     var walk = guideEl.querySelector(".walk");
     if(walk) walk.scrollIntoView({behavior:"smooth", block:"start"});
@@ -842,10 +1146,12 @@ function renderGuide(){
   }
 }
 
-function openGuide(id, scroll){
+function openGuide(id, scroll, opts){
+  opts = opts || {};
   state.guideId = id; state.mode = "all"; state.step = 0;
   renderList(); renderGuide();
   document.body.classList.add("guide-open");
+  if(!opts.skipNav && !applyingNav) pushNav({kind:"guide", guideId:id, mode:"all", step:0}, currentNav.kind === "sheet");
   if(scroll && window.innerWidth <= 880){
     window.scrollTo({top:0, behavior:"smooth"});
     var title = document.getElementById("guideTitle");
@@ -862,11 +1168,20 @@ searchInput.addEventListener("input", function(e){
 });
 document.querySelectorAll("[data-suggest]").forEach(function(b){
   b.addEventListener("click", function(){
+    state.cat = "Todo";
     searchInput.value = b.dataset.suggest;
     state.query = b.dataset.suggest;
     searchClear.classList.add("on");
-    renderList();
+    renderTabs(); renderList();
   });
+});
+var clearAllBtn = document.getElementById("clearAllBtn");
+if(clearAllBtn) clearAllBtn.addEventListener("click", function(){
+  state.cat = "Todo"; state.query = "";
+  searchInput.value = "";
+  searchClear.classList.remove("on");
+  renderTabs(); renderList();
+  pushNav({kind:"home", cat:"Todo", query:""}, true);
 });
 searchClear.addEventListener("click", function(){
   searchInput.value = ""; state.query = "";
@@ -904,8 +1219,18 @@ loadGrid.querySelectorAll("button").forEach(function(b){
 showLoad("diario");
 
 document.getElementById("openWasherFaults").addEventListener("click", function(){
-  openGuide("lavadora", false);
-  document.getElementById("guide").scrollIntoView({behavior:"smooth"});
+  openGuide("lavadora", true);
+  if(!isMobile()) document.getElementById("guide").scrollIntoView({behavior:"smooth"});
+});
+var doorColada = document.getElementById("doorColada");
+if(doorColada) doorColada.addEventListener("click", function(){
+  var picker = document.getElementById("washerPicker");
+  if(picker) picker.scrollIntoView({behavior:"smooth", block:"start"});
+});
+var doorFaults = document.getElementById("doorFaults");
+if(doorFaults) doorFaults.addEventListener("click", function(){
+  openGuide("lavadora", true);
+  if(!isMobile()) document.getElementById("guide").scrollIntoView({behavior:"smooth"});
 });
 
 document.getElementById("kitGrid").innerHTML = KIT.map(function(k, i){
@@ -914,6 +1239,16 @@ document.getElementById("kitGrid").innerHTML = KIT.map(function(k, i){
     + '<div class="k-name">'+esc(k[0])+'</div><div class="k-use">'+k[1]+'</div></div>';
 }).join("");
 
+var themesBtn = document.getElementById("themesBtn");
+if(themesBtn){
+  themesBtn.addEventListener("click", function(){
+    var panel = document.getElementById("morePanel");
+    var open = panel.hidden;
+    panel.hidden = !open;
+    panel.classList.toggle("open", open);
+    themesBtn.setAttribute("aria-expanded", String(open));
+  });
+}
 var moreBtn = document.getElementById("moreBtn");
 var morePanel = document.getElementById("morePanel");
 if(moreBtn && morePanel){
@@ -928,11 +1263,12 @@ document.querySelectorAll("[data-scroll]").forEach(function(b){
     document.body.classList.remove("guide-open");
     if(morePanel){ morePanel.hidden = true; }
     if(moreBtn){ moreBtn.setAttribute("aria-expanded","false"); }
+    var map = {kitSection:"caja", washerSection:"lavadora", urgentSection:"urgencia"};
     if(isMobile()){
-      var map = {kitSection:"caja", washerSection:"lavadora", urgentSection:"urgencia"};
       setView(map[b.dataset.scroll] || "home");
       return;
     }
+    pushNav({kind:"view", view:map[b.dataset.scroll] || "home"});
     var target = document.getElementById(b.dataset.scroll);
     if(target) target.scrollIntoView({behavior:"smooth"});
   });
@@ -942,7 +1278,7 @@ document.querySelectorAll("[data-scroll]").forEach(function(b){
 var moreSheet = document.getElementById("moreSheet");
 var sheetScrim = document.getElementById("sheetScrim");
 var moreBtnMobile = document.getElementById("moreBtnMobile");
-function openSheet(){
+function openSheetUI(){
   if(!moreSheet) return;
   moreSheet.hidden = false;
   if(sheetScrim) sheetScrim.hidden = false;
@@ -950,32 +1286,67 @@ function openSheet(){
   var first = moreSheet.querySelector(".sheet-row");
   if(first) first.focus();
 }
-function closeSheet(){
+function closeSheetUI(){
   if(!moreSheet || moreSheet.hidden) return;
   moreSheet.hidden = true;
   if(sheetScrim) sheetScrim.hidden = true;
   if(moreBtnMobile) moreBtnMobile.setAttribute("aria-expanded","false");
+}
+function openSheet(){
+  if(!moreSheet) return;
+  openSheetUI();
+  if(!applyingNav) pushNav({kind:"sheet", view:document.body.dataset.view || "home"});
+}
+function closeSheet(){
+  if(currentNav.kind === "sheet" && history.length > 1){ history.back(); return; }
+  closeSheetUI();
 }
 if(moreBtnMobile) moreBtnMobile.addEventListener("click", function(){
   if(moreSheet.hidden) openSheet(); else closeSheet();
 });
 if(sheetScrim) sheetScrim.addEventListener("click", closeSheet);
 document.addEventListener("keydown", function(e){ if(e.key === "Escape") closeSheet(); });
+var sheetThemes = document.getElementById("sheetThemes");
+if(sheetThemes){
+  sheetThemes.innerHTML = THEMES.map(function(t){
+    return '<a class="sheet-row sheet-theme-row" href="'+t.href+'">'
+      + '<span class="sheet-text"><strong>'+esc(t.title)+'</strong><small>'+esc(t.desc)+'</small></span>'
+      + '<span class="result-arrow" aria-hidden="true">›</span></a>';
+  }).join("");
+}
+var sideThemes = document.getElementById("sideThemes");
+if(sideThemes){
+  sideThemes.innerHTML = '<div class="side-themes-title">Más temas</div>' + THEMES.map(function(t){
+    return '<a href="'+t.href+'">'+esc(t.title)+'</a>';
+  }).join("");
+}
 document.querySelectorAll("[data-view-btn]").forEach(function(b){
   b.addEventListener("click", function(){ setView(b.dataset.viewBtn); });
 });
 document.querySelectorAll("[data-sheet-cat]").forEach(function(b){
-  b.addEventListener("click", function(){ closeSheet(); selectCat(b.dataset.sheetCat); });
+  b.addEventListener("click", function(){ closeSheetUI(); selectCat(b.dataset.sheetCat); });
 });
 var navSearch = document.getElementById("navSearch");
 if(navSearch) navSearch.addEventListener("click", function(){
-  setView("home");
+  if(document.body.dataset.view !== "home" || document.body.classList.contains("guide-open")) setView("home");
   setTimeout(function(){ searchInput.focus(); }, 60);
 });
 
 renderTabs();
 renderList();
 renderGuide();
+(function initNav(){
+  var hash = window.location.hash || "";
+  var guideMatch = hash.match(/^#guia=([a-z]+)/);
+  var viewMatch = hash.match(/^#vista=([a-z]+)/);
+  try{ history.replaceState({kind:"home", cat:"Todo", query:""}, "", "#inicio"); }catch(e){}
+  currentNav = {kind:"home", cat:"Todo", query:""};
+  if(guideMatch && GUIDES.some(function(g){ return g.id === guideMatch[1]; })){
+    openGuide(guideMatch[1], true);
+  } else if(viewMatch && ["caja","lavadora","urgencia"].indexOf(viewMatch[1]) !== -1){
+    setView(viewMatch[1]);
+  }
+})();
 if("serviceWorker" in navigator){
   window.addEventListener("load", function(){ navigator.serviceWorker.register("sw.js").catch(function(){}); });
 }
