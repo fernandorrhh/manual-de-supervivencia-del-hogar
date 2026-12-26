@@ -1,4 +1,4 @@
-const CACHE = "manual-hogar-v3";
+const CACHE = "manual-hogar-v4";
 const ASSETS = [
   "./",
   "index.html",

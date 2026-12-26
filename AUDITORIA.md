@@ -227,3 +227,54 @@ oscuro): antes, el inicio medía 1.733 px de alto a 390 px con solo
 **10 guías enteras visibles sin bajar** (a 360 px: 1.793 → 740 px,
 también las 10 visibles; a 430 px, 932 px sin scroll). Sin desborde
 horizontal, sin errores de consola y con objetivos táctiles ≥44 px.
+
+## Iteración «hacer ya» de la auditoría UX (26 de diciembre de 2026)
+
+Aplicado solo el bloque «hacer ya» (B1.1–B1.8) del informe UX/UI.
+Sin guías nuevas del top 10 ni bloque «siguiente/ideas»:
+
+- **Búsqueda por palabras** con muletillas ignoradas, sinónimos
+  coloquiales por guía (sección E del informe), raíces simples y
+  tolerancia a erratas de una letra; orden por relevancia
+  (título > palabras clave > descripción > pasos) y resultados con
+  etiqueta Guía / Tema / Urgencia / Caja. Indexa también los temas,
+  las piezas de la caja y los tres casos de urgencia. Verificado:
+  «no hay luz», «grifo gotea», «colgar cuadro», «lavadora huele»,
+  «se me ha atascado el fregadero», «quiero colgar un espejo»,
+  «purjador» y «gas» (urgencia de gas primero) aciertan; «gotea»
+  devuelve 2 resultados y «cal» 2, sin inundar.
+- **Botón atrás dentro del manual**: historial por vista/guía/hoja
+  «Más» con `pushState`/`popstate` y hash (`#guia=…`, `#vista=…`,
+  `#mas`, `#inicio`); atrás desde una guía vuelve a la lista, desde
+  la hoja la cierra y desde averías vuelve a la vista Lavadora.
+- **Temas conectados**: grupo «Más temas del manual» en la hoja
+  «Más» (13 temas + checklist, Versalles y dedicatoria) y botón
+  «Temas» en la barra lateral de escritorio. Fuera los placeholders
+  «Aquí irá…» de los temas y extras conectados.
+- **Coherencia segura**: purgar con el radiador templado y la
+  calefacción apagada también en el tema 04 (manda la guía);
+  cambiar un enchufe deja de explicarse como arreglo casero en el
+  tema 03: diagnóstico seguro y avisar a la propiedad/electricista,
+  y fuera su enlace iFixit en esa página. El resto de enlaces
+  iFixit sigue marcado `<!-- REVISAR -->`, a decisión del autor.
+- **Lavadora con doble puerta** arriba: «Poner una colada» /
+  «Algo va mal: no desagua, huele o no centrifuga», sin bajar
+  miles de píxeles para llegar a las averías.
+- **Sin resultados con salida**: mensaje que nombra el filtro
+  activo y botón «Ver las 10 guías» que limpia búsqueda y filtro;
+  las sugerencias también limpian el filtro.
+- **Seguridad arriba en cada guía**: resumen de una línea bajo la
+  introducción con enlace al bloque «Para y pide ayuda si…».
+- **Calculadora de colgar visible**: justo bajo la introducción y
+  el resumen de seguridad, antes de «Qué necesitas» (empieza a
+  ~454 px a 390 px, dentro de la primera pantalla).
+- **Chips sin recortar**: «Colgar», «Luz», «Agua», «Lavadora»
+  caben los cinco a 360/390/430 px con 44 px de alto.
+- Caché del service worker a `manual-hogar-v4`.
+
+Verificado en Chromium headless a 360/390/430 px y escritorio
+1280 px, claro y oscuro: inicio sigue de un vistazo (10 guías
+visibles, 857 px a 390 px), sin desborde horizontal ni errores de
+consola, tareas de la simulación repetidas (búsquedas, atrás,
+Más → Lavadora → averías, tema desde búsqueda, urgencia de gas)
+y service worker activo con la caché v4.
